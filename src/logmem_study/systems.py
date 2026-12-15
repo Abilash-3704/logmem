@@ -1,0 +1,318 @@
+"""Memory Setups as CL-bench systems, sharing one tool loop inside `respond()`.
+
+Importing this module needs the upstream harness on `sys.path` (see `upstream.py`). Each
+system runs its model's tool loop (memory tools, then one QUERY or ANSWER action) per step.
+"""
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from src.interface import (
+    ContinualLearningSystem,
+    Observation,
+    Query,
+    Response,
+    observation_marks_instance_complete,
+)
+from src.registry import register_system
+from src.usage import UsageEvent
+
+from logmem_study.analysis import is_question_start
+from logmem_study.clock import Clock, SystemClock
+from logmem_study.ledger import DEFAULT_LEDGER_PATH, DEFAULT_LIMIT_USD, SpendingGuard
+from logmem_study.memory import ACTION_TOOLS, MemorySetup, NoMemory, RawLogMemory, system_prompt
+from logmem_study.models import DEFAULT_MODEL, DEFAULT_MODELS_PATH, load_model
+from logmem_study.provider import (
+    OpenAIBackend,
+    Message,
+    Phase,
+    Provider,
+    Request,
+)
+from logmem_study.rawlog import Turn
+
+MAX_MEMORY_ROUNDS = 12
+MAX_NUDGES = 2
+NUDGE = "Respond by calling run_sql or answer."
+ARTIFACT_TYPE = "logmem_run"
+FORMAT_VERSION = 1
+
+
+@dataclass
+class StepRecord:
+    action: str
+    latency_seconds: float
+    memory_seconds: float
+    memory_calls: int
+
+
+@dataclass
+class QuestionRecord:
+    number: int
+    started_at: str
+    steps: list[StepRecord] = field(default_factory=list)
+
+
+class MemoryAgentSystem(ContinualLearningSystem):
+    """A model with a tool loop and a pluggable Memory Setup. Subclasses pick the Memory Setup."""
+
+    def __init__(
+        self, memory: MemorySetup, provider: Provider, clock: Clock, name: str | None = None
+    ) -> None:
+        self.memory = memory
+        self.provider = provider
+        self.clock = clock
+        self._name = name or memory.name
+        self._system_prompt = system_prompt(memory)
+        self._clear()
+
+    # ---- state ----------------------------------------------------------------------
+
+    def _clear(self) -> None:
+        self.questions: list[QuestionRecord] = []
+        self.memory_calls: list[dict[str, Any]] = []
+        self._previous_prompt: str | None = None
+        self._messages: list[Message] = []
+        self._turns: list[Turn] = []
+        self._pending_call_id: str | None = None
+        self._feedback: str | None = None
+        self._session_open = False
+        self._session_started = ""
+
+    @property
+    def name(self) -> str:
+        return self._name
+
+    def reset(self) -> None:
+        """Memory is empty after reset(): a new Run starts from nothing."""
+        self.memory.reset()
+        self.provider.calls.clear()
+        self._clear()
+
+    # ---- the shared tool loop -------------------------------------------------------
+
+    def respond(self, query: Query) -> Response:
+        step_start = self.clock.now()
+        calls_before = len(self.provider.calls)
+        first_step = self._begin_step(query)
+        question = self.questions[-1]
+        memory_seconds = 0.0
+        memory_calls = 0
+        nudges = 0
+        rounds = 0
+        action: tuple[str, str] | None = None
+
+        while action is None:
+            tools = list(ACTION_TOOLS)
+            if rounds < MAX_MEMORY_ROUNDS:
+                tools = self.memory.tools() + tools
+            reply = self.provider.generate(
+                Request(self._system_prompt, self._messages, tools, Phase.SESSION),
+                question=question.number,
+            )
+            self._messages.append(Message("assistant", reply.text, list(reply.tool_calls)))
+            if not reply.tool_calls:
+                nudges += 1
+                if nudges > MAX_NUDGES:
+                    action = ("ANSWER", reply.text)
+                    self._turn("assistant", f"ANSWER: {reply.text}")
+                else:
+                    self._messages.append(Message("user", NUDGE))
+                continue
+            memory_names = {t.name for t in self.memory.tools()}
+            for call in reply.tool_calls:
+                if call.name in ("run_sql", "answer") and action is None:
+                    key, label = ("sql", "QUERY") if call.name == "run_sql" else ("value", "ANSWER")
+                    content = str(call.arguments.get(key, ""))
+                    action = (label, content)
+                    self._pending_call_id = call.id
+                    self._turn("assistant", f"{label}: {content}")
+                elif call.name in memory_names and action is None:
+                    rounds += 1
+                    seconds, result = self._timed_memory_call(question.number, call)
+                    memory_seconds += seconds
+                    memory_calls += 1
+                    self._messages.append(Message("tool", result, tool_call_id=call.id))
+                else:
+                    reason = (
+                        "Ignored: one action per step."
+                        if call.name in memory_names or call.name in ("run_sql", "answer")
+                        else f"Unknown tool {call.name}."
+                    )
+                    self._messages.append(Message("tool", reason, tool_call_id=call.id))
+
+        latency = self.clock.now() - step_start
+        question.steps.append(StepRecord(action[0], latency, memory_seconds, memory_calls))
+        for record in self.provider.calls[calls_before:]:
+            self.record_usage_event(
+                UsageEvent(
+                    call_type=record.phase,
+                    model=record.model,
+                    input_tokens=record.input_tokens,
+                    output_tokens=record.output_tokens,
+                    cached_input_tokens=record.cached_input_tokens,
+                    cost_usd=record.cost_usd,
+                    metadata={"question": record.question},
+                )
+            )
+        return Response(
+            action=query.response_schema(action=action[0], content=action[1]),
+            metadata={
+                "system_type": self._name,
+                "memory_seconds": memory_seconds,
+                "first_step": first_step,
+            },
+        )
+
+    def _begin_step(self, query: Query) -> bool:
+        """Add the step's input to the conversation; return whether it starts a Question."""
+        starts = not self.questions or is_question_start(query.prompt, self._previous_prompt)
+        self._previous_prompt = query.prompt
+        if starts:
+            self._finish_session()
+            self.questions.append(QuestionRecord(len(self.questions) + 1, self.clock.timestamp()))
+            self._messages, self._turns = [], []
+            self._pending_call_id = None
+            self._session_open = True
+            self._session_started = self.clock.timestamp()
+            content = query.prompt
+        else:
+            feedback = self._feedback or (query.feedback.content if query.feedback else None)
+            content = feedback or query.prompt
+        self._feedback = None
+        if self._pending_call_id is not None:
+            self._messages.append(Message("tool", content, tool_call_id=self._pending_call_id))
+            self._pending_call_id = None
+        else:
+            self._messages.append(Message("user", content))
+        self._turn("user", content)
+        return starts
+
+    def _timed_memory_call(self, question: int, call) -> tuple[float, str]:
+        """Memory Time is measured directly around the memory tool call."""
+        self._turn("tool_call", f"{call.name} {call.arguments}")
+        start = self.clock.now()
+        try:
+            result = self.memory.call(call.name, call.arguments)
+        except Exception as exc:  # a broken tool must not break the agent's loop
+            result = f"Tool error: {exc!r}"
+        seconds = self.clock.now() - start
+        self._turn("tool_result", result)
+        self.memory_calls.append(
+            {
+                "question": question,
+                "step": len(self.questions[-1].steps) + 1,
+                "tool": call.name,
+                "seconds": seconds,
+            }
+        )
+        return seconds, result
+
+    # ---- Sessions ------------------------------------------------------------------
+
+    def _turn(self, role: str, content: str) -> None:
+        self._turns.append(Turn(role, content, self.clock.timestamp()))
+
+    def observe(self, observation: Observation, next_query: Query | None = None) -> None:
+        if not observation_marks_instance_complete(observation):
+            self._feedback = observation.content
+            return
+        self._turn("user", f"FEEDBACK: {observation.content}")
+        self._finish_session()
+
+    def _finish_session(self) -> None:
+        """Store the finished Session verbatim in memory (idempotent)."""
+        if not self._session_open:
+            return
+        self._session_open = False
+        self.memory.record_session(
+            self.questions[-1].number, self._turns, self._session_started, self.clock.timestamp()
+        )
+
+    # ---- run artifacts ---------------------------------------------------------------
+
+    def get_run_artifacts(self) -> dict[str, Any]:
+        """Run artifact (format in docs/run-artifacts.md): per-Question times and cost."""
+        questions = []
+        for q in self.questions:
+            calls = [c for c in self.provider.calls if c.question == q.number]
+            cost = {
+                phase.value: sum(c.cost_usd for c in calls if c.phase == phase.value)
+                for phase in Phase
+            }
+            first = q.steps[0] if q.steps else None
+            questions.append(
+                {
+                    "number": q.number,
+                    "first_step_seconds": first.latency_seconds if first else 0.0,
+                    "first_step_memory_seconds": first.memory_seconds if first else 0.0,
+                    "memory_seconds": sum(s.memory_seconds for s in q.steps),
+                    "exploratory_queries": sum(1 for s in q.steps if s.action == "QUERY"),
+                    "cost_usd": cost,
+                    "steps": [vars(s) for s in q.steps],
+                }
+            )
+        return {
+            "artifact_type": ARTIFACT_TYPE,
+            "format_version": FORMAT_VERSION,
+            "memory_setup": self.memory.name,
+            "model": self.provider.model.model_id,
+            "questions": questions,
+            "memory_calls": list(self.memory_calls),
+            "model_calls": [c.to_dict() for c in self.provider.calls],
+            "cost_usd": {
+                phase.value: sum(c.cost_usd for c in self.provider.calls if c.phase == phase.value)
+                for phase in Phase
+            },
+        }
+
+
+def build_provider(
+    model: str,
+    clock: Clock,
+    ledger: Path = DEFAULT_LEDGER_PATH,
+    limit_usd: float = DEFAULT_LIMIT_USD,
+    models_path: Path = DEFAULT_MODELS_PATH,
+) -> Provider:
+    """The real provider: OpenAI behind the spending guard. Needs OPENAI_API_KEY."""
+    if not os.environ.get("OPENAI_API_KEY"):
+        raise RuntimeError("OPENAI_API_KEY is not set")
+    return Provider(
+        OpenAIBackend(), load_model(model, models_path), clock, SpendingGuard(ledger, limit_usd)
+    )
+
+
+class _ConfiguredSystem(MemoryAgentSystem):
+    """Constructible from plain parameters, as the upstream `clbench` CLI does."""
+
+    def __init__(
+        self,
+        model: str = DEFAULT_MODEL,
+        ledger: str = str(DEFAULT_LEDGER_PATH),
+        limit_usd: float = DEFAULT_LIMIT_USD,
+        models_path: str = str(DEFAULT_MODELS_PATH),
+        provider: Provider | None = None,
+        clock: Clock | None = None,
+    ) -> None:
+        clock = clock or SystemClock()
+        provider = provider or build_provider(
+            model, clock, Path(ledger), limit_usd, Path(models_path)
+        )
+        super().__init__(self.make_memory(), provider, clock)
+
+    def make_memory(self) -> MemorySetup:
+        raise NotImplementedError
+
+
+@register_system("logmem_no_memory")
+class NoMemorySystem(_ConfiguredSystem):
+    def make_memory(self) -> MemorySetup:
+        return NoMemory()
+
+
+@register_system("logmem_raw_log")
+class RawLogSystem(_ConfiguredSystem):
+    def make_memory(self) -> MemorySetup:
+        return RawLogMemory()

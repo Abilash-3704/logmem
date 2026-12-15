@@ -28,10 +28,13 @@ class ManualClock:
 
     _EPOCH = datetime(2026, 1, 1, tzinfo=UTC)
 
-    def __init__(self, start: float = 0.0) -> None:
+    def __init__(self, start: float = 0.0, auto_tick: float = 0.0) -> None:
         self._seconds = start
+        self._auto_tick = auto_tick
 
     def now(self) -> float:
+        """Each reading advances time by `auto_tick`, so even instant steps take a little."""
+        self._seconds += self._auto_tick
         return self._seconds
 
     def advance(self, seconds: float) -> None:
