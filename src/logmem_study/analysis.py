@@ -158,3 +158,107 @@ def summarise(runs: list[list[Step]]) -> LogSummary:
 
 def analyse_log(path: Path) -> LogSummary:
     return summarise(load_runs(path))
+
+
+# ---- our own Run artifacts (docs/run-artifacts.md) ---------------------------------------
+
+BLOCKS = ((1, 10), (11, 20), (21, 30), (31, 40))
+
+
+@dataclass(frozen=True)
+class ArtifactQuestion:
+    number: int
+    first_step_seconds: float
+    first_step_memory_seconds: float
+    exploratory_queries: int
+
+
+@dataclass(frozen=True)
+class RunArtifact:
+    memory_setup: str
+    model_alias: str
+    seed: int
+    status: str
+    score: float | None
+    questions: list[ArtifactQuestion]
+
+
+def load_run_artifact(path: Path) -> RunArtifact:
+    data = json.loads(Path(path).read_text())
+    if data.get("artifact_type") != "logmem_run" or data.get("format_version") != 1:
+        raise ValueError(f"{path}: not a logmem run artifact (format_version 1)")
+    return RunArtifact(
+        memory_setup=data["memory_setup"],
+        model_alias=data["model_alias"],
+        seed=data["seed"],
+        status=data["status"],
+        score=data.get("score"),
+        questions=[
+            ArtifactQuestion(
+                q["number"],
+                q["first_step_seconds"],
+                q["first_step_memory_seconds"],
+                q["exploratory_queries"],
+            )
+            for q in data["questions"]
+        ],
+    )
+
+
+def find_artifacts(paths: list[Path]) -> list[Path]:
+    """Artifact files named directly, or found as *.json inside the named directories."""
+    found: list[Path] = []
+    for path in paths:
+        found.extend(sorted(path.glob("*.json")) if path.is_dir() else [path])
+    return found
+
+
+@dataclass(frozen=True)
+class BlockMemory:
+    label: str
+    first_step_seconds: float
+    memory_seconds: float
+
+    @property
+    def memory_share(self) -> float:
+        return self.memory_seconds / self.first_step_seconds if self.first_step_seconds else 0.0
+
+
+@dataclass(frozen=True)
+class ArtifactSummary:
+    run_count: int
+    incomplete_runs: int
+    score_mean: float | None
+    score_min: float | None
+    score_max: float | None
+    exploratory_queries_per_question: float
+    blocks: list[BlockMemory]
+
+
+def summarise_artifacts(runs: list[RunArtifact]) -> ArtifactSummary:
+    """Pool Runs by position: mean First-Step Time and Memory Time within each block of
+    Questions, and Memory Time as a share of First-Step Time."""
+    blocks = []
+    for low, high in BLOCKS:
+        selected = [q for r in runs for q in r.questions if low <= q.number <= high]
+        n = len(selected) or 1
+        blocks.append(
+            BlockMemory(
+                f"{low}-{high}",
+                sum(q.first_step_seconds for q in selected) / n,
+                sum(q.first_step_memory_seconds for q in selected) / n,
+            )
+        )
+    scores = [r.score for r in runs if r.score is not None]
+    every = [q for r in runs for q in r.questions]
+    return ArtifactSummary(
+        run_count=len(runs),
+        incomplete_runs=sum(1 for r in runs if r.status != "complete"),
+        score_mean=sum(scores) / len(scores) if scores else None,
+        score_min=min(scores) if scores else None,
+        score_max=max(scores) if scores else None,
+        exploratory_queries_per_question=(
+            sum(q.exploratory_queries for q in every) / len(every) if every else 0.0
+        ),
+        blocks=blocks,
+    )

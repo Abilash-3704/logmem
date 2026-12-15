@@ -3,7 +3,14 @@
 import argparse
 from pathlib import Path
 
-from logmem_study.analysis import LogSummary, analyse_log
+from logmem_study.analysis import (
+    ArtifactSummary,
+    LogSummary,
+    analyse_log,
+    find_artifacts,
+    load_run_artifact,
+    summarise_artifacts,
+)
 from logmem_study.hf import MODELS, SYSTEMS, fetch_log
 
 
@@ -33,12 +40,46 @@ def format_summary(summary: LogSummary) -> str:
     return "\n".join(lines)
 
 
+def format_artifact_summary(summary: ArtifactSummary) -> str:
+    lines = [
+        f"Runs: {summary.run_count} ({summary.incomplete_runs} incomplete)",
+    ]
+    if summary.score_mean is not None:
+        lines.append(
+            f"Score: mean {summary.score_mean:.3f} "
+            f"(min {summary.score_min:.3f}, max {summary.score_max:.3f})"
+        )
+    lines += [
+        f"Exploratory Queries per Question: {summary.exploratory_queries_per_question:.2f}",
+        "Memory Time as a share of First-Step Time, by block of Questions:",
+        f"{'Questions':>10} {'First-Step (s)':>15} {'Memory (s)':>11} {'Share':>7}",
+        *(
+            f"{b.label:>10} {b.first_step_seconds:>15.1f} {b.memory_seconds:>11.1f} "
+            f"{b.memory_share:>7.1%}"
+            for b in summary.blocks
+        ),
+    ]
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="logmem-analyze", description=__doc__)
-    parser.add_argument("--model", required=True, choices=sorted(MODELS))
-    parser.add_argument("--setup", required=True, choices=sorted(SYSTEMS), help="Memory Setup")
+    parser.add_argument("--model", choices=sorted(MODELS), help="published log: model")
+    parser.add_argument("--setup", choices=sorted(SYSTEMS), help="published log: Memory Setup")
+    parser.add_argument(
+        "--artifacts",
+        nargs="+",
+        type=Path,
+        help="our Run artifacts (files or directories): Memory Time share of First-Step Time",
+    )
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/hf-logs"))
     args = parser.parse_args(argv)
+    if args.artifacts:
+        runs = [load_run_artifact(p) for p in find_artifacts(args.artifacts)]
+        print(format_artifact_summary(summarise_artifacts(runs)))
+        return
+    if not (args.model and args.setup):
+        parser.error("give --artifacts, or both --model and --setup for a published log")
     path = fetch_log(args.cache_dir, args.model, args.setup)
     print(format_summary(analyse_log(path)))
 

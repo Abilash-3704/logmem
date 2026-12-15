@@ -11,3 +11,17 @@ Analysis tracer: `uv run logmem-analyze --model terra --setup raw-log`
 **Fitted change over 20 questions (slope x 19) (secondary).** An OLS fit of First-Step Time against position, fitted separately within Q1-20 and Q21-40 and multiplied by 19. It is noisier than the block means and is reported only as a cross-check (Terra raw log: +10.7 s in Q1-20, -0.15 s in Q21-40).
 
 **Question start.** A step starts a new Question when its prompt contains a "Question N/40" header (anywhere in the prompt) with an N different from the previous step's N. The first step after the Schema Change carries a NOTICE paragraph before its header; it is the first step of Question 21, not part of Question 20. Questions are numbered by position within the Run.
+
+## Running the Week-1 gate (ticket 3)
+
+Real model calls; never part of the test suite. Needs `git submodule update --init`, `OPENAI_API_KEY`, and the
+model prices filled in `config/models.json` (they are `null` on purpose).
+
+    uv run logmem-run --setup raw-log --model terra --runs 3 --limit 2
+    uv run logmem-analyze --artifacts runs/
+    uv run logmem-analyze --model terra --setup raw-log     # published logs, to compare
+
+`--model` defaults to `luna`. Run i uses seed `first-seed + i`; seed 0 is the benchmark's canonical order and other seeds shuffle
+Questions within each half only. The spend limit applies to the whole ledger (`.cache/spend-ledger.json`,
+`--ledger` to use another), so it spans runs. Run artifact format: `docs/run-artifacts.md`.
+Upstream CL-bench is the submodule `third_party/continual-learning-bench`, pinned at `5f8c50eb`; see `NOTICE`.
