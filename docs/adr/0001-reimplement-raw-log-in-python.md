@@ -1,0 +1,3 @@
+# Reimplement the Raw Log Memory Setup in Python instead of reusing Hatchery's `sessions` library
+
+The PRD planned to reuse Hatchery's open-source `sessions` library for the Raw Log Memory Setup. In practice it is private TypeScript (Bun, `@clavia/tardigrade-*`), not installable, and the repo has no licence (all rights reserved). We write our own Python Raw Log from scratch with the same tool surface (list, search, read, read-only query over sessions/turns with SQLite FTS5), without copying their code, and accept it as faithful only if its scores fall within the run-to-run spread of Hatchery's published `tardigrade_sessions` runs. logmem's Raw Log is this same module, so the Raw Log and logmem Memory Setups share one storage layer.

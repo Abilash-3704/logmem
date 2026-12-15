@@ -1,0 +1,3 @@
+# Run Memory Setups as CL-bench systems instead of a custom agent loop
+
+The PRD planned our own agent loop with a pluggable memory interface. Upstream CL-bench (`pgasawa/continual-learning-bench`, Apache-2.0, pinned at `5f8c50eb`, the commit Hatchery used) already provides the agent loop, scoring, the Schema Change schedule and a plug-in point for memory systems. We implement every Memory Setup as a CL-bench system and run BIRD Exploration Mode through a small task adapter in the same format, so our numbers are produced by the official harness and are directly comparable to the published logs.
