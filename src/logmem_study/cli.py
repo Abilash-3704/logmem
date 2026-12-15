@@ -8,6 +8,7 @@ from logmem_study.hf import MODELS, SYSTEMS, fetch_log
 
 
 def format_summary(summary: LogSummary) -> str:
+    b1, b2, b3, b4 = summary.block_means
     lines = [
         f"{'Question':>8} {'Exploratory Queries':>20} {'First-Step Time (s)':>20}",
         *(
@@ -16,10 +17,18 @@ def format_summary(summary: LogSummary) -> str:
         ),
         "",
         f"Runs averaged: {summary.run_count}",
-        f"Exploratory Queries per Question: {summary.exploratory_queries_per_question:.1f}",
-        "Growth in First-Step Time, fitted within each half (seconds over the half):",
-        f"  Questions 1-20:  {summary.first_step_growth[0]:+.1f}",
-        f"  Questions 21-40: {summary.first_step_growth[1]:+.1f}",
+        f"Exploratory Queries per Question: {summary.exploratory_queries_per_question:.3f}",
+        "Mean First-Step Time by block of Questions (seconds):",
+        f"  Questions 1-10:  {b1:.1f}",
+        f"  Questions 11-20: {b2:.1f}",
+        f"  Questions 21-30: {b3:.1f}",
+        f"  Questions 31-40: {b4:.1f}",
+        "Growth in First-Step Time (difference of block means within each half):",
+        f"  Questions 1-20  (mean 11-20 minus mean 1-10):  {summary.first_step_growth[0]:+.1f}",
+        f"  Questions 21-40 (mean 31-40 minus mean 21-30): {summary.first_step_growth[1]:+.1f}",
+        "Secondary: fitted change over 20 questions (slope x 19):",
+        f"  Questions 1-20:  {summary.fitted_change[0]:+.1f}",
+        f"  Questions 21-40: {summary.fitted_change[1]:+.1f}",
     ]
     return "\n".join(lines)
 

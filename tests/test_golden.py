@@ -14,8 +14,8 @@ def terra_raw_log():
     return analyse_log(FIXTURE)
 
 
-def test_terra_with_the_raw_log_makes_about_2_3_exploratory_queries_per_question(terra_raw_log):
-    assert terra_raw_log.exploratory_queries_per_question == pytest.approx(2.3, abs=0.05)
+def test_terra_with_the_raw_log_makes_2_325_exploratory_queries_per_question(terra_raw_log):
+    assert terra_raw_log.exploratory_queries_per_question == pytest.approx(2.325, abs=0.0005)
 
 
 def test_every_run_has_all_40_questions(terra_raw_log):
@@ -23,17 +23,19 @@ def test_every_run_has_all_40_questions(terra_raw_log):
     assert [q.number for q in terra_raw_log.questions] == list(range(1, 41))
 
 
-def test_first_step_time_is_around_25_seconds_not_the_2_3_of_icl(terra_raw_log):
-    mean = sum(q.first_step_seconds for q in terra_raw_log.questions) / 40
-    assert 20 < mean < 30
+def test_block_means_of_first_step_time(terra_raw_log):
+    expected = (15.5, 20.7, 26.9, 31.1)
+    assert terra_raw_log.block_means == pytest.approx(expected, abs=0.05)
 
 
-def test_first_step_time_grows_within_the_first_half_but_not_across_the_schema_change(
-    terra_raw_log,
-):
+def test_growth_within_each_half_from_block_means(terra_raw_log):
     first_half, second_half = terra_raw_log.first_step_growth
-    # Pinned to what the pipeline computes on the published log (fitted change over each half,
-    # averaged over the 5 Runs). The hand-computed +5.2s / +4.2s used a different, undocumented
-    # definition; see the issue thread.
-    assert first_half == pytest.approx(10.7, abs=0.1)
-    assert second_half == pytest.approx(-0.15, abs=0.1)
+    assert first_half == pytest.approx(5.2, abs=0.05)
+    assert second_half == pytest.approx(4.2, abs=0.05)
+
+
+def test_first_step_means_around_the_schema_change_guard_question_start_detection(terra_raw_log):
+    by_position = {q.number: q.first_step_seconds for q in terra_raw_log.questions}
+    expected = {19: 20.6, 20: 22.8, 21: 4.8, 22: 29.7, 23: 34.7, 24: 36.6}
+    for position, seconds in expected.items():
+        assert by_position[position] == pytest.approx(seconds, abs=0.05)

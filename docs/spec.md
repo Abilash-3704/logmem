@@ -206,9 +206,9 @@ Everything runs under a hard spending guard, and the test suite costs $0.
 - The MCP server gets one smoke test: it lists the four tools and answers one call.
 
 **Seam C: run artifacts → metrics**
-- **Golden test:** one of Hatchery's published `database_exploration` logs is run through the analysis. It must reproduce the hand-computed numbers: Terra with the raw log at ~2.3 Exploratory Queries per Question, and the within-half growth in First-Step Time (+5.2s and +4.2s).
-- Question-start detection from the "Question N/40" prompt is tested directly.
-- Growth in First-Step Time is computed within each half and never across Question 21.
+- **Golden test:** one of Hatchery's published `database_exploration` logs is run through the analysis. It must reproduce the hand-computed numbers: Terra with the raw log at ~2.3 Exploratory Queries per Question, and the block means of First-Step Time (15.5 / 20.7 / 26.9 / 31.1s) and the within-half growth from them (+5.2s and +4.2s).
+- Question-start detection (prompt starts with "Question", first 40 characters differ from the previous step) is tested directly.
+- Growth in First-Step Time is computed as the difference of block means (11-20 minus 1-10, 31-40 minus 21-30) and never across Question 21. The OLS fit ("fitted change over 20 questions (slope x 19)") is secondary.
 - Results tables come from small hand-made artifacts with known answers.
 
 **BIRD adapter** (tiny BIRD-style database, two Questions)

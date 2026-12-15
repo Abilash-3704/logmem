@@ -2,21 +2,22 @@
 
 import gzip
 import json
-import re
 from dataclasses import dataclass
 from pathlib import Path
 
-_QUESTION_START = re.compile(r"^Question (\d+)/\d+", re.MULTILINE)
+_PREFIX = 40
 
 
-def question_number(prompt: str) -> int | None:
-    """Return N if the prompt carries a "Question N/40" header line, else None.
+def is_question_start(prompt: str, previous_prompt: str | None) -> bool:
+    """A step starts a new Question when its prompt starts with "Question" and its first 40
+    characters differ from the previous step's prompt.
 
-    The header is not always the first line: the first step after the Schema Change opens with
-    a NOTICE paragraph.
+    The step after the Schema Change opens with a NOTICE paragraph, so it does not start with
+    "Question": it stays with the preceding Question and the next step starts Question 21.
     """
-    match = _QUESTION_START.search(prompt)
-    return int(match.group(1)) if match else None
+    if not prompt.startswith("Question"):
+        return False
+    return previous_prompt is None or prompt[:_PREFIX] != previous_prompt[:_PREFIX]
 
 
 @dataclass(frozen=True)
@@ -38,30 +39,30 @@ class QuestionMetrics:
 def per_question_metrics(steps: list[Step]) -> list[QuestionMetrics]:
     """Split a Run's steps into Questions and measure each one.
 
-    A Question starts at the first step whose prompt says "Question N/40" with a new N.
-    First-Step Time is that step's latency; the final ANSWER is not an Exploratory Query.
+    Questions are numbered by position within the Run (1-40), not by the number in the prompt.
+    First-Step Time is the latency of a Question's first step; the final ANSWER is not an
+    Exploratory Query.
     """
     metrics: list[QuestionMetrics] = []
-    current: int | None = None
+    previous: str | None = None
     queries = 0
     first = 0.0
+    started = False
     for step in steps:
-        number = question_number(step.prompt)
-        if number is None:
-            continue
-        if number != current:
-            if current is not None:
-                metrics.append(QuestionMetrics(current, queries, first))
-            current, queries, first = number, 0, step.latency_seconds
-        if step.action == "QUERY":
+        if is_question_start(step.prompt, previous):
+            if started:
+                metrics.append(QuestionMetrics(len(metrics) + 1, queries, first))
+            started, queries, first = True, 0, step.latency_seconds
+        previous = step.prompt
+        if started and step.action == "QUERY":
             queries += 1
-    if current is not None:
-        metrics.append(QuestionMetrics(current, queries, first))
+    if started:
+        metrics.append(QuestionMetrics(len(metrics) + 1, queries, first))
     return metrics
 
 
-def _fitted_change(values: list[float]) -> float:
-    """Least-squares trend across the values, as total change from first to last point."""
+def _ols_change(values: list[float]) -> float:
+    """OLS slope per Question times (n - 1): fitted change over the half."""
     n = len(values)
     mean_x, mean_y = (n - 1) / 2, sum(values) / n
     slope = sum((x - mean_x) * (y - mean_y) for x, y in enumerate(values)) / sum(
@@ -70,24 +71,42 @@ def _fitted_change(values: list[float]) -> float:
     return slope * (n - 1)
 
 
-def first_step_growth(metrics: list[QuestionMetrics]) -> tuple[float, float]:
-    """Growth in First-Step Time (seconds) within Questions 1-20 and 21-40, fitted separately.
+def block_means(metrics: list[QuestionMetrics]) -> tuple[float, float, float, float]:
+    """Mean First-Step Time over Questions 1-10, 11-20, 21-30 and 31-40."""
 
-    Never fitted across Question 21, where the Schema Change would show up as growth.
+    def mean(low: int, high: int) -> float:
+        values = [m.first_step_seconds for m in metrics if low <= m.number <= high]
+        return sum(values) / len(values)
+
+    return mean(1, 10), mean(11, 20), mean(21, 30), mean(31, 40)
+
+
+def first_step_growth(metrics: list[QuestionMetrics]) -> tuple[float, float]:
+    """Primary growth metric: mean(11-20) - mean(1-10) and mean(31-40) - mean(21-30).
+
+    Never computed across the Q20/Q21 boundary, where the Schema Change would show up as growth.
     """
+    b1, b2, b3, b4 = block_means(metrics)
+    return b2 - b1, b4 - b3
+
+
+def fitted_change(metrics: list[QuestionMetrics]) -> tuple[float, float]:
+    """Secondary: OLS fitted change over 20 questions (slope x 19), within Q1-20 and Q21-40."""
     first = [m.first_step_seconds for m in metrics if m.number <= 20]
     second = [m.first_step_seconds for m in metrics if m.number > 20]
-    return _fitted_change(first), _fitted_change(second)
+    return _ols_change(first), _ols_change(second)
 
 
 @dataclass(frozen=True)
 class LogSummary:
-    """Per-Question metrics of one published log, averaged over its Runs."""
+    """Per-Question metrics of one published log, pooled over its Runs by position."""
 
     run_count: int
     questions: list[QuestionMetrics]
     exploratory_queries_per_question: float
+    block_means: tuple[float, float, float, float]
     first_step_growth: tuple[float, float]
+    fitted_change: tuple[float, float]
 
 
 def load_runs(path: Path) -> list[list[Step]]:
@@ -108,7 +127,7 @@ def load_runs(path: Path) -> list[list[Step]]:
 
 
 def summarise(runs: list[list[Step]]) -> LogSummary:
-    """Average each Question's metrics over Runs, then fit growth within each half."""
+    """Average each Question's metrics over Runs, then derive block means and growth."""
     per_run = [per_question_metrics(run) for run in runs]
     questions = [
         QuestionMetrics(
@@ -118,17 +137,14 @@ def summarise(runs: list[list[Step]]) -> LogSummary:
         )
         for same in zip(*per_run, strict=True)
     ]
-    growth_per_run = [first_step_growth(metrics) for metrics in per_run]
-    growth = (
-        sum(g[0] for g in growth_per_run) / len(runs),
-        sum(g[1] for g in growth_per_run) / len(runs),
-    )
     return LogSummary(
         run_count=len(runs),
         questions=questions,
         exploratory_queries_per_question=sum(q.exploratory_queries for q in questions)
         / len(questions),
-        first_step_growth=growth,
+        block_means=block_means(questions),
+        first_step_growth=first_step_growth(questions),
+        fitted_change=fitted_change(questions),
     )
 
 
