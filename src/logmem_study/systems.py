@@ -25,8 +25,8 @@ from logmem_study.ledger import DEFAULT_LEDGER_PATH, DEFAULT_LIMIT_USD, Spending
 from logmem_study.memory import ACTION_TOOLS, MemorySetup, NoMemory, RawLogMemory, system_prompt
 from logmem_study.models import DEFAULT_MODEL, DEFAULT_MODELS_PATH, load_model
 from logmem_study.provider import (
-    OpenAIBackend,
     Message,
+    OpenAIBackend,
     Phase,
     Provider,
     Request,

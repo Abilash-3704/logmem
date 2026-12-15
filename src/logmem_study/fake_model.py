@@ -80,13 +80,12 @@ def situation_of(request: Request) -> Situation:
 
 def default_script(answer: str = "42") -> list[Rule]:
     """Memory tool first if there is one; explore once; retry once after an error; answer."""
-    first_tool = lambda s: (
-        "memory_list"
-        if "memory_list" in s.tool_names
-        else sorted(  # noqa: E731
-            s.tool_names - ACTION_TOOLS
-        )[0]
-    )
+
+    def first_tool(s: Situation) -> str:
+        if "memory_list" in s.tool_names:
+            return "memory_list"
+        return sorted(s.tool_names - ACTION_TOOLS)[0]
+
     return [
         Rule(
             lambda s: s.memory_tools_available and s.memory_calls_so_far == 0,

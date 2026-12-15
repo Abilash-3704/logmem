@@ -32,7 +32,7 @@ def run_question(system, db: Path, number: int, notice: str = "", budget: int = 
     actions: list[str] = []
     used = 0
     while True:
-        prompt = f"{notice}Question {number}/40\n\nWhat is the product name?\nQueries used: {used}/{budget}"
+        prompt = f"{notice}Question {number}/40\n\nWhat is the product name?\nQueries used: {used}"
         response = system.respond(
             Query(prompt, DatabaseAction, instance_id=str(number), instance_index=number - 1)
         )

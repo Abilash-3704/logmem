@@ -1,8 +1,8 @@
 import pytest
-
 from harness import make_db, run_question
+
 from logmem_study.clock import ManualClock
-from logmem_study.fake_model import Call, Rule, ScriptedBackend, default_script
+from logmem_study.fake_model import Call, Rule, ScriptedBackend
 from logmem_study.ledger import SpendingGuard, SpendLimitExceeded
 from logmem_study.memory import NoMemory, RawLogMemory, system_prompt
 from logmem_study.models import ModelConfig
