@@ -1,0 +1,8 @@
+{
+  "_note": "USD per million tokens. Prices are null on purpose: fill them in from the OpenAI pricing page before a real run. A model with a null price is refused, so the spending guard can never run blind. Output prices apply to reasoning tokens too.",
+  "models": {
+    "luna": {"model_id": "gpt-6-luna", "effort": "medium", "input_per_mtok": null, "cached_input_per_mtok": null, "output_per_mtok": null},
+    "terra": {"model_id": "gpt-6.1-terra", "effort": "medium", "input_per_mtok": null, "cached_input_per_mtok": null, "output_per_mtok": null},
+    "sol": {"model_id": "gpt-6.1-sol", "effort": "medium", "input_per_mtok": null, "cached_input_per_mtok": null, "output_per_mtok": null}
+  }
+}
