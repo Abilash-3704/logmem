@@ -43,6 +43,7 @@ _READ_PRAGMAS = {
     "index_xinfo",
     "foreign_key_list",
     "database_list",
+    "data_version",
     "collation_list",
     "function_list",
     "module_list",
