@@ -1,0 +1,3 @@
+[submodule "third_party/continual-learning-bench"]
+	path = third_party/continual-learning-bench
+	url = https://github.com/pgasawa/continual-learning-bench.git

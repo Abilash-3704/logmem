@@ -6,10 +6,20 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    # Pinned to match upstream CL-bench at 5f8c50eb (third_party/continual-learning-bench).
+    "huggingface-hub>=0.23.0",
+    "litellm==1.81.6",
+    "openai==2.16.0",
+    "pydantic==2.12.5",
+    "python-dotenv==1.2.1",
+    "scipy>=1.14.0",
+    "tqdm==4.67.2",
+]
 
 [project.scripts]
 logmem-analyze = "logmem_study.cli:main"
+logmem-run = "logmem_study.run:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]
@@ -23,6 +33,8 @@ module-name = "logmem_study"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Upstream CL-bench is a plain `src` package, not installable: put its root on the path.
+pythonpath = ["third_party/continual-learning-bench"]
 
 [tool.ruff]
 line-length = 100
