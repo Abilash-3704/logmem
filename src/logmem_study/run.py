@@ -15,6 +15,8 @@ import os
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 from logmem_study import upstream
 from logmem_study.ledger import DEFAULT_LEDGER_PATH, SpendLimitExceeded
 from logmem_study.models import DEFAULT_MODEL, DEFAULT_MODELS_PATH
@@ -41,6 +43,7 @@ def merge_task_result(artifact: dict, result) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv()  # reads OPENAI_API_KEY from ./.env if present; real env vars win
     parser = argparse.ArgumentParser(prog="logmem-run", description=__doc__.split("\n\n")[0])
     parser.add_argument("--setup", choices=sorted(SETUPS), default="raw-log")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="luna (default), terra or sol")
