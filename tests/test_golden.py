@@ -24,18 +24,24 @@ def test_every_run_has_all_40_questions(terra_raw_log):
 
 
 def test_block_means_of_first_step_time(terra_raw_log):
-    expected = (15.5, 20.7, 26.9, 31.1)
+    expected = (15.5, 20.7, 28.9, 31.1)
     assert terra_raw_log.block_means == pytest.approx(expected, abs=0.05)
 
 
 def test_growth_within_each_half_from_block_means(terra_raw_log):
     first_half, second_half = terra_raw_log.first_step_growth
     assert first_half == pytest.approx(5.2, abs=0.05)
-    assert second_half == pytest.approx(4.2, abs=0.05)
+    assert second_half == pytest.approx(2.3, abs=0.05)
 
 
 def test_first_step_means_around_the_schema_change_guard_question_start_detection(terra_raw_log):
     by_position = {q.number: q.first_step_seconds for q in terra_raw_log.questions}
-    expected = {19: 20.6, 20: 22.8, 21: 4.8, 22: 29.7, 23: 34.7, 24: 36.6}
+    expected = {19: 20.6, 20: 22.8, 21: 24.4, 22: 29.7, 23: 34.7, 24: 36.6}
     for position, seconds in expected.items():
         assert by_position[position] == pytest.approx(seconds, abs=0.05)
+
+
+def test_fitted_change_over_20_questions_is_secondary_and_pinned(terra_raw_log):
+    first_half, second_half = terra_raw_log.fitted_change
+    assert first_half == pytest.approx(10.7, abs=0.05)
+    assert second_half == pytest.approx(-0.15, abs=0.05)

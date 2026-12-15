@@ -2,22 +2,30 @@
 
 import gzip
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
-_PREFIX = 40
+_HEADER = re.compile(r"Question (\d+)/40")
+
+
+def question_header_number(prompt: str) -> int | None:
+    """The N of the first "Question N/40" header anywhere in the prompt, if any."""
+    match = _HEADER.search(prompt)
+    return int(match.group(1)) if match else None
 
 
 def is_question_start(prompt: str, previous_prompt: str | None) -> bool:
-    """A step starts a new Question when its prompt starts with "Question" and its first 40
-    characters differ from the previous step's prompt.
+    """A step starts a new Question when its prompt contains a "Question N/40" header whose N
+    differs from the previous step's N.
 
-    The step after the Schema Change opens with a NOTICE paragraph, so it does not start with
-    "Question": it stays with the preceding Question and the next step starts Question 21.
+    The header may follow other text: the first step after the Schema Change carries a NOTICE
+    paragraph before it, and that step is the first step of Question 21.
     """
-    if not prompt.startswith("Question"):
+    number = question_header_number(prompt)
+    if number is None:
         return False
-    return previous_prompt is None or prompt[:_PREFIX] != previous_prompt[:_PREFIX]
+    return previous_prompt is None or number != question_header_number(previous_prompt)
 
 
 @dataclass(frozen=True)
