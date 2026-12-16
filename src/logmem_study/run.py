@@ -22,7 +22,11 @@ from logmem_study.ledger import DEFAULT_LEDGER_PATH, SpendLimitExceeded
 from logmem_study.models import DEFAULT_MODEL, DEFAULT_MODELS_PATH
 
 DEFAULT_LIMIT_USD = 2.0  # the Week-1 gate; the project-wide default is 18 (ledger.py)
-SETUPS = {"no-memory": "logmem_no_memory", "raw-log": "logmem_raw_log"}
+SETUPS = {
+    "no-memory": "logmem_no_memory",
+    "raw-log": "logmem_raw_log",
+    "fact-sheet": "logmem_fact_sheet",
+}
 BENCHMARK = "database_exploration"
 VARIANT = "schema_drift"
 
@@ -71,9 +75,11 @@ def main(argv: list[str] | None = None) -> int:
     DatabaseExploration.setup()  # downloads the two databases on first use, if missing
 
     clock = SystemClock()
-    system_class = {"no-memory": systems.NoMemorySystem, "raw-log": systems.RawLogSystem}[
-        args.setup
-    ]
+    system_class = {
+        "no-memory": systems.NoMemorySystem,
+        "raw-log": systems.RawLogSystem,
+        "fact-sheet": systems.FactSheetSystem,
+    }[args.setup]
     provider = systems.build_provider(args.model, clock, ledger, args.limit, models_file)
     print(f"ledger {ledger}: ${provider.guard.total_usd:.4f} spent so far, limit ${args.limit:.2f}")
 
