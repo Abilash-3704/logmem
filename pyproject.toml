@@ -11,6 +11,7 @@ dependencies = [
     "huggingface-hub>=0.23.0",
     "litellm==1.81.6",
     "matplotlib>=3.11.2",
+    "mcp>=2.3.0",
     "openai==2.16.0",
     "pydantic==2.12.5",
     "python-dotenv==1.2.1",
@@ -19,6 +20,7 @@ dependencies = [
 ]
 
 [project.scripts]
+logmem = "logmem.cli:main"
 logmem-analyze = "logmem_study.cli:main"
 logmem-run = "logmem_study.run:main"
 logmem-batch = "logmem_study.batch:main"

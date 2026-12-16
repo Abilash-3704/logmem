@@ -43,3 +43,7 @@ Runs; Stale Fact errors are wrong answers in Q21-40 given without any Explorator
 
 A second Benchmark, BIRD Mini-Dev with the schema hidden, in `src/logmem_study/bird.py`. How to obtain
 the (CC-BY-SA-4.0) data, the chosen databases and the grading rule: `bird/README.md`.
+
+## logmem as a tool (ticket 13)
+
+An MCP server (`recall`, `search`, `query`, `describe`) and Claude Code hooks: `uvx --from git+https://github.com/Abilash-3704/logmem logmem serve`. Setup for Claude Code and Cursor: `docs/tool.md`.

@@ -14,14 +14,14 @@ MAX_ROWS = 50
 MAX_CHARS = 6000
 
 SCHEMA = """
-CREATE TABLE sessions (
+CREATE TABLE IF NOT EXISTS sessions (
     id INTEGER PRIMARY KEY,
     question_number INTEGER,
     started_at TEXT NOT NULL,
     ended_at TEXT NOT NULL,
     turn_count INTEGER NOT NULL
 );
-CREATE TABLE turns (
+CREATE TABLE IF NOT EXISTS turns (
     id INTEGER PRIMARY KEY,
     session_id INTEGER NOT NULL REFERENCES sessions(id),
     seq INTEGER NOT NULL,
@@ -29,8 +29,9 @@ CREATE TABLE turns (
     content TEXT NOT NULL,
     timestamp TEXT NOT NULL
 );
-CREATE INDEX turns_session ON turns(session_id, seq);
-CREATE VIRTUAL TABLE turns_fts USING fts5(content, tokenize="unicode61 tokenchars '_'");
+CREATE INDEX IF NOT EXISTS turns_session ON turns(session_id, seq);
+CREATE VIRTUAL TABLE IF NOT EXISTS turns_fts
+    USING fts5(content, tokenize="unicode61 tokenchars '_'");
 """
 
 # PRAGMAs that only read. Anything else (user_version=, journal_mode=, ...) is refused.
