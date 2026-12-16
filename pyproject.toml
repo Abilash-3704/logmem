@@ -38,7 +38,7 @@ pythonpath = ["third_party/continual-learning-bench"]
 
 [tool.ruff]
 line-length = 100
-extend-exclude = ["third_party"]
+extend-exclude = ["third_party", ".claude"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
