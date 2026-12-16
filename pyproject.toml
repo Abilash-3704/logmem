@@ -10,6 +10,7 @@ dependencies = [
     # Pinned to match upstream CL-bench at 5f8c50eb (third_party/continual-learning-bench).
     "huggingface-hub>=0.23.0",
     "litellm==1.81.6",
+    "matplotlib>=3.11.2",
     "openai==2.16.0",
     "pydantic==2.12.5",
     "python-dotenv==1.2.1",
@@ -20,6 +21,7 @@ dependencies = [
 [project.scripts]
 logmem-analyze = "logmem_study.cli:main"
 logmem-run = "logmem_study.run:main"
+logmem-batch = "logmem_study.batch:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]

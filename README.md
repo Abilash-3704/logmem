@@ -25,3 +25,16 @@ model prices filled in `config/models.json` (they are `null` on purpose).
 Questions within each half only. The spend limit applies to the whole ledger (`.cache/spend-ledger.json`,
 `--ledger` to use another), so it spans runs. Run artifact format: `docs/run-artifacts.md`.
 Upstream CL-bench is the submodule `third_party/continual-learning-bench`, pinned at `5f8c50eb`; see `NOTICE`.
+
+## Batch runs and results (ticket 10)
+
+    uv run logmem-batch --dry-run                       # the plan: every registered setup, luna seeds 0-4, sol 0-2
+    uv run logmem-batch --limit 18                      # run it; rerun the same command to resume
+    uv run logmem-analyze --artifacts runs/ --results --chart runs/first-step.png --chart-model luna
+
+`logmem-batch` runs Memory Setups x models x seeds, seed by seed so every setup gets the same seeds. Setups are
+discovered by name: the upstream-registered system `logmem_<name with - as _>` is the setup `<name>`. A finished
+(`complete`) artifact is skipped on rerun; aborted or missing ones are redone. It checks the ledger before every Run and
+stops cleanly (exit 2) when the guard trips. `icl` (the upstream ICL system) runs on Luna only and is left out of
+other models' grids. `--results` prints one row per Benchmark, Memory Setup and model (mean ± sd across complete
+Runs; Stale Fact errors are wrong answers in Q21-40 given without any Exploratory Query).

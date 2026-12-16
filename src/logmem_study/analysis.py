@@ -3,7 +3,7 @@
 import gzip
 import json
 import re
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 _HEADER = re.compile(r"Question (\d+)/40")
@@ -184,6 +184,8 @@ class ArtifactQuestion:
     overhead_seconds: float | None = None  # all steps
     tool_seconds: float | None = None  # all steps
     derived: bool = False  # turns recovered from model_calls, not recorded directly
+    memory_seconds: float | None = None  # Memory Time over all steps
+    correct: bool | None = None  # from the task result; None on aborted Runs
 
 
 @dataclass(frozen=True)
@@ -194,6 +196,8 @@ class RunArtifact:
     status: str
     score: float | None
     questions: list[ArtifactQuestion]
+    benchmark: str = "database_exploration"
+    cost_usd: dict[str, float] = field(default_factory=dict)  # {session, background}
 
     @property
     def setup_label(self) -> str:
@@ -243,6 +247,8 @@ def _question(q: dict, session_seconds: list[float]) -> ArtifactQuestion:
         q["first_step_seconds"],
         q["first_step_memory_seconds"],
         q["exploratory_queries"],
+        memory_seconds=q.get("memory_seconds"),
+        correct=q.get("correct"),
     )
     steps = q.get("steps")
     if not steps:
@@ -283,6 +289,8 @@ def load_run_artifact(path: Path) -> RunArtifact:
         seed=data["seed"],
         status=data["status"],
         score=data.get("score"),
+        benchmark=data.get("benchmark", "database_exploration"),
+        cost_usd=dict(data.get("cost_usd", {})),
         questions=[
             _question(
                 q,

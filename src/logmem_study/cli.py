@@ -12,6 +12,7 @@ from logmem_study.analysis import (
     summarise_by_setup,
 )
 from logmem_study.hf import MODELS, SYSTEMS, fetch_log
+from logmem_study.results import format_results_table, plot_first_step_time, result_rows
 
 
 def format_summary(summary: LogSummary) -> str:
@@ -112,10 +113,25 @@ def main(argv: list[str] | None = None) -> None:
         help="our Run artifacts (files or directories): memory overhead and its share of "
         "First-Step Time; several setups are shown side by side",
     )
+    parser.add_argument(
+        "--results",
+        action="store_true",
+        help="with --artifacts: results tables per Benchmark, Memory Setup and model (markdown)",
+    )
+    parser.add_argument(
+        "--chart", type=Path, help="with --artifacts: write the First-Step Time chart (PNG) here"
+    )
+    parser.add_argument("--chart-model", default="luna", help="model alias the chart shows")
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/hf-logs"))
     args = parser.parse_args(argv)
     if args.artifacts:
         runs = [load_run_artifact(p) for p in find_artifacts(args.artifacts)]
+        if args.results or args.chart:
+            if args.results:
+                print(format_results_table(result_rows(runs)))
+            if args.chart:
+                print(f"chart: {plot_first_step_time(runs, args.chart_model, args.chart)}")
+            return
         summaries = summarise_by_setup(runs)
         print("\n\n".join(format_artifact_summary(s) for s in summaries))
         if len(summaries) > 1:
