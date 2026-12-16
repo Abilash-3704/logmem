@@ -61,12 +61,11 @@ def test_models_without_prices_are_refused(tmp_path):
         load_model("m", path)
 
 
-def test_shipped_config_lists_luna_terra_sol_with_unset_prices():
-    with pytest.raises(PricingNotConfigured):
-        load_model("luna")
-    path = "config/models.json"
-    entries = json.load(open(path))["models"]
+def test_shipped_config_lists_luna_terra_sol_with_prices():
+    entries = json.load(open("config/models.json"))["models"]
     assert entries["terra"]["model_id"] == "gpt-6.1-terra"
+    for alias in ("luna", "terra", "sol"):
+        assert load_model(alias).model_id == entries[alias]["model_id"]
 
 
 def test_responses_api_round_trip_shapes():
