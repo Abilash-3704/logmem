@@ -103,6 +103,11 @@ def default_script(answer: str = "42") -> list[Rule]:
     ]
 
 
+def default_background_script() -> list[Rule]:
+    """The Background Step finds nothing worth keeping."""
+    return [Rule(lambda s: True, lambda s: Call("submit_facts", {"facts": []}))]
+
+
 class ScriptedBackend:
     """Backend that answers from the first matching rule and advances the clock per call."""
 
@@ -115,7 +120,9 @@ class ScriptedBackend:
     ) -> None:
         self.clock = clock
         self.rules = rules if rules is not None else default_script()
-        self.background_rules = background_rules
+        self.background_rules = (
+            background_rules if background_rules is not None else default_background_script()
+        )
         self.call_seconds = call_seconds
         self.requests: list[Request] = []
         self._counter = 0

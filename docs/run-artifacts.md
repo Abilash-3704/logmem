@@ -40,3 +40,9 @@ order, per Question) to step latencies: a step owns the shortest run of turns wh
 `memory_seconds` equals its `latency_seconds`; its last turn is the action. Where the extra turns
 cannot be told apart from nudges, or the turns do not match, memory overhead is reported as
 not computable rather than guessed.
+
+## Fact Sheet Runs
+
+`memory_setup` is `fact-sheet`. Its Background Step calls (always Luna, ADR 0003) are in
+`model_calls` with `phase: "background"`, tagged with the `question` whose Session they processed,
+and sum into `cost_usd.background` (per Run and per Question), apart from `cost_usd.session`.

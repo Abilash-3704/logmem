@@ -20,7 +20,9 @@ from src.registry import register_system
 from src.usage import UsageEvent
 
 from logmem_study.analysis import is_question_start
+from logmem_study.background import BackgroundStep, build_background_provider
 from logmem_study.clock import Clock, SystemClock
+from logmem_study.factsheet import FactSheetMemory
 from logmem_study.ledger import DEFAULT_LEDGER_PATH, DEFAULT_LIMIT_USD, SpendingGuard
 from logmem_study.memory import ACTION_TOOLS, MemorySetup, NoMemory, RawLogMemory, system_prompt
 from logmem_study.models import DEFAULT_MODEL, DEFAULT_MODELS_PATH, load_model
@@ -161,7 +163,18 @@ class MemoryAgentSystem(ContinualLearningSystem):
 
         latency = self.clock.now() - step_start
         question.steps.append(StepRecord(action[0], latency, memory_seconds, memory_calls, turns))
-        for record in self.provider.calls[calls_before:]:
+        self._record_usage(self.provider.calls[calls_before:])
+        return Response(
+            action=query.response_schema(action=action[0], content=action[1]),
+            metadata={
+                "system_type": self._name,
+                "memory_seconds": memory_seconds,
+                "first_step": first_step,
+            },
+        )
+
+    def _record_usage(self, records: list) -> None:
+        for record in records:
             self.record_usage_event(
                 UsageEvent(
                     call_type=record.phase,
@@ -173,14 +186,13 @@ class MemoryAgentSystem(ContinualLearningSystem):
                     metadata={"question": record.question},
                 )
             )
-        return Response(
-            action=query.response_schema(action=action[0], content=action[1]),
-            metadata={
-                "system_type": self._name,
-                "memory_seconds": memory_seconds,
-                "first_step": first_step,
-            },
-        )
+
+    def _background_provider(self) -> Provider | None:
+        return getattr(self.memory, "background_provider", None)
+
+    def _all_calls(self) -> list:
+        background = self._background_provider()
+        return self.provider.calls + (background.calls if background else [])
 
     def _begin_step(self, query: Query) -> bool:
         """Add the step's input to the conversation; return whether it starts a Question."""
@@ -193,6 +205,8 @@ class MemoryAgentSystem(ContinualLearningSystem):
             self._pending_call_id = None
             self._session_open = True
             self._session_started = self.clock.timestamp()
+            # Rebuilt per Session: a Fact Sheet changes between Sessions.
+            self._system_prompt = system_prompt(self.memory)
             content = query.prompt
         else:
             feedback = self._feedback or (query.feedback.content if query.feedback else None)
@@ -243,9 +257,13 @@ class MemoryAgentSystem(ContinualLearningSystem):
         if not self._session_open:
             return
         self._session_open = False
+        background = self._background_provider()
+        before = len(background.calls) if background else 0
         self.memory.record_session(
             self.questions[-1].number, self._turns, self._session_started, self.clock.timestamp()
         )
+        if background:
+            self._record_usage(background.calls[before:])  # Background Step cost, tagged apart
 
     # ---- run artifacts ---------------------------------------------------------------
 
@@ -253,7 +271,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
         """Run artifact (format in docs/run-artifacts.md): per-Question times and cost."""
         questions = []
         for q in self.questions:
-            calls = [c for c in self.provider.calls if c.question == q.number]
+            calls = [c for c in self._all_calls() if c.question == q.number]
             cost = {
                 phase.value: sum(c.cost_usd for c in calls if c.phase == phase.value)
                 for phase in Phase
@@ -277,9 +295,9 @@ class MemoryAgentSystem(ContinualLearningSystem):
             "model": self.provider.model.model_id,
             "questions": questions,
             "memory_calls": list(self.memory_calls),
-            "model_calls": [c.to_dict() for c in self.provider.calls],
+            "model_calls": [c.to_dict() for c in self._all_calls()],
             "cost_usd": {
-                phase.value: sum(c.cost_usd for c in self.provider.calls if c.phase == phase.value)
+                phase.value: sum(c.cost_usd for c in self._all_calls() if c.phase == phase.value)
                 for phase in Phase
             },
         }
@@ -316,19 +334,26 @@ class _ConfiguredSystem(MemoryAgentSystem):
         provider = provider or build_provider(
             model, clock, Path(ledger), limit_usd, Path(models_path)
         )
-        super().__init__(self.make_memory(), provider, clock)
+        super().__init__(self.make_memory(provider, models_path), provider, clock)
 
-    def make_memory(self) -> MemorySetup:
+    def make_memory(self, provider: Provider, models_path: str) -> MemorySetup:
         raise NotImplementedError
 
 
 @register_system("logmem_no_memory")
 class NoMemorySystem(_ConfiguredSystem):
-    def make_memory(self) -> MemorySetup:
+    def make_memory(self, provider: Provider, models_path: str) -> MemorySetup:
         return NoMemory()
 
 
 @register_system("logmem_raw_log")
 class RawLogSystem(_ConfiguredSystem):
-    def make_memory(self) -> MemorySetup:
+    def make_memory(self, provider: Provider, models_path: str) -> MemorySetup:
         return RawLogMemory()
+
+
+@register_system("logmem_fact_sheet")
+class FactSheetSystem(_ConfiguredSystem):
+    def make_memory(self, provider: Provider, models_path: str) -> MemorySetup:
+        background = build_background_provider(provider, models_path=Path(models_path))
+        return FactSheetMemory(BackgroundStep(background))
