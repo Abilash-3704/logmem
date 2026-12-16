@@ -46,6 +46,8 @@ class StepRecord:
     latency_seconds: float
     memory_seconds: float
     memory_calls: int
+    # One entry per model turn: {"kind": "memory" | "action" | "nudge", "seconds": latency}.
+    turns: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -53,6 +55,14 @@ class QuestionRecord:
     number: int
     started_at: str
     steps: list[StepRecord] = field(default_factory=list)
+
+
+def _turn_kind(tool_calls: list) -> str:
+    """What a model turn's output was: an environment action, a memory tool call, or neither."""
+    names = {c.name for c in tool_calls}
+    if names & {"run_sql", "answer"}:
+        return "action"
+    return "memory" if names else "nudge"
 
 
 class MemoryAgentSystem(ContinualLearningSystem):
@@ -103,6 +113,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
         nudges = 0
         rounds = 0
         action: tuple[str, str] | None = None
+        turns: list[dict[str, Any]] = []
 
         while action is None:
             tools = list(ACTION_TOOLS)
@@ -113,6 +124,11 @@ class MemoryAgentSystem(ContinualLearningSystem):
                 question=question.number,
             )
             self._messages.append(Message("assistant", reply.text, list(reply.tool_calls)))
+            turn = {
+                "kind": _turn_kind(reply.tool_calls),
+                "seconds": self.provider.calls[-1].seconds,
+            }
+            turns.append(turn)
             if not reply.tool_calls:
                 nudges += 1
                 if nudges > MAX_NUDGES:
@@ -144,7 +160,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
                     self._messages.append(Message("tool", reason, tool_call_id=call.id))
 
         latency = self.clock.now() - step_start
-        question.steps.append(StepRecord(action[0], latency, memory_seconds, memory_calls))
+        question.steps.append(StepRecord(action[0], latency, memory_seconds, memory_calls, turns))
         for record in self.provider.calls[calls_before:]:
             self.record_usage_event(
                 UsageEvent(

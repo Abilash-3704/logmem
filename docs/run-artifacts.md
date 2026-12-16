@@ -17,8 +17,26 @@ One JSON file per Run, written by `logmem-run` as `runs/<setup>_<model>_seed<N>.
 Each `questions[]` entry has `number`, `first_step_seconds` (First-Step Time, the whole of the first
 `respond()`), `first_step_memory_seconds` (Memory Time inside that first step), `memory_seconds`
 (over all steps), `exploratory_queries`, `cost_usd` (`{session, background}`), `steps[]`
-(`action`, `latency_seconds`, `memory_seconds`, `memory_calls`) and, once merged with the task result,
+(`action`, `latency_seconds`, `memory_seconds`, `memory_calls`, `turns`) and, once merged with the task result,
 `reward` and `correct`.
 
 Memory Time is measured directly around each memory tool call, inside the step, so it never
 exceeds the step's latency.
+
+## Model turns and memory overhead
+
+`steps[].turns` (added without a version bump; absent in earlier artifacts) lists the step's model
+turns in order as `{kind, seconds}`: `seconds` is the model call's latency and `kind` is what the
+turn's output was: `memory` (memory tool call), `action` (QUERY or ANSWER) or `nudge` (no tool
+call). A step's latency is its turns' latencies plus `memory_seconds`, the tool execution time.
+
+Memory overhead of a step = latency of its `memory` turns + `memory_seconds`. A Question's
+memory calls, turns before the first action (the non-`action` turns of step 1) and memory
+overhead are derived from this; `logmem-analyze --artifacts` reports block means and the
+overhead's share of First-Step Time per setup, with the old measure labelled tool execution time.
+
+Artifacts written before `turns` existed are read by matching `model_calls` (session phase, in
+order, per Question) to step latencies: a step owns the shortest run of turns whose latency plus
+`memory_seconds` equals its `latency_seconds`; its last turn is the action. Where the extra turns
+cannot be told apart from nudges, or the turns do not match, memory overhead is reported as
+not computable rather than guessed.

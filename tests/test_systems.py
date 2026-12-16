@@ -161,3 +161,20 @@ def test_every_tool_call_is_answered_before_the_next_model_call(tmp_path, dbs):
         answered = {m.tool_call_id for m in request.messages if m.role == "tool"}
         calls = [c.id for m in request.messages for c in m.tool_calls]
         assert set(calls[:-1]) <= answered  # all but the call being answered by this request
+
+
+def test_steps_record_each_model_turn_with_its_kind_and_latency(tmp_path, dbs):
+    system, _ = build(RawLogMemory(), tmp_path)
+    run_question(system, dbs[0], 1)
+    first = system.get_run_artifacts()["questions"][0]["steps"][0]
+    kinds = [t["kind"] for t in first["turns"]]
+    assert kinds[-1] == "action" and kinds[:-1] == ["memory"] * first["memory_calls"]
+    assert first["memory_calls"] >= 1
+    # step latency = model turns + memory tool execution (+ negligible clock ticks)
+    total = sum(t["seconds"] for t in first["turns"]) + first["memory_seconds"]
+    assert total == pytest.approx(first["latency_seconds"], abs=0.1)
+    system2, _ = build(NoMemory(), tmp_path)
+    run_question(system2, dbs[0], 1)
+    assert [
+        t["kind"] for t in system2.get_run_artifacts()["questions"][0]["steps"][0]["turns"]
+    ] == ["action"]

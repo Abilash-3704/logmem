@@ -9,7 +9,7 @@ from logmem_study.analysis import (
     analyse_log,
     find_artifacts,
     load_run_artifact,
-    summarise_artifacts,
+    summarise_by_setup,
 )
 from logmem_study.hf import MODELS, SYSTEMS, fetch_log
 
@@ -40,9 +40,13 @@ def format_summary(summary: LogSummary) -> str:
     return "\n".join(lines)
 
 
+def _num(value: float | None, spec: str) -> str:
+    return "n/a" if value is None else format(value, spec)
+
+
 def format_artifact_summary(summary: ArtifactSummary) -> str:
     lines = [
-        f"Runs: {summary.run_count} ({summary.incomplete_runs} incomplete)",
+        f"== {summary.label}: {summary.run_count} Run(s) ({summary.incomplete_runs} incomplete) ==",
     ]
     if summary.score_mean is not None:
         lines.append(
@@ -51,12 +55,47 @@ def format_artifact_summary(summary: ArtifactSummary) -> str:
         )
     lines += [
         f"Exploratory Queries per Question: {summary.exploratory_queries_per_question:.2f}",
-        "Memory Time as a share of First-Step Time, by block of Questions:",
-        f"{'Questions':>10} {'First-Step (s)':>15} {'Memory (s)':>11} {'Share':>7}",
+        "Memory overhead = latency of the model turns that issued memory tool calls",
+        "  + tool execution time. Block means over Questions; share is of First-Step Time.",
+        f"{'Questions':<9} {'Memory calls':>12} {'Turns before':>12} {'First-Step':>10} "
+        f"{'Memory ovh':>10} {'Tool exec':>9} {'Share':>7} {'Ovh, all steps':>14}",
+        f"{'':<9} {'per Question':>12} {'1st action':>12} {'(s)':>10} {'(s)':>10} {'(s)':>9} "
+        f"{'':>7} {'(s)':>14}",
         *(
-            f"{b.label:>10} {b.first_step_seconds:>15.1f} {b.memory_seconds:>11.1f} "
-            f"{b.memory_share:>7.1%}"
+            f"{b.label:<9} {_num(b.memory_calls, '.2f'):>12} "
+            f"{_num(b.turns_before_first_action, '.2f'):>12} {b.first_step_seconds:>10.1f} "
+            f"{_num(b.memory_overhead_seconds, '.1f'):>10} {b.tool_seconds:>9.2f} "
+            f"{_num(b.memory_share, '.1%'):>7} {_num(b.question_overhead_seconds, '.1f'):>14}"
             for b in summary.blocks
+        ),
+    ]
+    total = sum(b.questions for b in summary.blocks)
+    computed = sum(b.overhead_questions for b in summary.blocks)
+    if computed < total:
+        lines.append(
+            f"Memory overhead not computable for {total - computed} of {total} Questions: the "
+            "artifact has no per-model-turn latency and its model_calls cannot be matched to "
+            "steps (n/a above; Tool exec is still the measured tool execution time)."
+        )
+    if summary.derived_questions:
+        lines.append(
+            f"{summary.derived_questions} Questions predate per-turn recording: their turns were "
+            "recovered by matching model_calls to step latencies (a step's last turn is its "
+            "action; steps whose extra turns cannot be told apart from nudges are n/a)."
+        )
+    return "\n".join(lines)
+
+
+def format_side_by_side(summaries: list[ArtifactSummary]) -> str:
+    """Mean First-Step Time per block, one column per Memory Setup."""
+    width = max(10, *(len(s.label) for s in summaries)) + 1
+    lines = [
+        "Mean First-Step Time (s) by block of Questions, per setup:",
+        f"{'Questions':<10}" + "".join(f"{s.label:>{width}}" for s in summaries),
+        *(
+            f"{block.label:<10}"
+            + "".join(f"{s.blocks[i].first_step_seconds:>{width}.1f}" for s in summaries)
+            for i, block in enumerate(summaries[0].blocks)
         ),
     ]
     return "\n".join(lines)
@@ -70,13 +109,17 @@ def main(argv: list[str] | None = None) -> None:
         "--artifacts",
         nargs="+",
         type=Path,
-        help="our Run artifacts (files or directories): Memory Time share of First-Step Time",
+        help="our Run artifacts (files or directories): memory overhead and its share of "
+        "First-Step Time; several setups are shown side by side",
     )
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/hf-logs"))
     args = parser.parse_args(argv)
     if args.artifacts:
         runs = [load_run_artifact(p) for p in find_artifacts(args.artifacts)]
-        print(format_artifact_summary(summarise_artifacts(runs)))
+        summaries = summarise_by_setup(runs)
+        print("\n\n".join(format_artifact_summary(s) for s in summaries))
+        if len(summaries) > 1:
+            print("\n" + format_side_by_side(summaries))
         return
     if not (args.model and args.setup):
         parser.error("give --artifacts, or both --model and --setup for a published log")
