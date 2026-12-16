@@ -1,6 +1,7 @@
 """`logmem-analyze`: per-Question metrics from Hatchery's published CL-bench logs."""
 
 import argparse
+import json
 from pathlib import Path
 
 from logmem_study.analysis import (
@@ -12,6 +13,13 @@ from logmem_study.analysis import (
     summarise_by_setup,
 )
 from logmem_study.hf import MODELS, SYSTEMS, fetch_log
+from logmem_study.scoregap import (
+    format_score_gap,
+    load_question_infos,
+    our_runs,
+    published_runs,
+)
+from logmem_study.upstream import UPSTREAM_DIR
 
 
 def format_summary(summary: LogSummary) -> str:
@@ -112,8 +120,30 @@ def main(argv: list[str] | None = None) -> None:
         help="our Run artifacts (files or directories): memory overhead and its share of "
         "First-Step Time; several setups are shown side by side",
     )
+    parser.add_argument(
+        "--score-gap",
+        action="store_true",
+        help="with --artifacts, --model and --setup: score by block, difficulty and category, "
+        "our Runs versus the published log",
+    )
+    parser.add_argument(
+        "--questions-dir",
+        type=Path,
+        default=UPSTREAM_DIR / "data" / "database_exploration",
+        help="upstream question files (to recover our Questions' ids and difficulty)",
+    )
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/hf-logs"))
     args = parser.parse_args(argv)
+    if args.score_gap:
+        if not (args.artifacts and args.model and args.setup):
+            parser.error("--score-gap needs --artifacts, --model and --setup")
+        pre, post = load_question_infos(args.questions_dir)
+        artifacts = [json.loads(p.read_text()) for p in find_artifacts(args.artifacts)]
+        ours = our_runs(artifacts, pre, post)
+        known = {q.question_id: q for q in pre + post}
+        published = published_runs(fetch_log(args.cache_dir, args.model, args.setup), known)
+        print(format_score_gap(ours, published))
+        return
     if args.artifacts:
         runs = [load_run_artifact(p) for p in find_artifacts(args.artifacts)]
         summaries = summarise_by_setup(runs)
