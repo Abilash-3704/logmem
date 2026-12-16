@@ -107,6 +107,13 @@ class RawLog:
         assert session_id is not None
         return session_id
 
+    def turns_of(self, session_id: int) -> list[tuple[int, str, str]]:
+        """(seq, role, content) of every turn of one Session; empty if there is no such Session."""
+        return self._reader.execute(
+            "SELECT seq, role, content FROM turns WHERE session_id = ? ORDER BY seq",
+            (session_id,),
+        ).fetchall()
+
     # The four tools -------------------------------------------------------------------
 
     def list_sessions(self, limit: int = 20) -> str:

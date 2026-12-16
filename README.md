@@ -38,3 +38,8 @@ discovered by name: the upstream-registered system `logmem_<name with - as _>` i
 stops cleanly (exit 2) when the guard trips. `icl` (the upstream ICL system) runs on Luna only and is left out of
 other models' grids. `--results` prints one row per Benchmark, Memory Setup and model (mean ± sd across complete
 Runs; Stale Fact errors are wrong answers in Q21-40 given without any Exploratory Query).
+
+## BIRD Exploration Mode (ticket 11)
+
+A second Benchmark, BIRD Mini-Dev with the schema hidden, in `src/logmem_study/bird.py`. How to obtain
+the (CC-BY-SA-4.0) data, the chosen databases and the grading rule: `bird/README.md`.
