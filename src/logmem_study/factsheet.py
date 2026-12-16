@@ -1,8 +1,8 @@
 """The Fact Sheet Memory Setup: Facts written by the Background Step, loaded next Session.
 
-No Index and no stale-fact checks: the simple background-memory baseline. The Raw Log is
-shared with the other Memory Setups (Facts point into it) but is not offered to the agent as
-tools here. The Fact machinery itself lives in the standalone `logmem` package.
+No Index and no stale-Fact checks (a Fact marked stale stays, flagged): the simple baseline.
+The Raw Log is shared with the other Memory Setups (Facts point into it) but is not offered
+to the agent as tools here. The Fact machinery itself lives in the standalone `logmem` package.
 """
 
 from typing import Any
@@ -49,6 +49,10 @@ class FactSheetMemory:
         return self.facts.evictions
 
     @property
+    def stale_reports(self) -> list[dict[str, Any]]:
+        return self.facts.stale_reports
+
+    @property
     def background_provider(self) -> Provider:
         return self.step.provider
 
@@ -78,3 +82,4 @@ class FactSheetMemory:
             self.raw.log,
             config.max_claim_chars,
         )
+        self.facts.close_session(session_id, question_number)  # report only: no checks

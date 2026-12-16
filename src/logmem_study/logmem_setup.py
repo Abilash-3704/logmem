@@ -18,6 +18,12 @@ Also fill index_entry with one Index entry for this Session. The Index holds poi
 Sessions, not content: summary is at most 3 short lines saying what the Session asked and found; \
 tables and columns list the ones its queries used (names exactly as written in the SQL)."""
 
+STALE_PROMPT = """\
+Facts on the Fact Sheet flagged SUSPECT had a query on their tables or columns fail or return \
+nothing during this Session. For each, list it in suspect_verdicts: "confirm" if this Session \
+shows it is still true, "drop" if it is wrong now or you cannot tell. A Fact this Session \
+shows to be no longer true is dropped too (set its status to "stale")."""
+
 INDEX_OUTPUTS: dict[str, Any] = {
     "index_entry": {
         "type": "object",
@@ -27,7 +33,18 @@ INDEX_OUTPUTS: dict[str, Any] = {
             "columns": {"type": "array", "items": {"type": "string"}},
         },
         "required": ["summary"],
-    }
+    },
+    "suspect_verdicts": {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "integer"},
+                "verdict": {"type": "string", "enum": ["confirm", "drop"]},
+            },
+            "required": ["id", "verdict"],
+        },
+    },
 }
 
 
@@ -35,7 +52,9 @@ def logmem_background_config(
     base: BackgroundConfig = DEFAULT_BACKGROUND_CONFIG,
 ) -> BackgroundConfig:
     """The shared Background Step configuration plus the Index additions, nothing else."""
-    return replace(base, extra_prompt=INDEX_PROMPT, extra_outputs=INDEX_OUTPUTS)
+    return replace(
+        base, extra_prompt=f"{INDEX_PROMPT}\n\n{STALE_PROMPT}", extra_outputs=INDEX_OUTPUTS
+    )
 
 
 _PROMPT = """\
@@ -44,7 +63,9 @@ Log. Memory tools do not count against the query budget:
 - recall(query): search the Fact Sheet and the Index (one entry per earlier Session: summary, \
 tables, the SQL it ran, and a pointer to the Session). Any of your words may match, and word \
 forms match ("reviewed" finds "reviews"); a table name finds the Sessions that used it. An empty \
-query lists every Index entry. Index entries marked stale ran SQL that errored.
+query lists every Index entry. Index entries marked stale ran SQL that errored. If a query of \
+yours fails or comes back empty, Facts about those tables become suspect and recall hides \
+them: fall back to search and query on the Raw Log.
 - search(query): full-text search over every turn of the Raw Log.
 - query(sql): read-only SQL over the Raw Log tables; use describe to see them.
 - describe(): the Raw Log's table layout and Fact Sheet statistics.
@@ -110,13 +131,38 @@ class LogmemMemory:
                 return self.core.describe()
         raise KeyError(tool)
 
+    @property
+    def stale_reports(self) -> list[dict[str, Any]]:
+        return self.core.facts.stale_reports
+
+    def observe_query(self, sql: str, observation: str) -> None:
+        """The environment's reply to a QUERY. Drops the "Query result (...)" header first."""
+        result = observation
+        if result.startswith("Query result"):
+            result = result.partition(":")[2]
+        self.core.observe_query(sql, result)
+
     def record_session(self, question_number, turns, started_at, ended_at) -> None:
         session_id = self.core.add_session(question_number, turns, started_at, ended_at)
-        output = self.step.run(session_id, question_number, turns, self.core.facts.sheet.render())
+        output = self.step.run(session_id, question_number, turns, self.core.render_sheet())
         config = self.step.config
         self.core.apply_facts(
-            session_id, output.facts[: config.max_facts_per_step], config.max_claim_chars
+            session_id,
+            output.facts[: config.max_facts_per_step],
+            config.max_claim_chars,
+            _verdicts(output.arguments.get("suspect_verdicts")),
+            question_number,
         )
         self.core.add_index_entry(
             session_id, question_number, turns, output.arguments.get("index_entry")
         )
+
+
+def _verdicts(raw: Any) -> dict[int, str]:
+    out: dict[int, str] = {}
+    for item in raw if isinstance(raw, list) else []:
+        try:
+            out[int(item["id"])] = str(item["verdict"])
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out

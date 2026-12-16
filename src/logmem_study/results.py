@@ -3,10 +3,12 @@
 One row per Benchmark, Memory Setup and model, over the complete Runs. Spread is the sample
 standard deviation across Runs (shown only with two or more Runs). Aborted Runs are left out.
 
-Stale Fact errors after the Schema Change: Questions 21-40 answered wrongly without a single
-Exploratory Query, that is, answered from memory without checking the changed database. This is
-a behavioural proxy computed from the artifact alone; it also counts a wrong answer that came
-from a plain guess, so it is an upper bound for setups with no memory.
+Stale Fact errors after the Schema Change: Questions 21-40 answered wrongly after the agent was
+served a Fact that the Question's Background Step found stale (recorded per Question as
+`stale_facts.served_stale`; see docs/run-artifacts.md). Artifacts without that record (older
+Runs, and setups with no Facts) fall back to a behavioural proxy: a wrong answer without a single
+Exploratory Query, that is, answered from memory without checking the changed database. The proxy
+also counts a wrong answer that came from a plain guess, so it is an upper bound.
 """
 
 import statistics
@@ -72,6 +74,8 @@ def _stale_errors(run: RunArtifact) -> float | None:
     after = [q for q in run.questions if q.number >= 21]
     if any(q.correct is None for q in after):
         return None
+    if after and all(q.stale_facts is not None for q in after):
+        return float(sum(1 for q in after if not q.correct and q.stale_facts["served_stale"]))
     return float(sum(1 for q in after if not q.correct and q.exploratory_queries == 0))
 
 

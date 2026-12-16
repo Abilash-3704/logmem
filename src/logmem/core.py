@@ -6,6 +6,7 @@ and the Index summary) is the caller's job: it passes the proposals to `apply_fa
 `add_index_entry`.
 """
 
+import re
 import shutil
 import tempfile
 from dataclasses import dataclass, field
@@ -20,6 +21,14 @@ MISS_HINT = (
     "Nothing matched in the Fact Sheet or Index. Try `search` for full-text search of the Raw Log."
 )
 MAX_RESULTS = 10
+FALLBACK_NOTICE = (
+    "WARNING: a query just failed or returned nothing, so the Facts that name its tables or "
+    "columns are suspect and hidden for the rest of this Session. Do not rely on them or on "
+    "Index entries about those tables: fall back to the Raw Log (`search`, `query`) and "
+    "check the live database."
+)
+_ERROR_MARKERS = ("sql error", "error:", "no such")
+_EMPTY_RESULTS = {"", "[]", "()", "(no results)", "(no rows)", "no results", "none"}
 
 
 @dataclass
@@ -27,6 +36,7 @@ class RecallResult:
     facts: list[Fact] = field(default_factory=list)
     entries: list[IndexEntry] = field(default_factory=list)
     hint: str = ""
+    notice: str = ""  # stale-Fact warning, shown with any result
 
     @property
     def empty(self) -> bool:
@@ -34,8 +44,8 @@ class RecallResult:
 
     def render(self) -> str:
         if self.empty:
-            return self.hint
-        parts = []
+            return "\n\n".join(p for p in (self.notice, self.hint) if p)
+        parts = [self.notice] if self.notice else []
         if self.facts:
             parts.append("Facts:\n" + "\n".join(f.render() for f in self.facts))
         if self.entries:
@@ -53,10 +63,16 @@ class Logmem:
         max_facts: int = MAX_FACTS,
         max_tokens: int = MAX_TOKENS,
     ) -> None:
-        """`directory` holds the Raw Log; by default a fresh temporary one, removed on close."""
+        """Stale-Fact checks are always on here: a query error or empty result makes the Facts
+        naming its tables or columns suspect for the rest of the Session (`observe_query`), and
+        `apply_facts` drops contradicted Facts and resolves the suspect ones.
+
+        `directory` holds the Raw Log; by default a fresh temporary one, removed on close."""
         self._own_dir = directory is None
         self._given_dir = directory
         self.facts = FactStore(max_facts, max_tokens)
+        self.suspects: dict[int, str] = {}  # Fact id -> trigger ("error" or "empty")
+        self.drops: list[dict[str, Any]] = []  # every dropped Fact: id, session, reason
         self._open()
 
     def _open(self) -> None:
@@ -77,6 +93,8 @@ class Logmem:
         if self._given_dir is not None:
             (self._dir / "raw.db").unlink(missing_ok=True)
         self.facts.reset()
+        self.suspects.clear()
+        self.drops.clear()
         self._open()
 
     # ---- entry points -----------------------------------------------------------------
@@ -90,9 +108,75 @@ class Logmem:
         return session_id
 
     def apply_facts(
-        self, session_id: int, proposals: list[dict[str, Any]], max_claim_chars: int = 300
-    ) -> None:
+        self,
+        session_id: int,
+        proposals: list[dict[str, Any]],
+        max_claim_chars: int = 300,
+        verdicts: dict[int, str] | None = None,
+        question_number: int | None = None,
+    ) -> dict[str, Any]:
+        """The Background Step's end. Adds the proposed Facts, then:
+        - drops Facts the step marked stale (contradicted by this newer Session);
+        - resolves each suspect Fact: `verdicts[id]` "confirm" keeps it, anything else drops
+          it, and a suspect the step refreshed (re-proposed as active) is confirmed.
+        Returns the Session's stale-Fact report (also kept in `facts.stale_reports`)."""
+        before = dict(self.facts.sheet.facts)
         self.facts.apply(proposals, session_id, self.log, max_claim_chars)
+        suspect = sorted(self.suspects)
+        dropped: list[int] = []
+        for fact_id, fact in list(self.facts.sheet.facts.items()):
+            if fact.status == "stale":
+                self._drop(fact_id, session_id, "contradicted")
+                dropped.append(fact_id)
+        for fact_id, trigger in list(self.suspects.items()):
+            fact = self.facts.sheet.facts.get(fact_id)
+            if fact is None:
+                continue
+            refreshed = before.get(fact_id) is not fact
+            if refreshed or (verdicts or {}).get(fact_id) == "confirm":
+                continue
+            self._drop(fact_id, session_id, f"suspect ({trigger}), not confirmed")
+            dropped.append(fact_id)
+        self.suspects.clear()
+        return self.facts.close_session(session_id, question_number, suspect, dropped)
+
+    def _drop(self, fact_id: int, session_id: int, reason: str) -> None:
+        del self.facts.sheet.facts[fact_id]
+        self.drops.append({"fact": fact_id, "session": session_id, "reason": reason})
+
+    def observe_query(self, sql: str, result: str) -> list[int]:
+        """The agent ran `sql` against the live database and got `result`. If that was an error
+        or an empty result, every active Fact naming a table or column in the query becomes
+        suspect (hidden from `recall` for the rest of the Session). Returns the new suspects."""
+        text = result.strip().lower()
+        if any(m in text for m in _ERROR_MARKERS):
+            trigger = "error"
+        elif text in _EMPTY_RESULTS:
+            trigger = "empty"
+        else:
+            return []
+        used = _words(sql)
+        new = [
+            f.id
+            for f in self.facts.sheet.facts.values()
+            if f.status == "active" and f.id not in self.suspects and f.names() & used
+        ]
+        for fact_id in new:
+            self.suspects[fact_id] = trigger
+        return new
+
+    def suspect_facts(self) -> list[Fact]:
+        return [self.facts.sheet.facts[i] for i in self.suspects if i in self.facts.sheet.facts]
+
+    def render_sheet(self) -> str:
+        """The Fact Sheet as the Background Step sees it, suspect Facts flagged."""
+        lines = []
+        for fact in self.facts.sheet.facts.values():
+            line = fact.render()
+            if fact.id in self.suspects:
+                line = f"{line} (SUSPECT: a query on it {_TRIGGER_TEXT[self.suspects[fact.id]]})"
+            lines.append(line)
+        return "\n".join(lines)
 
     def add_index_entry(
         self, session_id: int, question_number: int | None, turns: list[Turn], proposal: Any = None
@@ -111,16 +195,20 @@ class Logmem:
 
     def start_session(self) -> str:
         """The Fact Sheet text to load at the start of a new Session."""
+        self.suspects.clear()
         return self.facts.start_session()
 
     # ---- the four tools ---------------------------------------------------------------
 
     def recall(self, query: str = "") -> RecallResult:
+        notice = FALLBACK_NOTICE if self.suspects else ""
         if not query.strip():
-            return RecallResult(entries=self.index.all())
+            return RecallResult(entries=self.index.all(), notice=notice)
         matcher = TextMatcher()
         try:
             for fact in self.facts.sheet.facts.values():
+                if fact.id in self.suspects:
+                    continue  # hidden for the rest of the Session
                 matcher.add(fact.id, " ".join([fact.claim, *fact.tables, *fact.columns]))
             counts = matcher.matches(query)
         finally:
@@ -129,7 +217,8 @@ class Logmem:
             (self.facts.sheet.facts[i] for i in counts), key=lambda f: (-counts[f.id], -f.id)
         )[:MAX_RESULTS]
         entries = self.index.search(query, MAX_RESULTS)
-        result = RecallResult(facts, entries)
+        self.facts.served |= {f.id for f in facts}
+        result = RecallResult(facts, entries, notice=notice)
         if result.empty:
             result.hint = MISS_HINT
         return result
@@ -153,6 +242,13 @@ class Logmem:
             f"Index: {len(self.index.entries)} entries. "
             f"Raw Log: {self.log.session_count()} Sessions."
         )
+
+
+_TRIGGER_TEXT = {"error": "failed", "empty": "returned nothing"}
+
+
+def _words(text: str) -> set[str]:
+    return {w.lower() for w in re.findall(r"\w+", text)}
 
 
 def _strings(value: Any) -> list[str]:

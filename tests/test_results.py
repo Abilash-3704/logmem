@@ -9,7 +9,8 @@ from logmem_study.results import first_step_curves, result_rows
 
 def write(path, setup="raw-log", model="luna", seed=0, score=0.5, status="complete",
           first=lambda n: 2.0, explore=lambda n: 2, correct=lambda n: True,
-          memory=lambda n: 1.0, session=0.10, background=0.0):  # fmt: skip
+          memory=lambda n: 1.0, session=0.10, background=0.0,
+          stale=lambda n: None):  # fmt: skip
     qs = [
         {
             "number": n,
@@ -18,6 +19,7 @@ def write(path, setup="raw-log", model="luna", seed=0, score=0.5, status="comple
             "memory_seconds": memory(n),
             "exploratory_queries": explore(n),
             "correct": correct(n),
+            **({"stale_facts": stale(n)} if stale(n) is not None else {}),
         }
         for n in range(1, 41)
     ]
@@ -73,6 +75,17 @@ def test_stale_fact_errors_are_wrong_answers_without_checking_after_the_change(t
           explore=lambda n: 1 if n in (26, 5) else 0)  # fmt: skip
     (r,) = rows(tmp_path)
     assert r.stale_fact_errors.mean == 3.0
+
+
+def test_stale_fact_errors_use_the_recorded_served_stale_facts_when_present(tmp_path):
+    # Q21 wrong after a stale Fact was served; Q22 wrong with none served (a guess, not stale);
+    # Q23 right despite a stale Fact; the old proxy would count Q21, Q22 (no queries).
+    wrong = {21, 22}
+    served = {21: [1], 23: [1]}
+    write(tmp_path / "a.json", correct=lambda n: n not in wrong, explore=lambda n: 0,
+          stale=lambda n: {"served_stale": served.get(n, []), "suspect": []})  # fmt: skip
+    (r,) = rows(tmp_path)
+    assert r.stale_fact_errors.mean == 1.0
 
 
 def test_aborted_runs_are_counted_but_not_averaged(tmp_path):

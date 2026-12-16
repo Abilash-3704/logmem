@@ -249,9 +249,18 @@ class MemoryAgentSystem(ContinualLearningSystem):
     def observe(self, observation: Observation, next_query: Query | None = None) -> None:
         if not observation_marks_instance_complete(observation):
             self._feedback = observation.content
+            self._notify_query_result(observation.content)
             return
         self._turn("user", f"FEEDBACK: {observation.content}")
         self._finish_session()
+
+    def _notify_query_result(self, content: str) -> None:
+        """Tell a Memory Setup that checks Facts what the live database answered. The CL-bench
+        Schema Change notice is not special-cased: only query results are passed on."""
+        notify = getattr(self.memory, "observe_query", None)
+        last = next((t.content for t in reversed(self._turns) if t.role == "assistant"), "")
+        if notify and last.startswith("QUERY: "):
+            notify(last[len("QUERY: ") :], content)
 
     def _finish_session(self) -> None:
         """Store the finished Session verbatim in memory (idempotent)."""
@@ -278,6 +287,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
                 for phase in Phase
             }
             first = q.steps[0] if q.steps else None
+            stale = {r["question"]: r for r in getattr(self.memory, "stale_reports", [])}
             questions.append(
                 {
                     "number": q.number,
@@ -287,6 +297,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
                     "exploratory_queries": sum(1 for s in q.steps if s.action == "QUERY"),
                     "cost_usd": cost,
                     "steps": [vars(s) for s in q.steps],
+                    **({"stale_facts": _stale_entry(stale[q.number])} if q.number in stale else {}),
                 }
             )
         return {
@@ -302,6 +313,10 @@ class MemoryAgentSystem(ContinualLearningSystem):
                 for phase in Phase
             },
         }
+
+
+def _stale_entry(report: dict[str, Any]) -> dict[str, list[int]]:
+    return {k: report[k] for k in ("suspect", "dropped", "served_stale")}
 
 
 def build_provider(

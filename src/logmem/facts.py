@@ -166,11 +166,15 @@ class FactStore:
         self.sheet = FactSheet(self.max_facts, self.max_tokens)
         self.rejections: list[dict[str, Any]] = []
         self.evictions: list[dict[str, Any]] = []
+        # One record per Session: the Facts it saw suspect, dropped, and served stale.
+        self.stale_reports: list[dict[str, Any]] = []
         self._loaded: set[int] = set()
+        self.served: set[int] = set()  # Facts shown to the agent this Session
 
     def start_session(self) -> str:
         """The Fact Sheet text for a new Session; notes which Facts that Session started with."""
         self._loaded = set(self.sheet.facts)
+        self.served = set(self._loaded)
         for fact in self.sheet.facts.values():
             fact.times_loaded += 1
         if not self.sheet.facts:
@@ -180,6 +184,27 @@ class FactStore:
             "(source = Session and turn numbers). They may be wrong now, because the database "
             "can change between questions: verify before relying on one.\n" + self.sheet.render()
         )
+
+    def close_session(
+        self,
+        session_id: int,
+        question_number: int | None,
+        suspect: list[int] = (),  # type: ignore[assignment]
+        dropped: list[int] = (),  # type: ignore[assignment]
+    ) -> dict[str, Any]:
+        """Record this Session's stale-Fact report. `served_stale` is the Facts shown to the
+        agent in this Session that the Session's Background Step then found stale: dropped, or
+        marked stale (a Fact Sheet keeps those, still flagged)."""
+        stale = {i for i, f in self.sheet.facts.items() if f.status == "stale"} | set(dropped)
+        report = {
+            "session": session_id,
+            "question": question_number,
+            "suspect": sorted(suspect),
+            "dropped": sorted(dropped),
+            "served_stale": sorted(self.served & stale),
+        }
+        self.stale_reports.append(report)
+        return report
 
     def mark_used(self, turns: list[Turn]) -> None:
         touched: set[str] = set()

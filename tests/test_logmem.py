@@ -161,13 +161,13 @@ def test_logmem_run_writes_entry_and_agent_can_recall(tmp_path):
     assert not system.memory.core.index.entries
 
 
-def test_fact_sheet_and_logmem_background_steps_are_identical_apart_from_the_index():
+def test_fact_sheet_and_logmem_background_steps_are_identical_apart_from_logmem_additions():
     base, lm = DEFAULT_BACKGROUND_CONFIG, logmem_background_config()
     assert lm.model == base.model == "luna"
     assert dataclasses.replace(lm, extra_prompt="", extra_outputs={}) == base
     assert lm.instructions.startswith(base.instructions)
     base_props, lm_props = base.tool().parameters["properties"], lm.tool().parameters["properties"]
-    assert set(lm_props) - set(base_props) == {"index_entry"}
+    assert set(lm_props) - set(base_props) == {"index_entry", "suspect_verdicts"}
     assert {k: lm_props[k] for k in base_props} == base_props
 
 
@@ -206,3 +206,156 @@ def test_logmem_is_registered_and_listed_by_batch_dry_run(capsys):
     from src.registry import SYSTEMS_REGISTRY
 
     assert "logmem_logmem" in SYSTEMS_REGISTRY
+
+
+# ---- stale-Fact checks (Seam A: real SQLite before/after a renamed column) ----------------
+
+OLD_FACT = {
+    "claim": "products.name is the product name",
+    "tables": ["products"],
+    "columns": ["name"],
+    "first_turn": 2,
+    "last_turn": 3,
+}
+# The newer Session (sourced there) shows `name` is gone: it names only what it saw.
+STALE_UPDATE = {
+    "id": 1,
+    "claim": "products.name no longer exists (renamed)",
+    "tables": ["products"],
+    "first_turn": 2,
+    "last_turn": 3,
+    "status": "stale",
+}
+
+
+class Agent:
+    """Runs one fixed SQL per Question, then answers."""
+
+    def __init__(self, sqls):
+        self.sqls = sqls
+        self.question = 0
+
+    def rules(self):
+        def run(s):
+            return Call("run_sql", {"sql": self.sqls[self.question - 1]})
+
+        return [
+            Rule(lambda s: s.queries_so_far == 0, run),
+            Rule(lambda s: True, lambda s: Call("answer", {"value": "ukulele"})),
+        ]
+
+
+def stale_system(tmp_path, memory_cls, config, session_two_sql, background_two, verdicts=None):
+    """Question 1 teaches the Fact on the old database; Question 2 runs `session_two_sql` on
+    the changed one and its Background Step sends `background_two`."""
+    clock = ManualClock(auto_tick=0.01)
+    agent = Agent(["SELECT name FROM products", session_two_sql])
+    state = {"n": 0}
+    extra = {"suspect_verdicts": verdicts} if verdicts else {}
+
+    def background(s):
+        state["n"] += 1
+        if state["n"] == 1:
+            return Call("submit_facts", {"facts": [OLD_FACT]})
+        return Call("submit_facts", {"facts": background_two, **extra})
+
+    backend = ScriptedBackend(
+        clock, rules=agent.rules(), background_rules=[Rule(lambda s: True, background)]
+    )
+    guard = SpendingGuard(tmp_path / "ledger.json", 100.0)
+    step = BackgroundStep(Provider(backend, LUNA, clock, guard), config)
+    system = MemoryAgentSystem(
+        memory_cls(step), Provider(backend, AGENT_MODEL, clock, guard), clock
+    )
+    before, after = make_db(tmp_path / "a.db", "name"), make_db(tmp_path / "b.db", "title")
+    agent.question = 1
+    run_question(system, before, 1)
+    agent.question = 2
+    run_question(system, after, 2)
+    run_question(system, after, 3)  # the Background Step of Question 2 has run
+    return system
+
+
+TRIGGERS = {
+    "query-error": ("SELECT name FROM products", []),
+    "empty-result": ("SELECT * FROM products WHERE id = 99", []),
+    "contradicting-session": ("SELECT title FROM products", [STALE_UPDATE]),
+}
+
+
+def fact_ids(system):
+    mem = system.memory
+    return set((mem.core.facts if hasattr(mem, "core") else mem.facts).sheet.facts)
+
+
+@pytest.mark.parametrize("trigger", TRIGGERS)
+def test_logmem_drops_the_stale_fact_on_each_trigger(tmp_path, trigger):
+    sql, proposals = TRIGGERS[trigger]
+    system = stale_system(tmp_path, LogmemMemory, logmem_background_config(), sql, proposals)
+    assert fact_ids(system) == set()
+    assert system.memory.core.drops[0]["fact"] == 1
+    art = system.get_run_artifacts()["questions"]
+    assert art[1]["stale_facts"]["dropped"] == [1] and art[1]["stale_facts"]["served_stale"] == [1]
+    assert art[0]["stale_facts"] == {"suspect": [], "dropped": [], "served_stale": []}
+
+
+@pytest.mark.parametrize("trigger", TRIGGERS)
+def test_fact_sheet_control_keeps_the_stale_fact_on_each_trigger(tmp_path, trigger):
+    sql, proposals = TRIGGERS[trigger]
+    system = stale_system(tmp_path, FactSheetMemory, DEFAULT_BACKGROUND_CONFIG, sql, proposals)
+    assert fact_ids(system) == {1}
+    art = system.get_run_artifacts()["questions"][1]["stale_facts"]
+    assert art["suspect"] == [] and art["dropped"] == []
+
+
+def test_suspect_fact_confirmed_by_the_background_step_is_kept(tmp_path):
+    system = stale_system(
+        tmp_path,
+        LogmemMemory,
+        logmem_background_config(),
+        "SELECT * FROM products WHERE id = 99",
+        [],
+        verdicts=[{"id": 1, "verdict": "confirm"}],
+    )
+    assert fact_ids(system) == {1}
+    assert system.get_run_artifacts()["questions"][1]["stale_facts"]["suspect"] == [1]
+
+
+def test_suspect_facts_are_hidden_with_a_fallback_notice_for_the_rest_of_the_session(mem):
+    sid = add(mem, session("SELECT name FROM products"), "p", ["products"])
+    mem.apply_facts(sid, [OLD_FACT])
+    mem.start_session()
+    assert "products.name" in mem.recall("name").render()
+    assert mem.observe_query("SELECT name FROM products", "ERROR: no such column: name") == [1]
+    out = mem.recall("name").render()
+    assert "products.name" not in out and "Raw Log" in out and "fall back" in out
+    assert "fall back" in mem.recall("").render()
+    mem.start_session()  # a new Session starts clean
+    assert not mem.suspects
+
+
+def test_unrelated_queries_and_good_results_make_nothing_suspect(mem):
+    sid = add(mem, session("SELECT name FROM products"), "p", ["products"])
+    mem.apply_facts(sid, [OLD_FACT])
+    assert mem.observe_query("SELECT name FROM products", "[('ukulele',)]") == []
+    assert mem.observe_query("SELECT * FROM users", "(no results)") == []
+    assert mem.observe_query("SELECT * FROM products", "(no results)") == [1]
+
+
+def test_schema_change_notice_gets_no_special_handling(tmp_path):
+    system = stale_system(tmp_path, LogmemMemory, logmem_background_config(),
+                          "SELECT title FROM products", [])  # fmt: skip
+    notice = "NOTICE: The live database schema or contents may have changed.\n\n"
+    before = set(system.memory.core.suspects)
+    system.respond(
+        __import__("src.interface", fromlist=["Query"]).Query(
+            notice + "Question 4/40\n\nq",
+            system.memory.__class__
+            and __import__(
+                "src.tasks.database_exploration.task", fromlist=["DatabaseAction"]
+            ).DatabaseAction,
+            instance_id="4",
+            instance_index=3,
+        )
+    )
+    assert set(system.memory.core.suspects) == before == set()

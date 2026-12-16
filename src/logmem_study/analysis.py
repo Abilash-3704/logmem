@@ -186,6 +186,9 @@ class ArtifactQuestion:
     derived: bool = False  # turns recovered from model_calls, not recorded directly
     memory_seconds: float | None = None  # Memory Time over all steps
     correct: bool | None = None  # from the task result; None on aborted Runs
+    # {suspect, dropped, served_stale}: Fact ids; None in artifacts written before it existed
+    # and for Memory Setups without Facts
+    stale_facts: dict[str, list[int]] | None = None
 
 
 @dataclass(frozen=True)
@@ -249,6 +252,7 @@ def _question(q: dict, session_seconds: list[float]) -> ArtifactQuestion:
         q["exploratory_queries"],
         memory_seconds=q.get("memory_seconds"),
         correct=q.get("correct"),
+        stale_facts=q.get("stale_facts"),
     )
     steps = q.get("steps")
     if not steps:

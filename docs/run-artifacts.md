@@ -46,3 +46,20 @@ not computable rather than guessed.
 `memory_setup` is `fact-sheet`. Its Background Step calls (always Luna, ADR 0003) are in
 `model_calls` with `phase: "background"`, tagged with the `question` whose Session they processed,
 and sum into `cost_usd.background` (per Run and per Question), apart from `cost_usd.session`.
+
+## Stale Fact records
+
+`questions[].stale_facts` (added without a version bump; absent in earlier artifacts and in
+setups without Facts, i.e. `no-memory`, `icl`, `raw-log`) is `{suspect, dropped, served_stale}`,
+lists of Fact ids for that Question's Session:
+
+- `suspect`: Facts made suspect during the Session (logmem only: a query error or empty result
+  on a table or column they name). Always empty for `fact-sheet`, which has no stale checks.
+- `dropped`: Facts removed by the Session's Background Step (logmem only): contradicted by the
+  Session, or suspect and not confirmed. `fact-sheet` keeps stale Facts, flagged, so it drops none.
+- `served_stale`: Facts shown to the agent in the Session (loaded at its start, or returned by
+  `recall`) that the Background Step then found stale (dropped, or marked stale and kept).
+
+`logmem-analyze --results` computes Stale Fact errors (Questions 21-40) as the Questions answered
+wrongly with a non-empty `served_stale`. A Run whose Questions 21-40 lack `stale_facts` uses the
+old proxy (wrong answer with no Exploratory Query) instead.
