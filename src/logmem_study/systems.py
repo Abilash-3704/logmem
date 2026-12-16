@@ -24,6 +24,7 @@ from logmem_study.background import BackgroundStep, build_background_provider
 from logmem_study.clock import Clock, SystemClock
 from logmem_study.factsheet import FactSheetMemory
 from logmem_study.ledger import DEFAULT_LEDGER_PATH, DEFAULT_LIMIT_USD, SpendingGuard
+from logmem_study.logmem_setup import LogmemMemory, logmem_background_config
 from logmem_study.memory import ACTION_TOOLS, MemorySetup, NoMemory, RawLogMemory, system_prompt
 from logmem_study.models import DEFAULT_MODEL, DEFAULT_MODELS_PATH, load_model
 from logmem_study.provider import (
@@ -357,3 +358,11 @@ class FactSheetSystem(_ConfiguredSystem):
     def make_memory(self, provider: Provider, models_path: str) -> MemorySetup:
         background = build_background_provider(provider, models_path=Path(models_path))
         return FactSheetMemory(BackgroundStep(background))
+
+
+@register_system("logmem_logmem")
+class LogmemSystem(_ConfiguredSystem):
+    def make_memory(self, provider: Provider, models_path: str) -> MemorySetup:
+        config = logmem_background_config()
+        background = build_background_provider(provider, config, Path(models_path))
+        return LogmemMemory(BackgroundStep(background, config))

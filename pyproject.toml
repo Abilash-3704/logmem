@@ -29,7 +29,7 @@ requires = ["uv_build>=0.13.6,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = "logmem_study"
+module-name = ["logmem", "logmem_study"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
