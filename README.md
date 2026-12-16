@@ -25,3 +25,8 @@ model prices filled in `config/models.json` (they are `null` on purpose).
 Questions within each half only. The spend limit applies to the whole ledger (`.cache/spend-ledger.json`,
 `--ledger` to use another), so it spans runs. Run artifact format: `docs/run-artifacts.md`.
 Upstream CL-bench is the submodule `third_party/continual-learning-bench`, pinned at `5f8c50eb`; see `NOTICE`.
+
+## BIRD Exploration Mode (ticket 11)
+
+A second Benchmark, BIRD Mini-Dev with the schema hidden, in `src/logmem_study/bird.py`. How to obtain
+the (CC-BY-SA-4.0) data, the chosen databases and the grading rule: `bird/README.md`.
