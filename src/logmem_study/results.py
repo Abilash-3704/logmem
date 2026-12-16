@@ -172,10 +172,9 @@ def plot_first_step_time(runs: list[RunArtifact], model: str, path: Path) -> Pat
         ys = [points[x].mean for x in xs]
         ax.plot(xs, ys, color=color, linewidth=2, label=setup)
         spread = [points[x].sd or 0.0 for x in xs]
-        ax.fill_between(
-            xs, [y - s for y, s in zip(ys, spread, strict=True)], [y + s for y, s in zip(ys, spread, strict=True)],
-            color=color, alpha=0.15, linewidth=0,
-        )  # fmt: skip
+        lower = [y - s for y, s in zip(ys, spread, strict=True)]
+        upper = [y + s for y, s in zip(ys, spread, strict=True)]
+        ax.fill_between(xs, lower, upper, color=color, alpha=0.15, linewidth=0)
         ax.annotate(setup, (xs[-1], ys[-1]), xytext=(6, 0), textcoords="offset points",
                     color=ink, fontsize=9, va="center")  # fmt: skip
     ax.axvline(20.5, color=muted, linestyle="--", linewidth=1)

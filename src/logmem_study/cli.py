@@ -14,7 +14,6 @@ from logmem_study.analysis import (
 )
 from logmem_study.hf import MODELS, SYSTEMS, fetch_log
 from logmem_study.results import format_results_table, plot_first_step_time, result_rows
-
 from logmem_study.scoregap import (
     format_score_gap,
     load_question_infos,
