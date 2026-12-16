@@ -22,11 +22,6 @@ from logmem_study.ledger import DEFAULT_LEDGER_PATH, SpendLimitExceeded
 from logmem_study.models import DEFAULT_MODEL, DEFAULT_MODELS_PATH
 
 DEFAULT_LIMIT_USD = 2.0  # the Week-1 gate; the project-wide default is 18 (ledger.py)
-SETUPS = {
-    "no-memory": "logmem_no_memory",
-    "raw-log": "logmem_raw_log",
-    "fact-sheet": "logmem_fact_sheet",
-}
 BENCHMARK = "database_exploration"
 VARIANT = "schema_drift"
 
@@ -46,10 +41,47 @@ def merge_task_result(artifact: dict, result) -> dict:
     return artifact
 
 
+def write_artifact(path: Path, artifact: dict) -> None:
+    """Atomic, so an interrupted batch never leaves a half-written file that looks finished."""
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(artifact, indent=1))
+    tmp.replace(path)
+
+
+def execute_run(setup: str, system_class: type, seed: int, provider, clock, out: Path) -> Path:
+    """One Run of one Memory Setup on one seed; writes its artifact and returns the path.
+
+    Needs the upstream harness on `sys.path` and the working directory in the upstream repo. On a
+    spending-guard stop it writes the partial artifact (status `aborted_spend_limit`) and
+    re-raises `SpendLimitExceeded`.
+    """
+    from src.runtime.runner import run_task
+    from src.tasks.database_exploration.task import DatabaseExploration
+
+    system = system_class(provider=provider, clock=clock)
+    task = DatabaseExploration(variant=VARIANT, run_index=seed)
+    header = {
+        "benchmark": BENCHMARK,
+        "memory_setup": setup,
+        "model_alias": provider.model.alias,
+        "seed": seed,
+    }
+    path = artifact_path(out, setup, provider.model.alias, seed)
+    try:
+        result = run_task(task, system, show_progress=False, verbose_logging=True)
+    except SpendLimitExceeded:
+        partial = {**system.get_run_artifacts(), **header, "status": "aborted_spend_limit"}
+        write_artifact(path, partial)
+        raise
+    artifact = {**system.get_run_artifacts(), **header, "status": "complete"}
+    write_artifact(path, merge_task_result(artifact, result))
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     load_dotenv()  # reads OPENAI_API_KEY from ./.env if present; real env vars win
     parser = argparse.ArgumentParser(prog="logmem-run", description=__doc__.split("\n\n")[0])
-    parser.add_argument("--setup", choices=sorted(SETUPS), default="raw-log")
+    parser.add_argument("--setup", default="raw-log", help="Memory Setup name (see logmem-batch)")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="luna (default), terra or sol")
     parser.add_argument("--runs", type=int, default=1, help="number of Runs")
     parser.add_argument("--first-seed", type=int, default=0)
@@ -65,48 +97,35 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
 
     upstream.ensure_on_path()
-    from src.runtime.runner import run_task
     from src.tasks.database_exploration.task import DatabaseExploration
 
-    from logmem_study import systems
+    from logmem_study import setups, systems
     from logmem_study.clock import SystemClock
+
+    available = setups.load_setups()
+    if args.setup not in available:
+        parser.error(f"unknown --setup {args.setup!r}; registered: {sorted(available)}")
+    system_class = available[args.setup]
+    allowed = setups.allowed_models(system_class)
+    if allowed and args.model not in allowed:
+        parser.error(f"setup {args.setup!r} runs only on {', '.join(allowed)}")
 
     os.chdir(upstream.UPSTREAM_DIR)
     DatabaseExploration.setup()  # downloads the two databases on first use, if missing
 
     clock = SystemClock()
-    system_class = {
-        "no-memory": systems.NoMemorySystem,
-        "raw-log": systems.RawLogSystem,
-        "fact-sheet": systems.FactSheetSystem,
-    }[args.setup]
     provider = systems.build_provider(args.model, clock, ledger, args.limit, models_file)
     print(f"ledger {ledger}: ${provider.guard.total_usd:.4f} spent so far, limit ${args.limit:.2f}")
 
     for i in range(args.runs):
         seed = args.first_seed + i
-        system = system_class(provider=provider, clock=clock)
-        task = DatabaseExploration(variant=VARIANT, run_index=seed)
-        header = {
-            "benchmark": BENCHMARK,
-            "memory_setup": args.setup,
-            "model_alias": args.model,
-            "seed": seed,
-        }
         try:
-            result = run_task(task, system, show_progress=False, verbose_logging=True)
+            path = execute_run(args.setup, system_class, seed, provider, clock, out)
         except SpendLimitExceeded as exc:
-            partial = {**system.get_run_artifacts(), **header, "status": "aborted_spend_limit"}
-            artifact_path(out, args.setup, args.model, seed).write_text(json.dumps(partial))
             print(f"\nSTOPPED: {exc}", file=sys.stderr)
             return 2
-        artifact = {**system.get_run_artifacts(), **header, "status": "complete"}
-        merge_task_result(artifact, result)
-        path = artifact_path(out, args.setup, args.model, seed)
-        path.write_text(json.dumps(artifact, indent=1))
         print(
-            f"run {i + 1}/{args.runs} seed {seed}: score {result.score:.3f}, "
-            f"spent ${provider.guard.total_usd:.4f} -> {path}"
+            f"run {i + 1}/{args.runs} seed {seed}: spent ${provider.guard.total_usd:.4f} -> {path}"
         )
     return 0
 
