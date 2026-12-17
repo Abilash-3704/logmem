@@ -63,8 +63,11 @@ def database_path(root: Path, db_id: str) -> Path:
     return path
 
 
-def load_questions(path: Path, db_id: str) -> list[dict[str, Any]]:
-    """Questions of one database from a Mini-Dev SQLite file (.jsonl or .json), in file order."""
+def load_questions(path: Path, db_id: str, evidence: bool = False) -> list[dict[str, Any]]:
+    """Questions of one database from a Mini-Dev SQLite file (.jsonl or .json), in file order.
+
+    BIRD's `evidence` hint is left out unless `evidence` is true: it names real columns and
+    tables, so with it Exploration Mode is not schema-blind (see bird/README.md)."""
     text = Path(path).read_text()
     try:
         rows = json.loads(text)
@@ -73,7 +76,8 @@ def load_questions(path: Path, db_id: str) -> list[dict[str, Any]]:
     return [
         {
             "question_id": str(r["question_id"]),
-            "question": (r["question"] + (f"\nHint: {r['evidence']}" if r.get("evidence") else "")),
+            "question": r["question"]
+            + (f"\nHint: {r['evidence']}" if evidence and r.get("evidence") else ""),
             "sql": r["SQL"],
             "difficulty": r.get("difficulty", "unknown"),
         }
@@ -121,6 +125,7 @@ class BirdExploration(DatabaseExploration):
         max_queries_per_question: int = 15,
         seed: int = 42,
         run_index: int | None = None,
+        use_evidence: bool = False,
         **_: Any,
     ):
         self.schedule = self.rollout_schedule = None
@@ -132,7 +137,7 @@ class BirdExploration(DatabaseExploration):
         self.db_path = Path(db_path)
         self.questions_path = Path(questions_path)
         self.db_id = db_id
-        self.all_questions = load_questions(self.questions_path, db_id)
+        self.all_questions = load_questions(self.questions_path, db_id, use_evidence)
         self.num_questions = self.num_instances = num_instances or len(self.all_questions)
         self.max_queries_per_question = max_queries_per_question
         self.seed = seed

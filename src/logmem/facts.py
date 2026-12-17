@@ -31,6 +31,59 @@ def classify_result(result: str) -> str | None:
     return "empty" if body in _EMPTY_RESULTS else None
 
 
+_MISSING = re.compile(r"no such (table|column):\s*([\w.]+)", re.IGNORECASE)
+_NOT_ALIAS = {
+    "where", "join", "on", "left", "right", "inner", "outer", "cross", "natural", "group",
+    "order", "limit", "union", "having", "using", "select", "as", "intersect", "except",
+}  # fmt: skip
+_FROM_ITEM = re.compile(r"\b(?:from|join)\s+([A-Za-z_]\w*)(?:\s+(?:as\s+)?([A-Za-z_]\w*))?", re.I)
+
+
+def _tables_of(sql: str) -> dict[str, str]:
+    """{alias or table name: table} for the FROM / JOIN items of `sql` (lower-cased)."""
+    out: dict[str, str] = {}
+    for table, alias in _FROM_ITEM.findall(sql):
+        table = table.lower()
+        out[table] = table
+        if alias and alias.lower() not in _NOT_ALIAS:
+            out[alias.lower()] = table
+    return out
+
+
+def facts_affected(facts: list["Fact"], sql: str, result: str) -> list["Fact"]:
+    """The active Facts a failed query puts in doubt: only an error saying a table or column is
+    missing counts ("no such table: X" / "no such column: [alias.]X"), and only a Fact that names
+    that very table, or that column on a table the query uses. Other errors (syntax, timeouts),
+    empty results and bare name overlaps (`id`, `attr_key` in two tables) implicate nothing."""
+    if classify_result(result) != "error":
+        return []
+    found = _MISSING.search(result_body(result))
+    if not found:
+        return []
+    kind, name = found.group(1).lower(), found.group(2).lower()
+    active = [f for f in facts if f.status == "active"]
+    if kind == "table":
+        table = name.rsplit(".", 1)[-1]
+        return [
+            f
+            for f in active
+            if table in {t.lower() for t in f.tables}
+            or any(c.lower().startswith(table + ".") for c in f.columns)
+        ]
+    qualifier, _, column = name.rpartition(".")
+    in_query = _tables_of(sql)
+    tables = {in_query.get(qualifier, qualifier)} if qualifier else set(in_query.values())
+    hit = []
+    for f in active:
+        named = {c.lower() for c in f.columns}
+        has_column = column in {_column_name(c) for c in named}
+        qualified = {c.rsplit(".", 1)[0] for c in named if "." in c and _column_name(c) == column}
+        on_table = bool(tables & ({t.lower() for t in f.tables} | qualified))
+        if has_column and (on_table or not f.tables):
+            hit.append(f)
+    return hit
+
+
 def estimate_tokens(text: str) -> int:
     """Rough token count (about 4 characters each); the cap is on this estimate."""
     return -(-len(text) // 4)
@@ -196,11 +249,16 @@ class FactStore:
         self.stale_reports: list[dict[str, Any]] = []
         self._loaded: set[int] = set()
         self.served: set[int] = set()  # Facts shown to the agent this Session
+        self.loaded_names: list[dict[str, Any]] = []  # the tables/columns they name (artifact)
 
     def start_session(self) -> str:
         """The Fact Sheet text for a new Session; notes which Facts that Session started with."""
         self._loaded = set(self.sheet.facts)
         self.served = set(self._loaded)
+        self.loaded_names = [
+            {"id": f.id, "tables": list(f.tables), "columns": list(f.columns)}
+            for f in self.sheet.facts.values()
+        ]
         for fact in self.sheet.facts.values():
             fact.times_loaded += 1
         if not self.sheet.facts:
@@ -230,16 +288,14 @@ class FactStore:
             "suspect": sorted(suspect),
             "dropped": sorted(dropped),
             "served_stale": sorted(self.served & stale),
+            "loaded": self.loaded_names,
         }
         self.stale_reports.append(report)
         return report
 
-    def facts_naming(self, sql: str) -> list[int]:
-        """Active Facts that name a table or column used in `sql`."""
-        used = words(sql)
-        return [
-            f.id for f in self.sheet.facts.values() if f.status == "active" and f.names() & used
-        ]
+    def facts_affected(self, sql: str, result: str) -> list[int]:
+        """Ids of the Facts the query's error puts in doubt (see `facts_affected`)."""
+        return [f.id for f in facts_affected(list(self.sheet.facts.values()), sql, result)]
 
     def mark_used(self, turns: list[Turn]) -> None:
         touched: set[str] = set()

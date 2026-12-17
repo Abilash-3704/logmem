@@ -20,10 +20,11 @@ Sessions, not content: summary is at most 3 short lines saying what the Session 
 tables and columns list the ones its queries used (names exactly as written in the SQL)."""
 
 STALE_PROMPT = """\
-Facts on the Fact Sheet flagged SUSPECT had a query on their tables or columns fail or return \
-nothing during this Session. For each, list it in suspect_verdicts: "confirm" if this Session \
-shows it is still true, "drop" if it is wrong now or you cannot tell. A Fact this Session \
-shows to be no longer true is dropped too (set its status to "stale")."""
+Facts on the Fact Sheet flagged SUSPECT name a table or column that a query in this Session \
+reported as missing. For each, list it in suspect_verdicts: "drop" only if this Session shows the \
+Fact is no longer true (the object it names is gone or renamed, or its values contradict the \
+claim); otherwise "confirm", including when you cannot tell. A Fact this Session shows to be no \
+longer true is dropped too (set its status to "stale")."""
 
 INDEX_OUTPUTS: dict[str, Any] = {
     "index_entry": {

@@ -82,3 +82,16 @@ def test_batch_dry_run_plans_bird_runs_with_their_own_artifact_names(tmp_path, c
     assert run.artifact_path(tmp_path, "raw-log", "luna", 0, "toy") != run.artifact_path(
         tmp_path, "raw-log", "luna", 0
     )
+
+
+def test_evidence_variant_has_its_own_label_and_artifact_name(tmp_path):
+    plain = run.BenchmarkChoice("bird", "toy", tmp_path, tmp_path / "q.jsonl")
+    hint = run.BenchmarkChoice("bird", "toy", tmp_path, tmp_path / "q.jsonl", evidence=True)
+    assert (plain.label, hint.label) == ("bird_exploration/toy", "bird_exploration/toy-hint")
+    assert run.artifact_path(tmp_path, "raw-log", "luna", 0, plain.tag) != run.artifact_path(
+        tmp_path, "raw-log", "luna", 0, hint.tag
+    )
+    ns = SimpleNamespace(benchmark="bird", database="toy", bird_root="/x", bird_questions=None)
+    assert run.benchmark_choice(ns, "luna").evidence is False  # default off
+    ns.bird_evidence = True
+    assert run.benchmark_choice(ns, "luna").evidence is True

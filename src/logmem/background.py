@@ -42,8 +42,9 @@ list if there is nothing new.
 - index_entry: one entry for this Session. The Index holds pointers to Sessions, not content: \
 summary is at most 3 short lines on what was asked and done; tables and columns list database \
 names its SQL used (empty if none).
-- suspect_verdicts: for Facts flagged SUSPECT, "confirm" if this Session shows them true, else \
-"drop"."""
+- suspect_verdicts: for Facts flagged SUSPECT (a query reported a table or column they name as \
+missing), "drop" only if this Session shows the Fact is no longer true; otherwise "confirm", \
+including when you cannot tell."""
 
 TOOL: dict[str, Any] = {
     "name": "submit_memory",

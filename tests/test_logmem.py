@@ -282,10 +282,10 @@ def stale_system(tmp_path, memory_cls, config, session_two_sql, background_two, 
     return system
 
 
-TRIGGERS = {
-    "query-error": ("SELECT name FROM products", []),
-    "empty-result": ("SELECT * FROM products WHERE id = 99", []),
-    "contradicting-session": ("SELECT title FROM products", [STALE_UPDATE]),
+DROP_1 = [{"id": 1, "verdict": "drop"}]
+TRIGGERS = {  # trigger -> (session-two SQL, Background Step Facts, suspect verdicts)
+    "query-error": ("SELECT name FROM products", [], DROP_1),
+    "contradicting-session": ("SELECT title FROM products", [STALE_UPDATE], None),
 }
 
 
@@ -296,12 +296,14 @@ def fact_ids(system):
 
 @pytest.mark.parametrize("trigger", TRIGGERS)
 def test_logmem_drops_the_stale_fact_on_each_trigger(tmp_path, trigger):
-    sql, proposals = TRIGGERS[trigger]
-    system = stale_system(tmp_path, LogmemMemory, logmem_background_config(), sql, proposals)
+    sql, proposals, verdicts = TRIGGERS[trigger]
+    system = stale_system(
+        tmp_path, LogmemMemory, logmem_background_config(), sql, proposals, verdicts
+    )
     assert fact_ids(system) == set()
     drop = system.memory.core.drops[0]
     assert drop["fact"] == 1 and drop["question"] == 2 and drop["claim"]
-    expected = {"query-error": "error", "empty-result": "empty"}.get(trigger, "contradiction")
+    expected = {"query-error": "error"}.get(trigger, "contradiction")
     assert drop["trigger"] == expected
     assert (drop["triggering_sql"] == sql) == (expected != "contradiction")
     diagnostics = system.get_run_artifacts()["fact_diagnostics"]
@@ -313,13 +315,13 @@ def test_logmem_drops_the_stale_fact_on_each_trigger(tmp_path, trigger):
 
 @pytest.mark.parametrize("trigger", TRIGGERS)
 def test_fact_sheet_control_keeps_the_stale_fact_on_each_trigger(tmp_path, trigger):
-    sql, proposals = TRIGGERS[trigger]
+    sql, proposals, _ = TRIGGERS[trigger]
     system = stale_system(tmp_path, FactSheetMemory, DEFAULT_BACKGROUND_CONFIG, sql, proposals)
     assert fact_ids(system) == {1}
     assert system.memory.facts.sheet.facts[1].status == "active"
     art = system.get_run_artifacts()["questions"][1]["stale_facts"]
     assert art["dropped"] == []
-    # Measurement only: the agent was never told. Query errors/empties are still recorded.
+    # Measurement only: the agent was never told. Missing-table/column errors are still recorded.
     observed = trigger != "contradicting-session"
     assert art["suspect"] == ([1] if observed else [])
     assert art["served_stale"] == ([1] if observed else [])
@@ -372,17 +374,27 @@ def test_failed_run_sql_result_carries_the_fallback_notice_in_logmem_only(tmp_pa
         assert not any("fall back" in t for t in raw)  # the Raw Log stays verbatim
 
 
-def test_suspect_fact_confirmed_by_the_background_step_is_kept(tmp_path):
+@pytest.mark.parametrize("verdicts", [[{"id": 1, "verdict": "confirm"}], None])
+def test_suspect_fact_is_kept_unless_the_background_step_says_drop(tmp_path, verdicts):
     system = stale_system(
         tmp_path,
         LogmemMemory,
         logmem_background_config(),
-        "SELECT * FROM products WHERE id = 99",
+        "SELECT name FROM products",
         [],
-        verdicts=[{"id": 1, "verdict": "confirm"}],
+        verdicts=verdicts,
     )
     assert fact_ids(system) == {1}
     assert system.get_run_artifacts()["questions"][1]["stale_facts"]["suspect"] == [1]
+
+
+def test_an_empty_result_alone_never_makes_a_fact_suspect(tmp_path):
+    system = stale_system(
+        tmp_path, LogmemMemory, logmem_background_config(),
+        "SELECT * FROM products WHERE id = 99", [], DROP_1,
+    )  # fmt: skip
+    assert fact_ids(system) == {1}
+    assert system.get_run_artifacts()["questions"][1]["stale_facts"]["suspect"] == []
 
 
 def test_suspect_facts_are_hidden_with_a_fallback_notice_for_the_rest_of_the_session(mem):
@@ -403,7 +415,7 @@ def test_unrelated_queries_and_good_results_make_nothing_suspect(mem):
     mem.apply_facts(sid, [OLD_FACT])
     assert mem.observe_query("SELECT name FROM products", "[('ukulele',)]") == []
     assert mem.observe_query("SELECT * FROM users", "(no results)") == []
-    assert mem.observe_query("SELECT * FROM products", "(no results)") == [1]
+    assert mem.observe_query("SELECT * FROM products", "(no results)") == []  # empty: never
 
 
 def test_schema_change_notice_gets_no_special_handling(tmp_path):

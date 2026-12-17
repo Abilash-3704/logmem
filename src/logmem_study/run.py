@@ -35,15 +35,23 @@ class BenchmarkChoice:
     root: Path | None = None  # unpacked Mini-Dev package (dev_databases/...)
     questions: Path | None = None  # mini_dev_sqlite.jsonl
     num_questions: int | None = None  # first N Questions only (smoke runs); None = all
+    evidence: bool = False  # include BIRD's `evidence` hint in each Question (default: no hint)
 
     @property
     def is_bird(self) -> bool:
         return self.name == "bird"
 
     @property
+    def tag(self) -> str | None:
+        """Names the BIRD variant in artifact files and labels: the database, plus `-hint`."""
+        if not self.is_bird:
+            return None
+        return f"{self.database}-hint" if self.evidence else self.database
+
+    @property
     def label(self) -> str:
         """The `benchmark` field of the run artifact."""
-        return f"bird_exploration/{self.database}" if self.is_bird else self.name
+        return f"bird_exploration/{self.tag}" if self.is_bird else self.name
 
 
 def add_benchmark_arguments(parser: argparse.ArgumentParser) -> None:
@@ -52,6 +60,11 @@ def add_benchmark_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--bird-root", type=Path, help="unpacked Mini-Dev package (bird/README.md)")
     parser.add_argument(
         "--bird-questions", type=Path, help="default: <bird-root>/mini_dev_sqlite.jsonl"
+    )
+    parser.add_argument(
+        "--bird-evidence",
+        action="store_true",
+        help="BIRD: include the `evidence` hint (default off: it names real columns and tables)",
     )
     parser.add_argument(
         "--bird-num-questions", type=int, help="BIRD: use only the first N Questions (smoke runs)"
@@ -69,7 +82,12 @@ def benchmark_choice(args, *models: str) -> BenchmarkChoice:
     root = Path(args.bird_root).resolve()
     questions = Path(args.bird_questions or root / "mini_dev_sqlite.jsonl").resolve()
     return BenchmarkChoice(
-        "bird", args.database, root, questions, getattr(args, "bird_num_questions", None)
+        "bird",
+        args.database,
+        root,
+        questions,
+        getattr(args, "bird_num_questions", None),
+        getattr(args, "bird_evidence", False),
     )
 
 
@@ -125,6 +143,7 @@ def execute_run(
             questions_path=str(benchmark.questions),
             db_id=benchmark.database,
             num_instances=benchmark.num_questions,
+            use_evidence=benchmark.evidence,
             run_index=seed,
         )
     else:
@@ -136,7 +155,7 @@ def execute_run(
         "model_alias": provider.model.alias,
         "seed": seed,
     }
-    path = artifact_path(out, setup, provider.model.alias, seed, benchmark.database)
+    path = artifact_path(out, setup, provider.model.alias, seed, benchmark.tag)
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
         result = run_task(task, system, show_progress=False, verbose_logging=True)

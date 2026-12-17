@@ -134,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
     restrictions = {n: allowed for n in names if (allowed := setups.allowed_models(available[n]))}
     if benchmark.is_bird and "icl" in names:
         parser.error("the icl setup is CL-bench only; pass --setups without it for BIRD")
-    specs = plan_grid(names, models, args.seeds, restrictions, benchmark.database)
+    specs = plan_grid(names, models, args.seeds, restrictions, benchmark.tag)
     todo = [s for s in specs if not is_finished(out, s)]
     print(f"{len(specs)} Runs in the grid, {len(specs) - len(todo)} finished, {len(todo)} to run")
     if args.dry_run:

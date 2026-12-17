@@ -19,7 +19,6 @@ from logmem.facts import (  # noqa: F401  (re-exported: the study's long-standin
     FactStore,
     Source,
     check_fact,
-    classify_result,
     estimate_tokens,
     queries_of,
 )
@@ -74,9 +73,8 @@ class FactSheetMemory:
         return self.facts.start_session()
 
     def observe_query(self, sql: str, observation: str) -> str:
-        """Record (never act on) a failed or empty query's effect on the Facts it touches."""
-        if classify_result(observation) is not None:
-            self._observed |= set(self.facts.facts_naming(sql))
+        """Record (never act on) a missing-table/column error's effect on the Facts naming it."""
+        self._observed |= set(self.facts.facts_affected(sql, observation))
         return ""  # nothing is ever added to what the agent sees
 
     def tools(self) -> list[ToolSpec]:

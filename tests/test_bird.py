@@ -33,11 +33,22 @@ def act(task, action, content):
 def test_questions_arrive_in_sequence_and_only_for_the_chosen_database(task):
     first = task.reset()
     assert first.prompt.startswith("Question 1/2\n\nHow many clubs are there?")
-    assert "Hint: club means a row" in first.prompt
+    assert "Hint" not in first.prompt  # the evidence hint is off by default
     assert (first.instance_id, first.instance_index) == ("7", 0)
     step = act(task, "ANSWER", "SELECT COUNT(*) FROM clubs")
     assert step.next_query.prompt.startswith("Question 2/2\n\nWhich club is the oldest?")
     assert step.next_query.instance_index == 1
+
+
+def test_evidence_hint_is_included_only_when_asked_for(tmp_path):
+    root, questions = make_bird(tmp_path)
+    with_hint = BirdExploration(
+        db_path=str(database_path(root, "toy")),
+        questions_path=str(questions),
+        db_id="toy",
+        use_evidence=True,
+    )
+    assert "Hint: club means a row" in with_hint.reset().prompt
 
 
 def test_schema_never_appears_in_anything_the_agent_sees(task):

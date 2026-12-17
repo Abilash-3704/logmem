@@ -57,6 +57,7 @@ class StepRecord:
     memory_calls: int
     # One entry per model turn: {"kind": "memory" | "action" | "nudge", "seconds": latency}.
     turns: list[dict[str, Any]] = field(default_factory=list)
+    sql: str | None = None  # the statement of a QUERY step (for the silent-staleness metric)
 
 
 @dataclass
@@ -176,7 +177,10 @@ class MemoryAgentSystem(ContinualLearningSystem):
                     self._messages.append(Message("tool", reason, tool_call_id=call.id))
 
         latency = self.clock.now() - step_start
-        question.steps.append(StepRecord(action[0], latency, memory_seconds, memory_calls, turns))
+        sql = action[1] if action[0] == "QUERY" else None
+        question.steps.append(
+            StepRecord(action[0], latency, memory_seconds, memory_calls, turns, sql)
+        )
         self._record_usage(self.provider.calls[calls_before:])
         return Response(
             action=query.response_schema(action=action[0], content=action[1]),
@@ -335,6 +339,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
                     "cost_usd": cost,
                     "steps": [vars(s) for s in q.steps],
                     **({"stale_facts": _stale_entry(stale[q.number])} if q.number in stale else {}),
+                    **({"facts_loaded": stale[q.number]["loaded"]} if q.number in stale else {}),
                 }
             )
         return {

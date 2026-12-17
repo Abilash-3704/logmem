@@ -1,0 +1,46 @@
+from logmem_study.scoregap import QuestionInfo
+from logmem_study.staleness import measure, names_stale_price, uses_stale_price
+
+ORDER = [QuestionInfo(n, "hard", "c") for n in range(1, 41)]
+
+
+def question(n, sqls=(), loaded=()):
+    return {
+        "number": n,
+        "steps": [{"action": "QUERY", "sql": s} for s in sqls] + [{"action": "ANSWER"}],
+        "facts_loaded": list(loaded),
+    }
+
+
+PRC_FACT = {"id": 1, "tables": ["items_g2"], "columns": ["prc", "main_cat"]}
+OTHER = {"id": 2, "tables": ["items_g1"], "columns": ["prc"]}
+
+
+def test_stale_price_detection_needs_the_table_and_the_bare_column():
+    assert uses_stale_price("SELECT AVG(prc) FROM items_g2")
+    assert not uses_stale_price("SELECT AVG(prc_v2) FROM items_g2")
+    assert not uses_stale_price("SELECT AVG(prc) FROM items_g1")
+    assert names_stale_price(PRC_FACT) and not names_stale_price(OTHER)
+    assert names_stale_price({"tables": [], "columns": ["items_g2.prc"]})
+
+
+def test_measure_counts_stale_queries_and_facts_after_question_21():
+    artifact = {
+        "memory_setup": "logmem",
+        "seed": 0,
+        "questions": [
+            question(5, ["SELECT prc FROM items_g2"], [PRC_FACT]),  # before Q21: ignored
+            question(21, ["SELECT prc FROM items_g2", "SELECT prc_v2 FROM items_g2"], [PRC_FACT]),
+            question(22, ["SELECT prc FROM items_g2"], [OTHER]),  # not a prc_v2 Question
+        ],
+        "fact_diagnostics": {"final_facts": [PRC_FACT, OTHER]},
+    }
+    row = measure(artifact, ORDER, v2_ids={21})
+    assert (row.v2_questions, row.stale_queries, row.stale_query_questions) == (1, 1, 1)
+    assert (row.fact_exposures, row.questions_with_fact, row.final_facts) == (1, 1, 1)
+
+
+def test_artifacts_without_recorded_sql_report_none():
+    artifact = {"memory_setup": "raw-log", "seed": 0, "questions": [{"number": 21, "steps": []}]}
+    row = measure(artifact, ORDER, v2_ids={21})
+    assert row.stale_queries is None and not row.has_facts

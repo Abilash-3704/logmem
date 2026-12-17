@@ -19,6 +19,7 @@ from logmem_study.scoregap import (
     load_question_infos,
     our_runs,
     published_runs,
+    question_order,
 )
 from logmem_study.upstream import UPSTREAM_DIR
 
@@ -131,6 +132,11 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--chart-model", default="luna", help="model alias the chart shows")
     parser.add_argument(
+        "--staleness",
+        action="store_true",
+        help="with --artifacts: silent staleness (items_g2.prc after the Schema Change)",
+    )
+    parser.add_argument(
         "--score-gap",
         action="store_true",
         help="with --artifacts, --model and --setup: score by block, difficulty and category, "
@@ -144,6 +150,21 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/hf-logs"))
     args = parser.parse_args(argv)
+    if args.staleness:
+        if not args.artifacts:
+            parser.error("--staleness needs --artifacts")
+        from logmem_study.staleness import format_staleness, measure, v2_question_ids
+
+        pre, post = load_question_infos(args.questions_dir)
+        v2 = v2_question_ids(args.questions_dir / "questions_post_drift.json")
+        rows = []
+        for path in find_artifacts(args.artifacts):
+            artifact = json.loads(path.read_text())
+            if artifact.get("benchmark") == "database_exploration":
+                order = question_order(pre, post, artifact["seed"])
+                rows.append(measure(artifact, order, v2))
+        print(format_staleness(rows))
+        return
     if args.score_gap:
         if not (args.artifacts and args.model and args.setup):
             parser.error("--score-gap needs --artifacts, --model and --setup")

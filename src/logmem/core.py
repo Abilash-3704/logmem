@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from logmem.facts import MAX_FACTS, MAX_TOKENS, Fact, FactStore, classify_result, words
+from logmem.facts import MAX_FACTS, MAX_TOKENS, Fact, FactStore
 from logmem.index import Index, IndexEntry, TextMatcher
 from logmem.rawlog import RawLog, Turn
 
@@ -21,10 +21,10 @@ MISS_HINT = (
 )
 MAX_RESULTS = 10
 FALLBACK_NOTICE = (
-    "WARNING: a query just failed or returned nothing, so the Facts that name its tables or "
-    "columns are suspect and hidden for the rest of this Session. Do not rely on them or on "
-    "Index entries about those tables: fall back to the Raw Log (`search`, `query`) and "
-    "check the live database."
+    "WARNING: a query just failed because a table or column it names does not exist, so the "
+    "Facts that name that table or column are suspect and hidden for the rest of this Session. "
+    "Do not rely on them or on Index entries about it: fall back to the Raw Log (`search`, "
+    "`query`) and check the live database."
 )
 
 
@@ -60,8 +60,8 @@ class Logmem:
         max_facts: int = MAX_FACTS,
         max_tokens: int = MAX_TOKENS,
     ) -> None:
-        """Stale-Fact checks are always on here: a query error or empty result makes the Facts
-        naming its tables or columns suspect for the rest of the Session (`observe_query`), and
+        """Stale-Fact checks are always on here: a "no such table / column" query error makes the
+        Facts naming that object suspect for the rest of the Session (`observe_query`), and
         `apply_facts` drops contradicted Facts and resolves the suspect ones.
 
         `directory` holds the Raw Log; by default a fresh temporary one, removed on close."""
@@ -117,8 +117,8 @@ class Logmem:
     ) -> dict[str, Any]:
         """The Background Step's end. Adds the proposed Facts, then:
         - drops Facts the step marked stale (contradicted by this newer Session);
-        - resolves each suspect Fact: `verdicts[id]` "confirm" keeps it, anything else drops
-          it, and a suspect the step refreshed (re-proposed as active) is confirmed.
+        - resolves each suspect Fact: only an explicit `verdicts[id]` "drop" drops it; "confirm", no
+          verdict, and a suspect the step refreshed (re-proposed as active) all keep it.
         Returns the Session's stale-Fact report (also kept in `facts.stale_reports`)."""
         before = dict(self.facts.sheet.facts)
         self.facts.apply(proposals, session_id, self.log, max_claim_chars)
@@ -133,8 +133,8 @@ class Logmem:
             if fact is None:
                 continue
             refreshed = before.get(fact_id) is not fact
-            if refreshed or (verdicts or {}).get(fact_id) == "confirm":
-                continue
+            if refreshed or (verdicts or {}).get(fact_id) != "drop":
+                continue  # kept unless the step says this Session shows it is wrong
             verdict = (verdicts or {}).get(fact_id)
             self._drop(
                 fact_id,
@@ -174,20 +174,13 @@ class Logmem:
         )
 
     def observe_query(self, sql: str, result: str) -> list[int]:
-        """The agent ran `sql` against the live database and got `result`. If that was an error
-        or an empty result, every active Fact naming a table or column in the query becomes
-        suspect (hidden from `recall` for the rest of the Session). Returns the new suspects."""
-        trigger = classify_result(result)
-        if trigger is None:
-            return []
-        used = words(sql)
-        new = [
-            f.id
-            for f in self.facts.sheet.facts.values()
-            if f.status == "active" and f.id not in self.suspects and f.names() & used
-        ]
+        """The agent ran `sql` against the live database and got `result`. If that was a "no such
+        table / column" error, the active Facts naming that missing object become suspect (hidden
+        from `recall` for the rest of the Session). Other errors and empty results change
+        nothing. Returns the new suspects."""
+        new = [i for i in self.facts.facts_affected(sql, result) if i not in self.suspects]
         for fact_id in new:
-            self.suspects[fact_id] = trigger
+            self.suspects[fact_id] = "error"
             self.suspect_queries[fact_id] = sql
         return new
 
@@ -271,7 +264,7 @@ class Logmem:
         )
 
 
-_TRIGGER_TEXT = {"error": "failed", "empty": "returned nothing"}
+_TRIGGER_TEXT = {"error": "failed on a missing table or column"}
 
 
 def _strings(value: Any) -> list[str]:

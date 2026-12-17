@@ -36,6 +36,12 @@ gold SQL and its result are never shown, because they would reveal the schema.
        uv run logmem-run --benchmark bird --database european_football_2 --bird-root <root> --setup raw-log
        uv run logmem-batch --benchmark bird --database formula_1 --bird-root <root>
 
+   BIRD's `evidence` hint is **left out by default**: it names real columns in nearly every
+   Question (65 of 66 in formula_1), so with it Exploration Mode is not schema-blind. Pass
+   `--bird-evidence` for the with-hint variant; its artifacts are labelled
+   `bird_exploration/<db>-hint` and named `bird_<db>-hint_...`. Headline: no hint, four Memory
+   Setups x 3 seeds per database; secondary: with hint, raw-log and logmem x 3 seeds.
+
    Questions run in file order (no shuffle: BIRD has no Schema Change). Artifacts are named
    `bird_<db>_<setup>_<model>_seed<n>.json` with `benchmark: "bird_exploration/<db>"`.
 
