@@ -25,7 +25,13 @@ from logmem_study.clock import Clock, SystemClock
 from logmem_study.factsheet import FactSheetMemory
 from logmem_study.ledger import DEFAULT_LEDGER_PATH, DEFAULT_LIMIT_USD, SpendingGuard
 from logmem_study.logmem_setup import LogmemMemory, logmem_background_config
-from logmem_study.memory import ACTION_TOOLS, MemorySetup, NoMemory, RawLogMemory, system_prompt
+from logmem_study.memory import (
+    MemorySetup,
+    NoMemory,
+    RawLogMemory,
+    action_tools,
+    system_prompt,
+)
 from logmem_study.models import DEFAULT_MODEL, DEFAULT_MODELS_PATH, load_model
 from logmem_study.provider import (
     Message,
@@ -72,13 +78,19 @@ class MemoryAgentSystem(ContinualLearningSystem):
     """A model with a tool loop and a pluggable Memory Setup. Subclasses pick the Memory Setup."""
 
     def __init__(
-        self, memory: MemorySetup, provider: Provider, clock: Clock, name: str | None = None
+        self,
+        memory: MemorySetup,
+        provider: Provider,
+        clock: Clock,
+        name: str | None = None,
+        benchmark: str | None = None,
     ) -> None:
+        self.benchmark = benchmark  # "bird" changes only the base prompt's answer line
         self.memory = memory
         self.provider = provider
         self.clock = clock
         self._name = name or memory.name
-        self._system_prompt = system_prompt(memory)
+        self._system_prompt = system_prompt(memory, benchmark)
         self._clear()
 
     # ---- state ----------------------------------------------------------------------
@@ -120,7 +132,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
         turns: list[dict[str, Any]] = []
 
         while action is None:
-            tools = list(ACTION_TOOLS)
+            tools = list(action_tools(self.benchmark))
             if rounds < MAX_MEMORY_ROUNDS:
                 tools = self.memory.tools() + tools
             reply = self.provider.generate(
@@ -208,7 +220,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
             self._session_open = True
             self._session_started = self.clock.timestamp()
             # Rebuilt per Session: a Fact Sheet changes between Sessions.
-            self._system_prompt = system_prompt(self.memory)
+            self._system_prompt = system_prompt(self.memory, self.benchmark)
             content = query.prompt
         else:
             feedback = self._feedback or (query.feedback.content if query.feedback else None)
@@ -352,12 +364,15 @@ class _ConfiguredSystem(MemoryAgentSystem):
         models_path: str = str(DEFAULT_MODELS_PATH),
         provider: Provider | None = None,
         clock: Clock | None = None,
+        benchmark: str | None = None,
     ) -> None:
         clock = clock or SystemClock()
         provider = provider or build_provider(
             model, clock, Path(ledger), limit_usd, Path(models_path)
         )
-        super().__init__(self.make_memory(provider, models_path), provider, clock)
+        super().__init__(
+            self.make_memory(provider, models_path), provider, clock, benchmark=benchmark
+        )
 
     def make_memory(self, provider: Provider, models_path: str) -> MemorySetup:
         raise NotImplementedError

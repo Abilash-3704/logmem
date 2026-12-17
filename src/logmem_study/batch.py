@@ -24,7 +24,7 @@ from logmem.background import load_env
 from logmem_study import upstream
 from logmem_study.ledger import DEFAULT_LEDGER_PATH, SpendingGuard, SpendLimitExceeded
 from logmem_study.models import DEFAULT_MODELS_PATH
-from logmem_study.run import artifact_path
+from logmem_study.run import add_benchmark_arguments, artifact_path, benchmark_choice
 
 DEFAULT_MODELS = ("luna", "sol")
 DEFAULT_SEEDS = {"luna": (0, 1, 2, 3, 4), "sol": (0, 1, 2)}
@@ -37,6 +37,7 @@ class RunSpec:
     setup: str
     model: str
     seed: int
+    database: str | None = None  # BIRD database id; None for CL-bench
 
 
 def plan_grid(
@@ -44,6 +45,7 @@ def plan_grid(
     models: list[str],
     seeds: list[int] | None = None,
     restrictions: dict[str, tuple[str, ...]] | None = None,
+    database: str | None = None,
 ) -> list[RunSpec]:
     """Every Run of the grid, in execution order. `seeds` None means each model's default."""
     restrictions = restrictions or {}
@@ -55,12 +57,12 @@ def plan_grid(
                 allowed = restrictions.get(setup)
                 if allowed and model not in allowed:
                     continue
-                specs.append(RunSpec(setup, model, seed))
+                specs.append(RunSpec(setup, model, seed, database))
     return specs
 
 
 def is_finished(out: Path, spec: RunSpec) -> bool:
-    path = artifact_path(out, spec.setup, spec.model, spec.seed)
+    path = artifact_path(out, spec.setup, spec.model, spec.seed, spec.database)
     try:
         return json.loads(path.read_text()).get("status") == "complete"
     except (OSError, ValueError):
@@ -104,14 +106,20 @@ def main(argv: list[str] | None = None) -> int:
     load_env()
     parser = argparse.ArgumentParser(prog="logmem-batch", description=__doc__.split("\n\n")[0])
     parser.add_argument("--setups", nargs="+", help="Memory Setup names (default: all registered)")
-    parser.add_argument("--models", nargs="+", default=list(DEFAULT_MODELS))
+    parser.add_argument("--models", nargs="+", help="default: luna, sol (BIRD: luna)")
     parser.add_argument("--seeds", nargs="+", type=int, help="default: luna 0-4, sol 0-2")
     parser.add_argument("--limit", type=float, default=DEFAULT_BATCH_LIMIT_USD, help="USD")
     parser.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER_PATH)
     parser.add_argument("--models-file", type=Path, default=DEFAULT_MODELS_PATH)
     parser.add_argument("--out", type=Path, default=Path("runs"))
+    add_benchmark_arguments(parser)
     parser.add_argument("--dry-run", action="store_true", help="print the plan and exit")
     args = parser.parse_args(argv)
+    models = args.models or (["luna"] if args.benchmark == "bird" else list(DEFAULT_MODELS))
+    try:
+        benchmark = benchmark_choice(args, *models)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     ledger, models_file, out = (p.resolve() for p in (args.ledger, args.models_file, args.out))
     out.mkdir(parents=True, exist_ok=True)
@@ -119,12 +127,14 @@ def main(argv: list[str] | None = None) -> int:
     from logmem_study import setups
 
     available = setups.load_setups()
-    names = args.setups or sorted(available)
+    names = args.setups or [n for n in sorted(available) if not (benchmark.is_bird and n == "icl")]
     unknown = [n for n in names if n not in available]
     if unknown:
         parser.error(f"unknown setups {unknown}; registered: {sorted(available)}")
     restrictions = {n: allowed for n in names if (allowed := setups.allowed_models(available[n]))}
-    specs = plan_grid(names, args.models, args.seeds, restrictions)
+    if benchmark.is_bird and "icl" in names:
+        parser.error("the icl setup is CL-bench only; pass --setups without it for BIRD")
+    specs = plan_grid(names, models, args.seeds, restrictions, benchmark.database)
     todo = [s for s in specs if not is_finished(out, s)]
     print(f"{len(specs)} Runs in the grid, {len(specs) - len(todo)} finished, {len(todo)} to run")
     if args.dry_run:
@@ -140,7 +150,8 @@ def main(argv: list[str] | None = None) -> int:
     from logmem_study.clock import SystemClock
 
     os.chdir(upstream.UPSTREAM_DIR)
-    DatabaseExploration.setup()
+    if not benchmark.is_bird:
+        DatabaseExploration.setup()
     clock = SystemClock()
     providers: dict[str, object] = {}
     guard = SpendingGuard(ledger, args.limit)
@@ -152,7 +163,13 @@ def main(argv: list[str] | None = None) -> int:
                 spec.model, clock, ledger, args.limit, models_file
             )
         return run.execute_run(
-            spec.setup, available[spec.setup], spec.seed, providers[spec.model], clock, out
+            spec.setup,
+            available[spec.setup],
+            spec.seed,
+            providers[spec.model],
+            clock,
+            out,
+            benchmark,
         )
 
     result = run_batch(todo, out, guard, run_one)

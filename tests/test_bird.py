@@ -1,9 +1,9 @@
 """BIRD Exploration Mode on a tiny hand-made BIRD-style database (no BIRD data is used)."""
 
 import json
-import sqlite3
 
 import pytest
+from harness import make_bird
 from src.interface import Response
 
 from logmem_study.bird import (
@@ -20,36 +20,9 @@ SCHEMA_WORDS = ["clubs", "club_name", "founded", "CREATE TABLE"]
 
 @pytest.fixture
 def task(tmp_path):
-    db = tmp_path / "dev_databases" / "toy" / "toy.sqlite"
-    db.parent.mkdir(parents=True)
-    conn = sqlite3.connect(db)
-    conn.execute("CREATE TABLE clubs (club_name TEXT, founded INTEGER)")
-    conn.executemany("INSERT INTO clubs VALUES (?, ?)", [("Ajax", 1900), ("PSV", 1913)])
-    conn.commit()
-    conn.close()
-    questions = tmp_path / "mini_dev_sqlite.jsonl"
-    rows = [
-        {
-            "question_id": 7,
-            "db_id": "toy",
-            "question": "How many clubs are there?",
-            "evidence": "club means a row",
-            "SQL": "SELECT COUNT(*) FROM clubs",
-            "difficulty": "simple",
-        },
-        {
-            "question_id": 8,
-            "db_id": "toy",
-            "question": "Which club is the oldest?",
-            "evidence": "",
-            "SQL": "SELECT club_name FROM clubs ORDER BY founded LIMIT 1",
-            "difficulty": "simple",
-        },
-        {"question_id": 9, "db_id": "other", "question": "Not ours", "SQL": "SELECT 1"},
-    ]
-    questions.write_text("\n".join(json.dumps(r) for r in rows))
+    root, questions = make_bird(tmp_path)
     return BirdExploration(
-        db_path=str(database_path(tmp_path, "toy")), questions_path=str(questions), db_id="toy"
+        db_path=str(database_path(root, "toy")), questions_path=str(questions), db_id="toy"
     )
 
 

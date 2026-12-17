@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 from logmem.background import load_env
@@ -25,8 +26,52 @@ BENCHMARK = "database_exploration"
 VARIANT = "schema_drift"
 
 
-def artifact_path(out: Path, setup: str, model: str, seed: int) -> Path:
-    return out / f"{setup}_{model}_seed{seed}.json"
+@dataclass(frozen=True)
+class BenchmarkChoice:
+    """CL-bench `database_exploration` (the default) or BIRD Mini-Dev in Exploration Mode."""
+
+    name: str = BENCHMARK  # "database_exploration" or "bird"
+    database: str | None = None  # BIRD db_id
+    root: Path | None = None  # unpacked Mini-Dev package (dev_databases/...)
+    questions: Path | None = None  # mini_dev_sqlite.jsonl
+
+    @property
+    def is_bird(self) -> bool:
+        return self.name == "bird"
+
+    @property
+    def label(self) -> str:
+        """The `benchmark` field of the run artifact."""
+        return f"bird_exploration/{self.database}" if self.is_bird else self.name
+
+
+def add_benchmark_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--benchmark", choices=[BENCHMARK, "bird"], default=BENCHMARK)
+    parser.add_argument("--database", help="BIRD database id, e.g. thrombosis_prediction")
+    parser.add_argument("--bird-root", type=Path, help="unpacked Mini-Dev package (bird/README.md)")
+    parser.add_argument(
+        "--bird-questions", type=Path, help="default: <bird-root>/mini_dev_sqlite.jsonl"
+    )
+
+
+def benchmark_choice(args, *models: str) -> BenchmarkChoice:
+    """The Benchmark chosen on the command line; ValueError says what is wrong with it."""
+    if args.benchmark != "bird":
+        return BenchmarkChoice()
+    if not args.database or not args.bird_root:
+        raise ValueError("--benchmark bird needs --database and --bird-root (see bird/README.md)")
+    if any(m != "luna" for m in models):
+        raise ValueError("BIRD Exploration Mode runs on Luna only (spec)")
+    root = Path(args.bird_root).resolve()
+    questions = Path(args.bird_questions or root / "mini_dev_sqlite.jsonl").resolve()
+    return BenchmarkChoice("bird", args.database, root, questions)
+
+
+def artifact_path(
+    out: Path, setup: str, model: str, seed: int, database: str | None = None
+) -> Path:
+    prefix = f"bird_{database}_" if database else ""
+    return out / f"{prefix}{setup}_{model}_seed{seed}.json"
 
 
 def merge_task_result(artifact: dict, result) -> dict:
@@ -47,7 +92,15 @@ def write_artifact(path: Path, artifact: dict) -> None:
     tmp.replace(path)
 
 
-def execute_run(setup: str, system_class: type, seed: int, provider, clock, out: Path) -> Path:
+def execute_run(
+    setup: str,
+    system_class: type,
+    seed: int,
+    provider,
+    clock,
+    out: Path,
+    benchmark: BenchmarkChoice = BenchmarkChoice(),
+) -> Path:
     """One Run of one Memory Setup on one seed; writes its artifact and returns the path.
 
     Needs the upstream harness on `sys.path` and the working directory in the upstream repo. On a
@@ -57,15 +110,27 @@ def execute_run(setup: str, system_class: type, seed: int, provider, clock, out:
     from src.runtime.runner import run_task
     from src.tasks.database_exploration.task import DatabaseExploration
 
-    system = system_class(provider=provider, clock=clock)
-    task = DatabaseExploration(variant=VARIANT, run_index=seed)
+    if benchmark.is_bird:
+        from logmem_study.bird import BirdExploration, database_path
+
+        system = system_class(provider=provider, clock=clock, benchmark="bird")
+        task = BirdExploration(
+            db_path=str(database_path(benchmark.root, benchmark.database)),
+            questions_path=str(benchmark.questions),
+            db_id=benchmark.database,
+            run_index=seed,
+        )
+    else:
+        system = system_class(provider=provider, clock=clock)
+        task = DatabaseExploration(variant=VARIANT, run_index=seed)
     header = {
-        "benchmark": BENCHMARK,
+        "benchmark": benchmark.label,
         "memory_setup": setup,
         "model_alias": provider.model.alias,
         "seed": seed,
     }
-    path = artifact_path(out, setup, provider.model.alias, seed)
+    path = artifact_path(out, setup, provider.model.alias, seed, benchmark.database)
+    path.parent.mkdir(parents=True, exist_ok=True)
     try:
         result = run_task(task, system, show_progress=False, verbose_logging=True)
     except SpendLimitExceeded:
@@ -88,7 +153,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER_PATH)
     parser.add_argument("--models-file", type=Path, default=DEFAULT_MODELS_PATH)
     parser.add_argument("--out", type=Path, default=Path("runs"))
+    add_benchmark_arguments(parser)
     args = parser.parse_args(argv)
+    try:
+        benchmark = benchmark_choice(args, args.model)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     # Resolve our own paths before the working directory moves into the upstream repository
     # (the benchmark's variant config uses repo-relative paths).
@@ -108,9 +178,12 @@ def main(argv: list[str] | None = None) -> int:
     allowed = setups.allowed_models(system_class)
     if allowed and args.model not in allowed:
         parser.error(f"setup {args.setup!r} runs only on {', '.join(allowed)}")
+    if benchmark.is_bird and args.setup == "icl":
+        parser.error("the icl setup is CL-bench only (upstream's own prompt)")
 
     os.chdir(upstream.UPSTREAM_DIR)
-    DatabaseExploration.setup()  # downloads the two databases on first use, if missing
+    if not benchmark.is_bird:
+        DatabaseExploration.setup()  # downloads the two databases on first use, if missing
 
     clock = SystemClock()
     provider = systems.build_provider(args.model, clock, ledger, args.limit, models_file)
@@ -119,7 +192,7 @@ def main(argv: list[str] | None = None) -> int:
     for i in range(args.runs):
         seed = args.first_seed + i
         try:
-            path = execute_run(args.setup, system_class, seed, provider, clock, out)
+            path = execute_run(args.setup, system_class, seed, provider, clock, out, benchmark)
         except SpendLimitExceeded as exc:
             print(f"\nSTOPPED: {exc}", file=sys.stderr)
             return 2

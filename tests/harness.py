@@ -1,5 +1,6 @@
 """A tiny stand-in for the CL-bench task loop, over real SQLite databases."""
 
+import json
 import sqlite3
 from pathlib import Path
 
@@ -46,3 +47,36 @@ def run_question(system, db: Path, number: int, notice: str = "", budget: int = 
         system.observe(
             Observation(f"Query result ({used}/{budget}):\n{result}", instance_complete=False)
         )
+
+
+def make_bird(tmp_path: Path, db_id: str = "toy") -> tuple[Path, Path]:
+    """A tiny BIRD-style package: (root holding dev_databases/<id>/<id>.sqlite, questions file)."""
+    db = tmp_path / "dev_databases" / db_id / f"{db_id}.sqlite"
+    db.parent.mkdir(parents=True)
+    conn = sqlite3.connect(db)
+    conn.execute("CREATE TABLE clubs (club_name TEXT, founded INTEGER)")
+    conn.executemany("INSERT INTO clubs VALUES (?, ?)", [("Ajax", 1900), ("PSV", 1913)])
+    conn.commit()
+    conn.close()
+    questions = tmp_path / "mini_dev_sqlite.jsonl"
+    rows = [
+        {
+            "question_id": 7,
+            "db_id": db_id,
+            "question": "How many clubs are there?",
+            "evidence": "club means a row",
+            "SQL": "SELECT COUNT(*) FROM clubs",
+            "difficulty": "simple",
+        },
+        {
+            "question_id": 8,
+            "db_id": db_id,
+            "question": "Which club is the oldest?",
+            "evidence": "",
+            "SQL": "SELECT club_name FROM clubs ORDER BY founded LIMIT 1",
+            "difficulty": "simple",
+        },
+        {"question_id": 9, "db_id": "other", "question": "Not ours", "SQL": "SELECT 1"},
+    ]
+    questions.write_text("\n".join(json.dumps(r) for r in rows))
+    return tmp_path, questions

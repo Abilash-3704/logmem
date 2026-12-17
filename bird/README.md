@@ -29,8 +29,15 @@ gold SQL and its result are never shown, because they would reveal the schema.
    `BirdExploration` is a CL-bench `ContinualLearningTask` (same `DatabaseAction` QUERY/ANSWER
    schema, "Question N/total" headers, regret-based reward as `database_exploration`).
    `setup()` does not download anything. The database is opened read-only.
-   Note: the base system prompt in `memory.py` still says `answer(value)`; for BIRD the question
-   prompt itself says the ANSWER must be a SQL statement.
+   For BIRD the base system prompt (`memory.BIRD_BASE_PROMPT`) and the `answer` tool say the ANSWER
+   is one SQL statement; every Memory Setup gets that same prompt apart from its memory section.
+4. Run it (Luna only, not the `icl` setup):
+
+       uv run logmem-run --benchmark bird --database european_football_2 --bird-root <root> --setup raw-log
+       uv run logmem-batch --benchmark bird --database thrombosis_prediction --bird-root <root>
+
+   Questions run in file order (no shuffle: BIRD has no Schema Change). Artifacts are named
+   `bird_<db>_<setup>_<model>_seed<n>.json` with `benchmark: "bird_exploration/<db>"`.
 
 ## Databases
 

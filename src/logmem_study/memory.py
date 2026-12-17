@@ -21,6 +21,18 @@ Each exploratory query counts against a small per-question budget and lowers you
 use as few as you can. The database can change between questions, so check before relying on \
 anything you assumed earlier."""
 
+# BIRD Exploration Mode: same prompt, except the final answer is one SQL statement (graded by
+# execution match). The CL-bench prompt above is never touched.
+_CL_ANSWER = """\
+- answer(value): submit your final answer as the exact value (a number or short text), \
+not a description of how to get it."""
+_BIRD_ANSWER = """\
+- answer(value): submit your final answer as one SQL SELECT statement that answers the \
+question; it is graded by running it and comparing its result. Not a value or a description."""
+assert _CL_ANSWER in BASE_PROMPT
+BIRD_BASE_PROMPT = BASE_PROMPT.replace(_CL_ANSWER, _BIRD_ANSWER)
+BIRD = "bird"
+
 ACTION_TOOLS = [
     ToolSpec(
         "run_sql",
@@ -43,6 +55,21 @@ ACTION_TOOLS = [
 ]
 
 
+def base_prompt(benchmark: str | None = None) -> str:
+    return BIRD_BASE_PROMPT if benchmark == BIRD else BASE_PROMPT
+
+
+def action_tools(benchmark: str | None = None) -> list[ToolSpec]:
+    if benchmark != BIRD:
+        return ACTION_TOOLS
+    answer = ToolSpec(
+        "answer",
+        "Submit the final answer: one SQL SELECT statement, graded by running it.",
+        ACTION_TOOLS[1].parameters,
+    )
+    return [ACTION_TOOLS[0], answer]
+
+
 class MemorySetup(Protocol):
     name: str
 
@@ -55,10 +82,11 @@ class MemorySetup(Protocol):
     def reset(self) -> None: ...
 
 
-def system_prompt(memory: MemorySetup) -> str:
-    """One base prompt for every Memory Setup; only the memory section differs."""
+def system_prompt(memory: MemorySetup, benchmark: str | None = None) -> str:
+    """One base prompt per Benchmark for every Memory Setup; only the memory section differs."""
     section = memory.prompt_section()
-    return f"{BASE_PROMPT}\n\n{section}" if section else BASE_PROMPT
+    base = base_prompt(benchmark)
+    return f"{base}\n\n{section}" if section else base
 
 
 class NoMemory:

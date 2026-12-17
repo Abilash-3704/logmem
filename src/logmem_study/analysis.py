@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-_HEADER = re.compile(r"Question (\d+)/40")
+_HEADER = re.compile(r"Question (\d+)/\d+")  # CL-bench: /40; BIRD: the database's count
 
 
 def question_header_number(prompt: str) -> int | None:
