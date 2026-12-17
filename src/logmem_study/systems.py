@@ -310,6 +310,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
                 ],
                 "rejections": list(getattr(self.memory, "rejections", [])),
                 "evictions": list(getattr(self.memory, "evictions", [])),
+                "drops": list(getattr(self.memory, "drops", [])),
             }
         }
 
@@ -412,6 +413,28 @@ class FactSheetSystem(_ConfiguredSystem):
     def make_memory(self, provider: Provider, models_path: str) -> MemorySetup:
         background = build_background_provider(provider, models_path=Path(models_path))
         return FactSheetMemory(BackgroundStep(background))
+
+
+class _FactSheetSized(_ConfiguredSystem):
+    """The Fact Sheet with a different token cap: the spec's 750 / 1,500 / 3,000 size check
+    (1,500 is plain `fact-sheet`). Luna only."""
+
+    ALLOWED_MODELS = ("luna",)
+    MAX_TOKENS = 1500
+
+    def make_memory(self, provider: Provider, models_path: str) -> MemorySetup:
+        background = build_background_provider(provider, models_path=Path(models_path))
+        return FactSheetMemory(BackgroundStep(background), max_tokens=self.MAX_TOKENS)
+
+
+@register_system("logmem_fact_sheet_750")
+class FactSheet750System(_FactSheetSized):
+    MAX_TOKENS = 750
+
+
+@register_system("logmem_fact_sheet_3000")
+class FactSheet3000System(_FactSheetSized):
+    MAX_TOKENS = 3000
 
 
 @register_system("logmem_logmem")

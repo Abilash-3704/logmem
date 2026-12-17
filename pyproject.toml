@@ -24,6 +24,7 @@ logmem = "logmem.cli:main"
 logmem-analyze = "logmem_study.cli:main"
 logmem-run = "logmem_study.run:main"
 logmem-batch = "logmem_study.batch:main"
+logmem-validate = "logmem_study.validate:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]

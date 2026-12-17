@@ -137,6 +137,22 @@ class LogmemMemory:
         raise KeyError(tool)
 
     @property
+    def sheet(self):
+        return self.core.facts.sheet
+
+    @property
+    def rejections(self) -> list[dict[str, Any]]:
+        return self.core.facts.rejections
+
+    @property
+    def evictions(self) -> list[dict[str, Any]]:
+        return self.core.facts.evictions
+
+    @property
+    def drops(self) -> list[dict[str, Any]]:
+        return self.core.drops
+
+    @property
     def stale_reports(self) -> list[dict[str, Any]]:
         return self.core.facts.stale_reports
 

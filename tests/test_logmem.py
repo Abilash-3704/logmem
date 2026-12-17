@@ -299,7 +299,13 @@ def test_logmem_drops_the_stale_fact_on_each_trigger(tmp_path, trigger):
     sql, proposals = TRIGGERS[trigger]
     system = stale_system(tmp_path, LogmemMemory, logmem_background_config(), sql, proposals)
     assert fact_ids(system) == set()
-    assert system.memory.core.drops[0]["fact"] == 1
+    drop = system.memory.core.drops[0]
+    assert drop["fact"] == 1 and drop["question"] == 2 and drop["claim"]
+    expected = {"query-error": "error", "empty-result": "empty"}.get(trigger, "contradiction")
+    assert drop["trigger"] == expected
+    assert (drop["triggering_sql"] == sql) == (expected != "contradiction")
+    diagnostics = system.get_run_artifacts()["fact_diagnostics"]
+    assert diagnostics["drops"][0]["trigger"] == expected
     art = system.get_run_artifacts()["questions"]
     assert art[1]["stale_facts"]["dropped"] == [1] and art[1]["stale_facts"]["served_stale"] == [1]
     assert art[0]["stale_facts"] == {"suspect": [], "dropped": [], "served_stale": []}

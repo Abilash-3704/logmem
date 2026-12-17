@@ -86,3 +86,12 @@ def test_setup_modules_are_all_real_and_a_missing_listed_module_fails_loudly(mon
     monkeypatch.setattr(setups, "SETUP_MODULES", (*setups.SETUP_MODULES, "logmem_study.nope"))
     with pytest.raises(ModuleNotFoundError, match="nope"):
         setups.load_setups()
+
+
+def test_fact_sheet_size_variants_are_registered_luna_only_with_their_caps():
+    from logmem_study import setups
+
+    available = setups.load_setups()
+    for name, cap in (("fact-sheet-750", 750), ("fact-sheet-3000", 3000)):
+        assert available[name].MAX_TOKENS == cap
+        assert setups.allowed_models(available[name]) == ("luna",)

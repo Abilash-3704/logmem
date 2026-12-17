@@ -69,7 +69,9 @@ class Logmem:
         self._given_dir = directory
         self.facts = FactStore(max_facts, max_tokens)
         self.suspects: dict[int, str] = {}  # Fact id -> trigger ("error" or "empty")
-        self.drops: list[dict[str, Any]] = []  # every dropped Fact: id, session, reason
+        self.suspect_queries: dict[int, str] = {}  # Fact id -> the SQL that made it suspect
+        # Every dropped Fact, with what it said and why it went (kept for diagnostics).
+        self.drops: list[dict[str, Any]] = []
         self._open()
 
     def _open(self) -> None:
@@ -91,6 +93,7 @@ class Logmem:
             (self._dir / "raw.db").unlink(missing_ok=True)
         self.facts.reset()
         self.suspects.clear()
+        self.suspect_queries.clear()
         self.drops.clear()
         self._open()
 
@@ -123,7 +126,7 @@ class Logmem:
         dropped: list[int] = []
         for fact_id, fact in list(self.facts.sheet.facts.items()):
             if fact.status == "stale":
-                self._drop(fact_id, session_id, "contradicted")
+                self._drop(fact_id, session_id, question_number, "contradiction", "stale status")
                 dropped.append(fact_id)
         for fact_id, trigger in list(self.suspects.items()):
             fact = self.facts.sheet.facts.get(fact_id)
@@ -132,14 +135,43 @@ class Logmem:
             refreshed = before.get(fact_id) is not fact
             if refreshed or (verdicts or {}).get(fact_id) == "confirm":
                 continue
-            self._drop(fact_id, session_id, f"suspect ({trigger}), not confirmed")
+            verdict = (verdicts or {}).get(fact_id)
+            self._drop(
+                fact_id,
+                session_id,
+                question_number,
+                trigger,
+                f"suspect ({trigger}), step verdict: {verdict or 'none'}",
+                self.suspect_queries.get(fact_id),
+            )
             dropped.append(fact_id)
         self.suspects.clear()
+        self.suspect_queries.clear()
         return self.facts.close_session(session_id, question_number, suspect, dropped)
 
-    def _drop(self, fact_id: int, session_id: int, reason: str) -> None:
-        del self.facts.sheet.facts[fact_id]
-        self.drops.append({"fact": fact_id, "session": session_id, "reason": reason})
+    def _drop(
+        self,
+        fact_id: int,
+        session_id: int,
+        question_number: int | None,
+        trigger: str,
+        reason: str,
+        triggering_sql: str | None = None,
+    ) -> None:
+        fact = self.facts.sheet.facts.pop(fact_id)
+        self.drops.append(
+            {
+                "fact": fact_id,
+                "session": session_id,
+                "question": question_number,
+                "trigger": trigger,  # "error", "empty" or "contradiction"
+                "reason": reason,
+                "claim": fact.claim,
+                "tables": fact.tables,
+                "columns": fact.columns,
+                "triggering_sql": triggering_sql,
+            }
+        )
 
     def observe_query(self, sql: str, result: str) -> list[int]:
         """The agent ran `sql` against the live database and got `result`. If that was an error
@@ -156,6 +188,7 @@ class Logmem:
         ]
         for fact_id in new:
             self.suspects[fact_id] = trigger
+            self.suspect_queries[fact_id] = sql
         return new
 
     def suspect_facts(self) -> list[Fact]:
@@ -189,6 +222,7 @@ class Logmem:
     def start_session(self) -> str:
         """The Fact Sheet text to load at the start of a new Session."""
         self.suspects.clear()
+        self.suspect_queries.clear()
         return self.facts.start_session()
 
     # ---- the four tools ---------------------------------------------------------------
