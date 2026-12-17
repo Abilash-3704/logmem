@@ -7,6 +7,7 @@ One JSON file per Run, written by `logmem-run` as `runs/<setup>_<model>_seed<N>.
 |---|---|
 | `artifact_type`, `format_version` | `"logmem_run"`, `1` |
 | `benchmark`, `memory_setup`, `model_alias`, `model`, `seed` | What was run (`model` is the provider model id) |
+| `code_commit`, `result_cap_chars` | Optional (Runs after the result cap): the repository commit the Run was made with, and the character cap on a single environment result (50,000; a safeguard, the largest result in the first 28 study Runs was 40,760). Earlier Runs have neither and ran uncapped. |
 | `status` | `complete`, or `aborted_spend_limit` (partial artifact, written when the spending guard stopped the Run) |
 | `score`, `accuracy` | From the upstream task result (absent on aborted Runs) |
 | `cost_usd` | `{session, background}` totals for the Run |

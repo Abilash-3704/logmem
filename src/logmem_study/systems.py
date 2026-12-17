@@ -4,6 +4,7 @@ Importing this module needs the upstream harness on `sys.path` (see `upstream.py
 system runs its model's tool loop (memory tools, then one QUERY or ANSWER action) per step.
 """
 
+import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -47,6 +48,21 @@ MAX_NUDGES = 2
 NUDGE = "Respond by calling run_sql or answer."
 ARTIFACT_TYPE = "logmem_run"
 FORMAT_VERSION = 1
+
+
+MAX_RESULT_CHARS = 50_000  # safeguard; the largest result in 28 finished Runs was 40,760 chars
+
+
+def cap_result(text: str, limit: int = MAX_RESULT_CHARS) -> str:
+    """Cut an oversized environment result before it reaches the model, noting what was omitted.
+    The API refuses a single tool result over 10 MB, and one that large is never useful."""
+    if len(text) <= limit:
+        return text
+    cut = text.rfind("\n", limit // 2, limit)
+    cut = cut if cut != -1 else limit
+    omitted = text[cut:].lstrip("\n")
+    rows = omitted.count("\n") + 1
+    return f"{text[:cut]}\n[truncated: {rows} rows / {len(omitted)} chars omitted]"
 
 
 @dataclass
@@ -228,7 +244,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
             content = query.prompt
         else:
             feedback = self._feedback or (query.feedback.content if query.feedback else None)
-            content = feedback or query.prompt
+            content = cap_result(feedback or query.prompt)
         self._feedback = None
         if self._pending_call_id is not None:
             self._messages.append(Message("tool", content, tool_call_id=self._pending_call_id))
@@ -271,11 +287,12 @@ class MemoryAgentSystem(ContinualLearningSystem):
         self._turns.append(Turn(role, content, self.clock.timestamp()))
 
     def observe(self, observation: Observation, next_query: Query | None = None) -> None:
+        content = cap_result(observation.content)
         if not observation_marks_instance_complete(observation):
-            self._feedback = observation.content
-            self._notify_query_result(observation.content)
+            self._feedback = content
+            self._notify_query_result(content)
             return
-        self._turn("user", f"FEEDBACK: {observation.content}")
+        self._turn("user", f"FEEDBACK: {content}")
         self._finish_session()
 
     def _notify_query_result(self, content: str) -> None:
@@ -348,6 +365,8 @@ class MemoryAgentSystem(ContinualLearningSystem):
             "format_version": FORMAT_VERSION,
             "memory_setup": self.memory.name,
             "model": self.provider.model.model_id,
+            "code_commit": _code_commit(),
+            "result_cap_chars": MAX_RESULT_CHARS,
             "questions": questions,
             "memory_calls": list(self.memory_calls),
             "model_calls": [c.to_dict() for c in self._all_calls()],
@@ -356,6 +375,21 @@ class MemoryAgentSystem(ContinualLearningSystem):
                 for phase in Phase
             },
         }
+
+
+def _code_commit() -> str | None:
+    """The commit of this repository the Run was made with (None outside a git checkout)."""
+    try:
+        done = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=Path(__file__).resolve().parent,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout.strip() or None if done.returncode == 0 else None
 
 
 def _stale_entry(report: dict[str, Any]) -> dict[str, list[int]]:
