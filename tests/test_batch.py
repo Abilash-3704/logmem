@@ -72,3 +72,17 @@ def test_spending_guard_stops_the_batch_and_a_second_invocation_finishes_it(tmp_
     done = run_batch(specs, tmp_path, guard, fake_run(tmp_path, 0.1, guard, calls), log=str)
     assert calls == [RunSpec("raw-log", "luna", 2), RunSpec("raw-log", "luna", 3)]
     assert done.stopped is None
+
+
+def test_setup_modules_are_all_real_and_a_missing_listed_module_fails_loudly(monkeypatch):
+    import importlib
+
+    import pytest
+
+    from logmem_study import setups
+
+    for module in setups.SETUP_MODULES:
+        importlib.import_module(module)  # every listed module exists
+    monkeypatch.setattr(setups, "SETUP_MODULES", (*setups.SETUP_MODULES, "logmem_study.nope"))
+    with pytest.raises(ModuleNotFoundError, match="nope"):
+        setups.load_setups()
