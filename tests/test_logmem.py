@@ -149,9 +149,7 @@ def test_logmem_run_writes_entry_and_agent_can_recall(tmp_path):
     run_question(system, db, 1)
     run_question(system, db, 2)
     core = system.memory.core
-    assert (
-        len(core.index.entries) == 2 and core.index.all()[0].tables == []
-    )  # the SQL never names it
+    assert len(core.index.entries) == 2 and core.index.all()[0].tables == ["products"]
     names = {t.name for t in backend.requests[0].tools}
     assert {"recall", "search", "query", "describe"} <= names
     assert "products table exists" in system.memory.call("recall", {"query": "products"})

@@ -20,7 +20,7 @@ def facts_call(*facts):
 
 
 # In a Session run by the harness, turns are: 1 user prompt, 2 QUERY, 3 query result,
-# 4 ANSWER, 5 FEEDBACK. The query reads sqlite_master, so `products` is in its result.
+# 4 ANSWER, 5 FEEDBACK. The query names `products` (a name only in a result would not count).
 GOOD = {"claim": "products table exists", "tables": ["products"], "first_turn": 2, "last_turn": 3}
 
 
