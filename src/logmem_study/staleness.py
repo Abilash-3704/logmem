@@ -99,7 +99,7 @@ def format_staleness(rows: list[Staleness]) -> str:
     for r in sorted(rows, key=lambda r: (r.setup, r.seed)):
         lines.append(
             f"{r.setup:<16}{r.seed:>5}{r.v2_questions:>7}{cell(r.stale_queries):>9}"
-            f"{cell(r.stale_query_questions):>13}{facts(r.fact_exposures):>16}"
-            f"{facts(r.questions_with_fact):>12}{facts(r.final_facts):>13}"
+            f"{cell(r.stale_query_questions):>13}{facts(r, r.fact_exposures):>16}"
+            f"{facts(r, r.questions_with_fact):>12}{facts(r, r.final_facts):>13}"
         )
     return "\n".join(lines)

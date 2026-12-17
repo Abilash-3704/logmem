@@ -44,3 +44,11 @@ def test_artifacts_without_recorded_sql_report_none():
     artifact = {"memory_setup": "raw-log", "seed": 0, "questions": [{"number": 21, "steps": []}]}
     row = measure(artifact, ORDER, v2_ids={21})
     assert row.stale_queries is None and not row.has_facts
+
+
+def test_the_table_formats_with_and_without_facts():
+    from logmem_study.staleness import format_staleness
+
+    artifact = {"memory_setup": "raw-log", "seed": 0, "questions": [{"number": 21, "steps": []}]}
+    text = format_staleness([measure(artifact, ORDER, {21})])
+    assert "raw-log" in text and "n/a" in text
