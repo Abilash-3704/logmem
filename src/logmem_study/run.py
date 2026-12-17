@@ -15,8 +15,7 @@ import os
 import sys
 from pathlib import Path
 
-from dotenv import load_dotenv
-
+from logmem.background import load_env
 from logmem_study import upstream
 from logmem_study.ledger import DEFAULT_LEDGER_PATH, SpendLimitExceeded
 from logmem_study.models import DEFAULT_MODEL, DEFAULT_MODELS_PATH
@@ -79,7 +78,7 @@ def execute_run(setup: str, system_class: type, seed: int, provider, clock, out:
 
 
 def main(argv: list[str] | None = None) -> int:
-    load_dotenv()  # reads OPENAI_API_KEY from ./.env if present; real env vars win
+    load_env()  # OPENAI_API_KEY from ./.env if present; real env vars win
     parser = argparse.ArgumentParser(prog="logmem-run", description=__doc__.split("\n\n")[0])
     parser.add_argument("--setup", default="raw-log", help="Memory Setup name (see logmem-batch)")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="luna (default), terra or sol")

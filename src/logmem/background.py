@@ -4,6 +4,15 @@ After a Session ends, one model call reads the Session and the current Fact Shee
 Facts and the Session's Index entry; the core checks the Facts against the Raw Log. The model
 sits behind a one-method interface (`LLM`) so tests use a scripted stub. The default is
 OpenAI Luna, with the key from OPENAI_API_KEY (environment or a `.env` file).
+
+Why the benchmark study has a second Background Step (ADR 0003): this one is the
+standalone tool's, for coding-agent Sessions (project facts, a plain `LLM` interface, no cost
+ledger). The study's is the benchmark's: SQLite-database prompt, the study's provider adapter (cost
+tagged Session/Background, spending guard, injectable clock, scripted fake model), and one
+`BackgroundConfig` shared by the Fact Sheet and logmem setups. Unifying them would put either
+benchmark prompts in the tool or the provider/ledger in a package that must not depend on the
+study, so they share only the helpers that are genuinely identical (`render_session`, `load_env`,
+`require_api_key`) and the same `logmem` Fact/Index core.
 """
 
 import json
@@ -95,8 +104,7 @@ class OpenAILLM:
 
     def __init__(self, model: str | None = None) -> None:
         load_env()
-        if not os.environ.get("OPENAI_API_KEY"):
-            raise RuntimeError("OPENAI_API_KEY is not set (environment or .env)")
+        require_api_key()
         from openai import OpenAI
 
         self._client = OpenAI()
@@ -131,16 +139,26 @@ def load_env(*dirs: Path) -> None:
         load_dotenv(d / ".env")
 
 
-def render_session(turns: list[Turn]) -> str:
+def require_api_key() -> None:
+    if not os.environ.get("OPENAI_API_KEY"):
+        raise RuntimeError("OPENAI_API_KEY is not set (environment or .env)")
+
+
+def render_session(
+    turns: list[Turn],
+    max_turn_chars: int = MAX_TURN_CHARS,
+    max_session_chars: int = MAX_SESSION_CHARS,
+) -> str:
+    """The Session as numbered turns (numbers match the Raw Log's `seq`), long turns cut."""
     lines: list[str] = []
     total = 0
     for seq, turn in enumerate(turns, start=1):
         content = turn.content
-        if len(content) > MAX_TURN_CHARS:
-            content = content[:MAX_TURN_CHARS] + " ...(cut)"
+        if len(content) > max_turn_chars:
+            content = content[:max_turn_chars] + " ...(cut)"
         line = f"[{seq}] {turn.role}: {content}"
         total += len(line) + 1
-        if total > MAX_SESSION_CHARS:
+        if total > max_session_chars:
             lines.append(f"(Session cut here: turns {seq}-{len(turns)} not shown)")
             break
         lines.append(line)

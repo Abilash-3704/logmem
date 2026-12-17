@@ -20,8 +20,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from dotenv import load_dotenv
-
+from logmem.background import load_env
 from logmem_study import upstream
 from logmem_study.ledger import DEFAULT_LEDGER_PATH, SpendingGuard, SpendLimitExceeded
 from logmem_study.models import DEFAULT_MODELS_PATH
@@ -102,7 +101,7 @@ def run_batch(
 
 
 def main(argv: list[str] | None = None) -> int:
-    load_dotenv()
+    load_env()
     parser = argparse.ArgumentParser(prog="logmem-batch", description=__doc__.split("\n\n")[0])
     parser.add_argument("--setups", nargs="+", help="Memory Setup names (default: all registered)")
     parser.add_argument("--models", nargs="+", default=list(DEFAULT_MODELS))

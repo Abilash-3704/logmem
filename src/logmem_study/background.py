@@ -8,12 +8,19 @@ extra output properties appear in the tool schema and come back untouched in
 `BackgroundOutput.arguments`.
 
 The step only asks the model for proposals. Checking them is the Memory Setup's job.
+
+This is deliberately not `logmem.background` (the standalone tool's step): that one has a
+coding-agent prompt and no provider adapter. This one has the benchmark's SQLite prompt and runs
+through the study's `Provider` (Session/Background cost tags, spending guard, clock, fake model).
+Both share `render_session`, `load_env` and `require_api_key` from `logmem.background`, and the
+same Fact/Index core; the model-call layers cannot merge without the tool depending on the study.
 """
 
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from logmem.background import render_session as render_turns
 from logmem_study.clock import Clock
 from logmem_study.ledger import SpendingGuard
 from logmem_study.models import DEFAULT_MODELS_PATH, load_model
@@ -86,19 +93,7 @@ class BackgroundOutput:
 
 def render_session(turns: list[Turn], config: BackgroundConfig) -> str:
     """The Session as numbered turns; numbers match the Raw Log's `seq`."""
-    lines: list[str] = []
-    total = 0
-    for seq, turn in enumerate(turns, start=1):
-        content = turn.content
-        if len(content) > config.max_turn_chars:
-            content = content[: config.max_turn_chars] + " ...(cut)"
-        line = f"[{seq}] {turn.role}: {content}"
-        total += len(line) + 1
-        if total > config.max_session_chars:
-            lines.append(f"(Session cut here: turns {seq}-{len(turns)} not shown)")
-            break
-        lines.append(line)
-    return "\n".join(lines)
+    return render_turns(turns, config.max_turn_chars, config.max_session_chars)
 
 
 class BackgroundStep:

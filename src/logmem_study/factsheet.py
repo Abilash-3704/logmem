@@ -101,5 +101,6 @@ class FactSheetMemory:
             config.max_claim_chars,
         )
         observed, self._observed = self._observed, set()
-        self.facts.close_session(session_id, question_number, suspect=sorted(observed),
-                                 observed_stale=observed)  # report only: no checks
+        self.facts.close_session(
+            session_id, question_number, suspect=sorted(observed), observed_stale=observed
+        )  # report only: no checks

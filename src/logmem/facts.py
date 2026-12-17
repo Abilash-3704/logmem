@@ -24,7 +24,7 @@ def result_body(result: str) -> str:
 
 
 def classify_result(result: str) -> str | None:
-    """"error" or "empty" for a query result that should make Facts suspect, else None."""
+    """ "error" or "empty" for a query result that should make Facts suspect, else None."""
     body = result_body(result).lower()
     if body.startswith(_ERROR_PREFIXES):
         return "error"
@@ -237,7 +237,9 @@ class FactStore:
     def facts_naming(self, sql: str) -> list[int]:
         """Active Facts that name a table or column used in `sql`."""
         used = words(sql)
-        return [f.id for f in self.sheet.facts.values() if f.status == "active" and f.names() & used]
+        return [
+            f.id for f in self.sheet.facts.values() if f.status == "active" and f.names() & used
+        ]
 
     def mark_used(self, turns: list[Turn]) -> None:
         touched: set[str] = set()

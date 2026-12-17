@@ -431,7 +431,9 @@ def test_a_name_only_in_a_result_does_not_count_and_error_words_in_rows_are_not_
     turns = [
         Turn("user", "Question 1/40", "t"),
         Turn("assistant", "QUERY: SELECT note FROM log", "t"),
-        Turn("user", "Query result (1/15, 14 remaining):\nnote\n('error: none, no such thing',)", "t"),
+        Turn(
+            "user", "Query result (1/15, 14 remaining):\nnote\n('error: none, no such thing',)", "t"
+        ),
         Turn("assistant", "QUERY: SELECT x FROM bad", "t"),
         Turn("user", "Query result (2/15, 13 remaining):\nERROR: no such table: bad", "t"),
     ]

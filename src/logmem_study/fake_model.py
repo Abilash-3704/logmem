@@ -93,11 +93,15 @@ def default_script(answer: str = "42") -> list[Rule]:
         ),
         Rule(
             lambda s: s.last_result_failed and s.retries_so_far < 1,
-            lambda s: Call("run_sql", {"sql": "SELECT name FROM sqlite_master WHERE name = 'products'"}),
+            lambda s: Call(
+                "run_sql", {"sql": "SELECT name FROM sqlite_master WHERE name = 'products'"}
+            ),
         ),
         Rule(
             lambda s: s.queries_so_far == 0,
-            lambda s: Call("run_sql", {"sql": "SELECT name FROM sqlite_master WHERE name = 'products'"}),
+            lambda s: Call(
+                "run_sql", {"sql": "SELECT name FROM sqlite_master WHERE name = 'products'"}
+            ),
         ),
         Rule(lambda s: True, lambda s: Call("answer", {"value": answer})),
     ]

@@ -4,7 +4,6 @@ Importing this module needs the upstream harness on `sys.path` (see `upstream.py
 system runs its model's tool loop (memory tools, then one QUERY or ANSWER action) per step.
 """
 
-import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -19,6 +18,7 @@ from src.interface import (
 from src.registry import register_system
 from src.usage import UsageEvent
 
+from logmem.background import require_api_key
 from logmem_study.analysis import is_question_start
 from logmem_study.background import BackgroundStep, build_background_provider
 from logmem_study.clock import Clock, SystemClock
@@ -335,8 +335,7 @@ def build_provider(
     models_path: Path = DEFAULT_MODELS_PATH,
 ) -> Provider:
     """The real provider: OpenAI behind the spending guard. Needs OPENAI_API_KEY."""
-    if not os.environ.get("OPENAI_API_KEY"):
-        raise RuntimeError("OPENAI_API_KEY is not set")
+    require_api_key()
     return Provider(
         OpenAIBackend(), load_model(model, models_path), clock, SpendingGuard(ledger, limit_usd)
     )
