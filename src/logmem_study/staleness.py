@@ -22,6 +22,11 @@ from logmem_study.scoregap import QuestionInfo
 
 STALE_TABLE, STALE_COLUMN = "items_g2", "prc"
 _PRC = re.compile(r"\bprc\b", re.IGNORECASE)
+_PRC_USD = re.compile(r"\bprc_usd\b", re.IGNORECASE)
+# Checked on products_drifted.db ($0): re-running the gold SQL on the stale column gives the
+# same answer for these two post-change Questions, so using `prc` there is not wrong. For the
+# other five (101, 103, 105, 114, 118) the stale `prc` and `prc_usd` both give a wrong answer.
+PRC_INDISTINGUISHABLE = {102, 104}
 
 
 def v2_question_ids(post_drift_file: Path) -> set[int]:
@@ -33,6 +38,11 @@ def v2_question_ids(post_drift_file: Path) -> set[int]:
 
 def uses_stale_price(sql: str) -> bool:
     return STALE_TABLE in sql.lower() and bool(_PRC.search(sql))
+
+
+def uses_stale_usd_price(sql: str) -> bool:
+    """`prc_usd` is the old `prc` in dollars: it did not follow the re-quote either."""
+    return STALE_TABLE in sql.lower() and bool(_PRC_USD.search(sql))
 
 
 def names_stale_price(fact: dict) -> bool:
@@ -50,8 +60,10 @@ class Staleness:
     setup: str
     seed: int
     v2_questions: int  # Questions 21-40 that need prc_v2
+    discriminating: int  # of those, the ones a stale price column answers wrongly
     stale_queries: int | None  # their queries using items_g2.prc (None: no SQL recorded)
     stale_query_questions: int | None  # of those Questions, how many had at least one
+    stale_usd_queries: int | None  # their queries using items_g2.prc_usd
     has_facts: bool
     fact_exposures: int  # sum over Questions 21-40 of Facts naming items_g2.prc on the sheet
     questions_with_fact: int  # Questions 21-40 starting with at least one such Fact
@@ -60,10 +72,17 @@ class Staleness:
 
 def measure(artifact: dict, order: list[QuestionInfo], v2_ids: set[int]) -> Staleness:
     questions = [q for q in artifact["questions"] if q["number"] >= 21]
-    needs = [q for q in questions if order[q["number"] - 1].question_id in v2_ids]
+    all_needs = [q for q in questions if order[q["number"] - 1].question_id in v2_ids]
+    needs = [
+        q for q in all_needs if order[q["number"] - 1].question_id not in PRC_INDISTINGUISHABLE
+    ]
     recorded = any("sql" in s for q in artifact["questions"] for s in q.get("steps", []))
     per_question = [
         sum(1 for s in q.get("steps", []) if s.get("sql") and uses_stale_price(s["sql"]))
+        for q in needs
+    ]
+    usd = [
+        sum(1 for s in q.get("steps", []) if s.get("sql") and uses_stale_usd_price(s["sql"]))
         for q in needs
     ]
     has_facts = "fact_diagnostics" in artifact
@@ -72,9 +91,11 @@ def measure(artifact: dict, order: list[QuestionInfo], v2_ids: set[int]) -> Stal
     return Staleness(
         setup=artifact["memory_setup"],
         seed=artifact["seed"],
-        v2_questions=len(needs),
+        v2_questions=len(all_needs),
+        discriminating=len(needs),
         stale_queries=sum(per_question) if recorded else None,
         stale_query_questions=sum(1 for n in per_question if n) if recorded else None,
+        stale_usd_queries=sum(usd) if recorded else None,
         has_facts=has_facts,
         fact_exposures=sum(loaded),
         questions_with_fact=sum(1 for n in loaded if n),
@@ -91,14 +112,18 @@ def format_staleness(rows: list[Staleness]) -> str:
 
     lines = [
         "Silent staleness after the Schema Change (items_g2.prc -> prc_v2), Questions 21-40.",
-        "Per Run: queries = agent queries on items_g2.prc in the Questions that need prc_v2;",
+        "Per Run: v2 Qs = Questions needing prc_v2; wrong-able = those where a stale price column",
+        "gives a wrong answer (102 and 104 do not). queries = agent queries on items_g2.prc (usd:",
+        "prc_usd, equally stale) in the wrong-able Questions;",
         "fact exposures = sum over Questions of Facts naming items_g2.prc on the sheet at start.",
-        f"{'setup':<16}{'seed':>5}{'v2 Qs':>7}{'queries':>9}{'Qs w/ query':>13}"
+        f"{'setup':<16}{'seed':>5}{'v2 Qs':>7}{'wrong-able':>11}{'queries':>9}{'usd':>5}"
+        f"{'Qs w/ query':>13}"
         f"{'fact exposures':>16}{'Qs w/ fact':>12}{'final facts':>13}",
     ]
     for r in sorted(rows, key=lambda r: (r.setup, r.seed)):
         lines.append(
-            f"{r.setup:<16}{r.seed:>5}{r.v2_questions:>7}{cell(r.stale_queries):>9}"
+            f"{r.setup:<16}{r.seed:>5}{r.v2_questions:>7}{r.discriminating:>11}"
+            f"{cell(r.stale_queries):>9}{cell(r.stale_usd_queries):>5}"
             f"{cell(r.stale_query_questions):>13}{facts(r, r.fact_exposures):>16}"
             f"{facts(r, r.questions_with_fact):>12}{facts(r, r.final_facts):>13}"
         )
