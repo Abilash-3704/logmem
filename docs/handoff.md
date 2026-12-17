@@ -105,3 +105,14 @@ Run from the repo root. Put `OPENAI_API_KEY=...` in `.env` (gitignored; `.env.ex
    ```
    Commit the Run artifacts (BIRD-derived ones under `bird/` with CC-BY-SA-4.0), record the final spend on #12 (under $20), then close #12 and #1.
 8. **Optional:** investigate the faithfulness gap (`docs/faithfulness-gap.md`) before the Sol phase, since fixing prompts changes every later number.
+
+## Update, later on 2026-12-17
+
+- **Smoke runs done** (Luna, shared ledger `.cache/smoke-new-setups.json`, about $0.43 incl. reruns): ICL, Fact Sheet, logmem (CL-bench, 40 Questions) and BIRD `formula_1` (8 Questions, logmem). Bugs found and fixed: Luna sends `"id": 0` for new Facts (all were rejected), and the relative `config/models.json` path broke the Background Step after `chdir`.
+- **Artifacts now carry `fact_diagnostics`** (final Facts, rejected proposals, evictions, and for logmem every drop with question, trigger, Fact text and triggering SQL). Smoke artifacts are in `runs/smoke/`, `runs/smoke-diag/` (logmem with diagnostics) and `runs/smoke-bird/`.
+- **Open concern, #9:** logmem's suspect rule drops far too many Facts (see the issue comment). Nothing changed in behaviour yet; awaiting review.
+- **Open concern, #11:** BIRD's `evidence` hint is included in the prompt and names real columns in 65 of 66 `formula_1` Questions. Awaiting a decision (omit, or report both).
+- **`logmem-validate`** (#6) exists; run it on #12's Luna Raw Log Runs.
+- **Size check:** setups `fact-sheet-750` and `fact-sheet-3000` (Luna only) exist next to `fact-sheet` (1,500).
+- **Closed:** #4, #5, #7, #8. Open: #1, #6, #9, #10, #11, #12, #13.
+- BIRD Mini-Dev for the runs: `--bird-root .cache/bird-raw/root` (gitignored).
