@@ -91,6 +91,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
         self._turns: list[Turn] = []
         self._pending_call_id: str | None = None
         self._feedback: str | None = None
+        self._notice = ""  # appended to the agent's next tool result only, not the Raw Log
         self._session_open = False
         self._session_started = ""
 
@@ -218,7 +219,14 @@ class MemoryAgentSystem(ContinualLearningSystem):
             self._pending_call_id = None
         else:
             self._messages.append(Message("user", content))
-        self._turn("user", content)
+        self._turn("user", content)  # the Raw Log keeps the environment's text verbatim
+        if self._notice:
+            self._messages[-1] = Message(
+                self._messages[-1].role,
+                f"{content}\n\n{self._notice}",
+                tool_call_id=self._messages[-1].tool_call_id,
+            )
+            self._notice = ""
         return starts
 
     def _timed_memory_call(self, question: int, call) -> tuple[float, str]:
@@ -260,7 +268,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
         notify = getattr(self.memory, "observe_query", None)
         last = next((t.content for t in reversed(self._turns) if t.role == "assistant"), "")
         if notify and last.startswith("QUERY: "):
-            notify(last[len("QUERY: ") :], content)
+            self._notice = notify(last[len("QUERY: ") :], content) or ""
 
     def _finish_session(self) -> None:
         """Store the finished Session verbatim in memory (idempotent)."""

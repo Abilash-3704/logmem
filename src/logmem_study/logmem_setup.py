@@ -9,6 +9,7 @@ from dataclasses import replace
 from typing import Any
 
 from logmem import Logmem
+from logmem.core import FALLBACK_NOTICE
 from logmem.facts import MAX_FACTS, MAX_TOKENS
 from logmem_study.background import DEFAULT_BACKGROUND_CONFIG, BackgroundConfig, BackgroundStep
 from logmem_study.provider import Provider, ToolSpec
@@ -51,9 +52,13 @@ INDEX_OUTPUTS: dict[str, Any] = {
 def logmem_background_config(
     base: BackgroundConfig = DEFAULT_BACKGROUND_CONFIG,
 ) -> BackgroundConfig:
-    """The shared Background Step configuration plus the Index additions, nothing else."""
+    """The shared Background Step configuration plus logmem's additions (the Index entry and the
+    stale-Fact verdicts, including the per-Fact `status`), nothing else."""
     return replace(
-        base, extra_prompt=f"{INDEX_PROMPT}\n\n{STALE_PROMPT}", extra_outputs=INDEX_OUTPUTS
+        base,
+        extra_prompt=f"{INDEX_PROMPT}\n\n{STALE_PROMPT}",
+        extra_outputs=INDEX_OUTPUTS,
+        extra_fact_properties={"status": {"type": "string", "enum": ["active", "stale"]}},
     )
 
 
@@ -135,12 +140,10 @@ class LogmemMemory:
     def stale_reports(self) -> list[dict[str, Any]]:
         return self.core.facts.stale_reports
 
-    def observe_query(self, sql: str, observation: str) -> None:
-        """The environment's reply to a QUERY. Drops the "Query result (...)" header first."""
-        result = observation
-        if result.startswith("Query result"):
-            result = result.partition(":")[2]
-        self.core.observe_query(sql, result)
+    def observe_query(self, sql: str, observation: str) -> str:
+        """The environment's reply to a QUERY. Returns the notice to append to the agent's tool
+        result when this reply made Facts suspect ("" otherwise): fall back to the Raw Log."""
+        return FALLBACK_NOTICE if self.core.observe_query(sql, observation) else ""
 
     def record_session(self, question_number, turns, started_at, ended_at) -> None:
         session_id = self.core.add_session(question_number, turns, started_at, ended_at)

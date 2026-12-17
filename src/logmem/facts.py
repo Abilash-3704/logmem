@@ -54,7 +54,7 @@ class Fact:
     times_loaded: int = 0  # usage marker: Sessions that started with this Fact loaded
     times_used: int = 0  # usage marker: loaded Sessions whose queries touched its tables/columns
 
-    def render(self) -> str:
+    def render(self, show_stale: bool = True) -> str:
         parts = []
         if self.tables:
             parts.append("tables: " + ", ".join(self.tables))
@@ -63,7 +63,7 @@ class Fact:
         s = self.source
         parts.append(f"source: session {s.session_id} turns {s.first_turn}-{s.last_turn}")
         parts.append(f"used {self.times_used}x")
-        flag = " (stale)" if self.status == "stale" else ""
+        flag = " (stale)" if show_stale and self.status == "stale" else ""
         return f"- F{self.id}{flag}: {self.claim} [{'; '.join(parts)}]"
 
     def names(self) -> set[str]:
@@ -134,9 +134,10 @@ class FactSheet:
     max_tokens: int = MAX_TOKENS
     facts: dict[int, Fact] = field(default_factory=dict)
     _next_id: int = 1
+    show_stale: bool = True  # False for the Fact Sheet control: it never flags a Fact stale
 
     def render(self) -> str:
-        return "\n".join(f.render() for f in self.facts.values())
+        return "\n".join(f.render(self.show_stale) for f in self.facts.values())
 
     def tokens(self) -> int:
         return estimate_tokens(self.render())
@@ -181,12 +182,14 @@ class FactStore:
     """The Fact Sheet plus everything around it: checking proposals, usage markers, the text
     loaded at the start of a Session. Shared by the Fact Sheet and logmem Memory Setups."""
 
-    def __init__(self, max_facts: int = MAX_FACTS, max_tokens: int = MAX_TOKENS) -> None:
-        self.max_facts, self.max_tokens = max_facts, max_tokens
+    def __init__(
+        self, max_facts: int = MAX_FACTS, max_tokens: int = MAX_TOKENS, show_stale: bool = True
+    ) -> None:
+        self.max_facts, self.max_tokens, self.show_stale = max_facts, max_tokens, show_stale
         self.reset()
 
     def reset(self) -> None:
-        self.sheet = FactSheet(self.max_facts, self.max_tokens)
+        self.sheet = FactSheet(self.max_facts, self.max_tokens, show_stale=self.show_stale)
         self.rejections: list[dict[str, Any]] = []
         self.evictions: list[dict[str, Any]] = []
         # One record per Session: the Facts it saw suspect, dropped, and served stale.
@@ -214,11 +217,13 @@ class FactStore:
         question_number: int | None,
         suspect: list[int] = (),  # type: ignore[assignment]
         dropped: list[int] = (),  # type: ignore[assignment]
+        observed_stale: set[int] | frozenset[int] = frozenset(),
     ) -> dict[str, Any]:
         """Record this Session's stale-Fact report. `served_stale` is the Facts shown to the
         agent in this Session that the Session's Background Step then found stale: dropped, or
         marked stale (a Fact Sheet keeps those, still flagged)."""
         stale = {i for i, f in self.sheet.facts.items() if f.status == "stale"} | set(dropped)
+        stale |= set(observed_stale)  # measurement only (Fact Sheet): never shown to the agent
         report = {
             "session": session_id,
             "question": question_number,
@@ -228,6 +233,11 @@ class FactStore:
         }
         self.stale_reports.append(report)
         return report
+
+    def facts_naming(self, sql: str) -> list[int]:
+        """Active Facts that name a table or column used in `sql`."""
+        used = words(sql)
+        return [f.id for f in self.sheet.facts.values() if f.status == "active" and f.names() & used]
 
     def mark_used(self, turns: list[Turn]) -> None:
         touched: set[str] = set()

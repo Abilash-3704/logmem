@@ -134,6 +134,7 @@ def build(tmp_path, memory_cls, config, rules):
     return MemoryAgentSystem(memory, Provider(backend, AGENT_MODEL, clock, guard), clock), backend
 
 
+_NO_EXTRAS = {"extra_prompt": "", "extra_outputs": {}, "extra_fact_properties": {}}
 ENTRY = {"summary": "looked at products", "tables": ["products"]}
 FACT = {"claim": "products table exists", "tables": ["products"], "first_turn": 2, "last_turn": 3}
 
@@ -162,11 +163,16 @@ def test_logmem_run_writes_entry_and_agent_can_recall(tmp_path):
 def test_fact_sheet_and_logmem_background_steps_are_identical_apart_from_logmem_additions():
     base, lm = DEFAULT_BACKGROUND_CONFIG, logmem_background_config()
     assert lm.model == base.model == "luna"
-    assert dataclasses.replace(lm, extra_prompt="", extra_outputs={}) == base
+    assert dataclasses.replace(lm, **_NO_EXTRAS) == base
     assert lm.instructions.startswith(base.instructions)
     base_props, lm_props = base.tool().parameters["properties"], lm.tool().parameters["properties"]
     assert set(lm_props) - set(base_props) == {"index_entry", "suspect_verdicts"}
-    assert {k: lm_props[k] for k in base_props} == base_props
+    lm_fact = dict(lm_props["facts"]["items"]["properties"])
+    assert lm_fact.pop("status")  # logmem adds the per-Fact status; nothing else differs
+    assert lm_fact == base_props["facts"]["items"]["properties"]
+    assert {k: v for k, v in lm_props.items() if k != "facts"} == {
+        k: v for k, v in lm_props.items() if k not in base_props
+    }
 
 
 def test_background_requests_differ_only_by_index_additions(tmp_path):
@@ -344,19 +350,19 @@ def test_failed_run_sql_result_carries_the_fallback_notice_in_logmem_only(tmp_pa
         (LogmemMemory, logmem_background_config(), True),
         (FactSheetMemory, DEFAULT_BACKGROUND_CONFIG, False),
     ):
-        system = stale_system(tmp_path, cls, cfg, "SELECT name FROM products", [])
-        tool_msgs = [m.content for m in system._messages if m.role == "tool"]
-        # Question 3's messages: look through everything the agent was shown in Question 2
+        sub = tmp_path / cls.__name__
+        sub.mkdir()
+        system = stale_system(sub, cls, cfg, "SELECT name FROM products", [])
         seen = " ".join(
             m.content
             for r in system.provider.backend.requests
             for m in r.messages
             if m.role == "tool"
         )
-        assert ("fall back to the Raw Log" in seen) is expect, (cls, tool_msgs)
-        raw = [t.content for t in system.memory.raw.log.turns_of(2)] if not expect else [
-            t.content for t in system.memory.core.log.turns_of(2)
-        ]
+        assert ("fall back to the Raw Log" in seen) is expect
+        log = system.memory.core.log if expect else system.memory.raw.log
+        raw = [t[2] for t in log.turns_of(2)]
+        assert any("no such column" in t for t in raw)
         assert not any("fall back" in t for t in raw)  # the Raw Log stays verbatim
 
 
@@ -415,7 +421,7 @@ def test_schema_change_notice_gets_no_special_handling(tmp_path):
 
 def test_fact_sheet_and_logmem_configs_differ_only_by_the_logmem_additions_incl_fact_fields():
     base, lm = DEFAULT_BACKGROUND_CONFIG, logmem_background_config()
-    plain = dataclasses.replace(lm, extra_prompt="", extra_outputs={}, extra_fact_outputs={})
+    plain = dataclasses.replace(lm, extra_prompt="", extra_outputs={}, extra_fact_properties={})
     assert plain == base
 
 

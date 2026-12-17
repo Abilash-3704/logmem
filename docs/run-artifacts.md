@@ -54,11 +54,13 @@ setups without Facts, i.e. `no-memory`, `icl`, `raw-log`) is `{suspect, dropped,
 lists of Fact ids for that Question's Session:
 
 - `suspect`: Facts made suspect during the Session (logmem only: a query error or empty result
-  on a table or column they name). Always empty for `fact-sheet`, which has no stale checks.
+  on a table or column they name). For `fact-sheet` the same trigger is only *recorded* (the agent
+  is never told and nothing is hidden), so the control has data for the measure.
 - `dropped`: Facts removed by the Session's Background Step (logmem only): contradicted by the
-  Session, or suspect and not confirmed. `fact-sheet` keeps stale Facts, flagged, so it drops none.
+  Session, or suspect and not confirmed. `fact-sheet` never drops or flags a Fact (its Background Step is not told about staleness).
 - `served_stale`: Facts shown to the agent in the Session (loaded at its start, or returned by
-  `recall`) that the Background Step then found stale (dropped, or marked stale and kept).
+  `recall`) that the Background Step then found stale (logmem: dropped) or, for `fact-sheet`, that a failed or
+  empty query on their names showed stale (a contradiction with no query error is not detectable there).
 
 `logmem-analyze --results` computes Stale Fact errors (Questions 21-40) as the Questions answered
 wrongly with a non-empty `served_stale`. A Run whose Questions 21-40 lack `stale_facts` uses the

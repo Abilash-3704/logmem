@@ -32,7 +32,6 @@ succeeded. Never guess.
 - Each Fact cites its source as first_turn and last_turn (turn numbers in this Session).
 - Name every table and column the claim is about in `tables` and `columns`.
 - To correct or refresh an existing Fact, repeat its id; otherwise omit id.
-- Set status to "stale" for an existing Fact this Session showed to be no longer true.
 - Do not repeat Facts that are already on the Fact Sheet and still true. Submit an empty \
 list if there is nothing new."""
 
@@ -47,6 +46,7 @@ class BackgroundConfig:
     max_session_chars: int = 30000  # the shown Session is cut to this
     extra_prompt: str = ""
     extra_outputs: dict[str, Any] = field(default_factory=dict)  # extra tool-schema properties
+    extra_fact_properties: dict[str, Any] = field(default_factory=dict)  # extra per-Fact fields
 
     @property
     def instructions(self) -> str:
@@ -62,7 +62,7 @@ class BackgroundConfig:
                 "columns": {"type": "array", "items": {"type": "string"}},
                 "first_turn": {"type": "integer"},
                 "last_turn": {"type": "integer"},
-                "status": {"type": "string", "enum": ["active", "stale"]},
+                **self.extra_fact_properties,
             },
             "required": ["claim", "first_turn", "last_turn"],
         }
