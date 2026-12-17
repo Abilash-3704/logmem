@@ -283,7 +283,8 @@ class FactStore:
             source = Source(session_id, int(proposal["first_turn"]), int(proposal["last_turn"]))
             status = str(proposal.get("status") or "active")
             fact_id = proposal.get("id")
-            fact_id = int(fact_id) if fact_id is not None else None
+            # Ids start at 1; models often send 0 (or null) for "new Fact" despite the schema.
+            fact_id = int(fact_id) if fact_id else None
         except (KeyError, TypeError, ValueError) as exc:
             return None, f"malformed Fact: {exc!r}"
         if not claim or len(claim) > max_claim:

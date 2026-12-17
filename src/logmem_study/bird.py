@@ -24,7 +24,7 @@ BENCHMARK_LABEL = "BIRD Mini-Dev (Exploration Mode)"
 MODE = "Exploration Mode"
 FIRST_DATABASE = "european_football_2"
 # Mini-Dev database with the most Questions other than european_football_2 (see bird/README.md).
-SECOND_DATABASE = "thrombosis_prediction"
+SECOND_DATABASE = "formula_1"
 GOLD_TIMEOUT_SECONDS = 30
 
 QUESTION_TEMPLATE = """\

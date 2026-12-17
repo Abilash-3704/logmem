@@ -63,7 +63,10 @@ class BackgroundConfig:
         fact = {
             "type": "object",
             "properties": {
-                "id": {"type": "integer", "description": "Id of an existing Fact to replace."},
+                "id": {
+                    "type": "integer",
+                    "description": "Id of an existing Fact to replace.",
+                },
                 "claim": {"type": "string"},
                 "tables": {"type": "array", "items": {"type": "string"}},
                 "columns": {"type": "array", "items": {"type": "string"}},

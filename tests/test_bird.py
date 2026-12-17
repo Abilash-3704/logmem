@@ -99,4 +99,4 @@ def test_missing_database_points_to_the_docs(tmp_path):
 
 
 def test_chosen_databases_are_recorded():
-    assert (FIRST_DATABASE, SECOND_DATABASE) == ("european_football_2", "thrombosis_prediction")
+    assert (FIRST_DATABASE, SECOND_DATABASE) == ("european_football_2", "formula_1")

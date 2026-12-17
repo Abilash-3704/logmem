@@ -297,6 +297,22 @@ class MemoryAgentSystem(ContinualLearningSystem):
 
     # ---- run artifacts ---------------------------------------------------------------
 
+    def _fact_diagnostics(self) -> dict[str, Any]:
+        """Facts kept at the end and proposals the checks rejected (setups with Facts only)."""
+        sheet = getattr(self.memory, "sheet", None)
+        if sheet is None:
+            return {}
+        return {
+            "fact_diagnostics": {
+                "final_facts": [
+                    {"id": f.id, "claim": f.claim, "tables": f.tables, "columns": f.columns}
+                    for f in sheet.facts.values()
+                ],
+                "rejections": list(getattr(self.memory, "rejections", [])),
+                "evictions": list(getattr(self.memory, "evictions", [])),
+            }
+        }
+
     def get_run_artifacts(self) -> dict[str, Any]:
         """Run artifact (format in docs/run-artifacts.md): per-Question times and cost."""
         questions = []
@@ -321,6 +337,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
                 }
             )
         return {
+            **self._fact_diagnostics(),
             "artifact_type": ARTIFACT_TYPE,
             "format_version": FORMAT_VERSION,
             "memory_setup": self.memory.name,

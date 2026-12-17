@@ -34,7 +34,7 @@ gold SQL and its result are never shown, because they would reveal the schema.
 4. Run it (Luna only, not the `icl` setup):
 
        uv run logmem-run --benchmark bird --database european_football_2 --bird-root <root> --setup raw-log
-       uv run logmem-batch --benchmark bird --database thrombosis_prediction --bird-root <root>
+       uv run logmem-batch --benchmark bird --database formula_1 --bird-root <root>
 
    Questions run in file order (no shuffle: BIRD has no Schema Change). Artifacts are named
    `bird_<db>_<setup>_<model>_seed<n>.json` with `benchmark: "bird_exploration/<db>"`.
@@ -59,7 +59,9 @@ Questions other than `european_football_2`, from `data/mini_dev_sqlite.jsonl` as
 | european_football_2 | 31 |
 | debit_card_specializing | 14 |
 
-**Second database: `thrombosis_prediction`** (`SECOND_DATABASE` in `bird.py`).
+**Second database: `formula_1`** (`SECOND_DATABASE` in `bird.py`), chosen by the study owner. It is not the
+largest other database in the 2026 Mini-Dev (`thrombosis_prediction`, 86 Questions, is), but it is the
+largest in the earlier release.
 
 Caveats: `european_football_2` is not the largest database in either version of Mini-Dev, so
 "most Questions after european_football_2" is read as "largest other than european_football_2".

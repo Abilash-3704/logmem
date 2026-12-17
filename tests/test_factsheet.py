@@ -50,6 +50,15 @@ def test_facts_from_session_n_appear_in_session_n_plus_1_prompt(tmp_path, db):
     assert "source: session 1 turns 2-3" in session_two[0].system
 
 
+@pytest.mark.parametrize("new_id", [0, None])
+def test_id_zero_or_null_means_a_new_fact(tmp_path, db, new_id):
+    # Real Luna sends `"id": 0` for every new Fact; that must not be read as "update Fact 0".
+    system, backend = build(tmp_path, facts_call({**GOOD, "id": new_id}))
+    run_question(system, db, 1)
+    assert [f.claim for f in system.memory.sheet.facts.values()] == ["products table exists"]
+    assert system.memory.rejections == []
+
+
 def test_background_step_runs_on_luna_input_is_session_and_sheet_cost_is_separate(tmp_path, db):
     system, backend = build(tmp_path, facts_call(GOOD))
     run_question(system, db, 1)

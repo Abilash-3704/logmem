@@ -4,7 +4,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-DEFAULT_MODELS_PATH = Path("config/models.json")
+# Absolute: runners chdir into the upstream repo; setups built there read this default.
+DEFAULT_MODELS_PATH = Path(__file__).resolve().parents[2] / "config" / "models.json"
 DEFAULT_MODEL = "luna"
 
 

@@ -34,6 +34,7 @@ class BenchmarkChoice:
     database: str | None = None  # BIRD db_id
     root: Path | None = None  # unpacked Mini-Dev package (dev_databases/...)
     questions: Path | None = None  # mini_dev_sqlite.jsonl
+    num_questions: int | None = None  # first N Questions only (smoke runs); None = all
 
     @property
     def is_bird(self) -> bool:
@@ -47,10 +48,13 @@ class BenchmarkChoice:
 
 def add_benchmark_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--benchmark", choices=[BENCHMARK, "bird"], default=BENCHMARK)
-    parser.add_argument("--database", help="BIRD database id, e.g. thrombosis_prediction")
+    parser.add_argument("--database", help="BIRD database id, e.g. formula_1")
     parser.add_argument("--bird-root", type=Path, help="unpacked Mini-Dev package (bird/README.md)")
     parser.add_argument(
         "--bird-questions", type=Path, help="default: <bird-root>/mini_dev_sqlite.jsonl"
+    )
+    parser.add_argument(
+        "--bird-num-questions", type=int, help="BIRD: use only the first N Questions (smoke runs)"
     )
 
 
@@ -64,7 +68,9 @@ def benchmark_choice(args, *models: str) -> BenchmarkChoice:
         raise ValueError("BIRD Exploration Mode runs on Luna only (spec)")
     root = Path(args.bird_root).resolve()
     questions = Path(args.bird_questions or root / "mini_dev_sqlite.jsonl").resolve()
-    return BenchmarkChoice("bird", args.database, root, questions)
+    return BenchmarkChoice(
+        "bird", args.database, root, questions, getattr(args, "bird_num_questions", None)
+    )
 
 
 def artifact_path(
@@ -118,6 +124,7 @@ def execute_run(
             db_path=str(database_path(benchmark.root, benchmark.database)),
             questions_path=str(benchmark.questions),
             db_id=benchmark.database,
+            num_instances=benchmark.num_questions,
             run_index=seed,
         )
     else:
