@@ -217,11 +217,13 @@ OLD_FACT = {
     "first_turn": 2,
     "last_turn": 3,
 }
-# The newer Session (sourced there) shows `name` is gone: it names only what it saw.
+# The newer Session (sourced there) shows `name` is gone. It names the renamed column, as the
+# real prompt asks, although `name` appears in no successful query of that Session.
 STALE_UPDATE = {
     "id": 1,
     "claim": "products.name no longer exists (renamed)",
     "tables": ["products"],
+    "columns": ["name"],
     "first_turn": 2,
     "last_turn": 3,
     "status": "stale",
@@ -304,8 +306,60 @@ def test_fact_sheet_control_keeps_the_stale_fact_on_each_trigger(tmp_path, trigg
     sql, proposals = TRIGGERS[trigger]
     system = stale_system(tmp_path, FactSheetMemory, DEFAULT_BACKGROUND_CONFIG, sql, proposals)
     assert fact_ids(system) == {1}
+    assert system.memory.facts.sheet.facts[1].status == "active"
     art = system.get_run_artifacts()["questions"][1]["stale_facts"]
-    assert art["suspect"] == [] and art["dropped"] == []
+    assert art["dropped"] == []
+    # Measurement only: the agent was never told. Query errors/empties are still recorded.
+    observed = trigger != "contradicting-session"
+    assert art["suspect"] == ([1] if observed else [])
+    assert art["served_stale"] == ([1] if observed else [])
+
+
+def test_fact_sheet_never_shows_the_agent_a_stale_marker(tmp_path):
+    system = stale_system(tmp_path, FactSheetMemory, DEFAULT_BACKGROUND_CONFIG,
+                          "SELECT name FROM products", [STALE_UPDATE])  # fmt: skip
+    assert "stale" not in system.memory.prompt_section().lower()
+    assert "stale" not in system.memory.sheet.render().lower()
+
+
+def test_fact_sheet_background_step_is_not_told_about_stale_marking():
+    cfg = DEFAULT_BACKGROUND_CONFIG
+    assert "stale" not in cfg.instructions.lower()
+    fact_props = cfg.tool().parameters["properties"]["facts"]["items"]["properties"]
+    assert "status" not in fact_props
+    lm = logmem_background_config()
+    assert "stale" in lm.instructions.lower()
+    lm_props = lm.tool().parameters["properties"]["facts"]["items"]["properties"]
+    assert lm_props["status"]["enum"] == ["active", "stale"]
+
+
+def test_a_stale_status_sent_to_the_fact_sheet_anyway_is_ignored(tmp_path):
+    sql = "SELECT title FROM products"
+    system = stale_system(tmp_path, FactSheetMemory, DEFAULT_BACKGROUND_CONFIG, sql,
+                          [{**STALE_UPDATE, "columns": [], "claim": "x"}])  # fmt: skip
+    assert system.memory.facts.sheet.facts[1].status == "active"
+    assert "(stale)" not in system.memory.sheet.render()
+
+
+def test_failed_run_sql_result_carries_the_fallback_notice_in_logmem_only(tmp_path):
+    for cls, cfg, expect in (
+        (LogmemMemory, logmem_background_config(), True),
+        (FactSheetMemory, DEFAULT_BACKGROUND_CONFIG, False),
+    ):
+        system = stale_system(tmp_path, cls, cfg, "SELECT name FROM products", [])
+        tool_msgs = [m.content for m in system._messages if m.role == "tool"]
+        # Question 3's messages: look through everything the agent was shown in Question 2
+        seen = " ".join(
+            m.content
+            for r in system.provider.backend.requests
+            for m in r.messages
+            if m.role == "tool"
+        )
+        assert ("fall back to the Raw Log" in seen) is expect, (cls, tool_msgs)
+        raw = [t.content for t in system.memory.raw.log.turns_of(2)] if not expect else [
+            t.content for t in system.memory.core.log.turns_of(2)
+        ]
+        assert not any("fall back" in t for t in raw)  # the Raw Log stays verbatim
 
 
 def test_suspect_fact_confirmed_by_the_background_step_is_kept(tmp_path):
@@ -359,3 +413,30 @@ def test_schema_change_notice_gets_no_special_handling(tmp_path):
         )
     )
     assert set(system.memory.core.suspects) == before == set()
+
+
+def test_fact_sheet_and_logmem_configs_differ_only_by_the_logmem_additions_incl_fact_fields():
+    base, lm = DEFAULT_BACKGROUND_CONFIG, logmem_background_config()
+    plain = dataclasses.replace(lm, extra_prompt="", extra_outputs={}, extra_fact_outputs={})
+    assert plain == base
+
+
+def test_a_name_only_in_a_result_does_not_count_and_error_words_in_rows_are_not_failures(mem):
+    from logmem.facts import Fact, Source, check_fact, queries_of
+
+    turns = [
+        Turn("user", "Question 1/40", "t"),
+        Turn("assistant", "QUERY: SELECT note FROM log", "t"),
+        Turn("user", "Query result (1/15, 14 remaining):\nnote\n('error: none, no such thing',)", "t"),
+        Turn("assistant", "QUERY: SELECT x FROM bad", "t"),
+        Turn("user", "Query result (2/15, 13 remaining):\nERROR: no such table: bad", "t"),
+    ]
+    sid = mem.add_session(1, turns, "t", "t")
+    assert [r is not None for _, r in queries_of(turns)] == [True, False]
+    ok = Fact(1, "c", ["log"], ["note"], Source(sid, 1, 3))
+    assert check_fact(ok, mem.log) is None
+    only_in_result = Fact(2, "c", ["log"], ["thing"], Source(sid, 1, 3))
+    assert "thing" in (check_fact(only_in_result, mem.log) or "")
+    assert check_fact(only_in_result, mem.log, check_names=False) is None
+    assert mem.observe_query("SELECT note FROM log", "('error: none',)") == []
+    assert mem.observe_query("SELECT x FROM log", "Query result (1/15):\nERROR: boom") == []

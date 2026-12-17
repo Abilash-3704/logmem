@@ -11,7 +11,24 @@ from logmem.rawlog import RawLog, Turn
 
 MAX_FACTS = 40
 MAX_TOKENS = 1500
-_FAILURE_MARKERS = ("sql error", "error:", "no such")
+# A failed query's result *starts* with one of these (upstream: "ERROR: ..."; the test harness:
+# "SQL error: ..."). Anchored, so a legitimate row that merely contains "error:" is not a failure.
+_ERROR_PREFIXES = ("error:", "sql error")
+_EMPTY_RESULTS = {"", "[]", "()", "(no results)", "(no rows)", "no results", "none"}
+_HEADER = re.compile(r"\AQuery result \([^)]*\):\s*\n?")
+
+
+def result_body(result: str) -> str:
+    """The result text without the harness's "Query result (n/budget):" header line."""
+    return _HEADER.sub("", result, count=1).strip()
+
+
+def classify_result(result: str) -> str | None:
+    """"error" or "empty" for a query result that should make Facts suspect, else None."""
+    body = result_body(result).lower()
+    if body.startswith(_ERROR_PREFIXES):
+        return "error"
+    return "empty" if body in _EMPTY_RESULTS else None
 
 
 def estimate_tokens(text: str) -> int:
@@ -57,7 +74,7 @@ def _column_name(column: str) -> str:
     return column.rsplit(".", 1)[-1].lower()
 
 
-def _words(text: str) -> set[str]:
+def words(text: str) -> set[str]:
     return {w.lower() for w in re.findall(r"\w+", text)}
 
 
@@ -68,14 +85,18 @@ def queries_of(turns: list[tuple[int, str, str]] | list[Turn]) -> list[tuple[str
     for i, (role, content) in enumerate(rows):
         if role == "assistant" and content.startswith("QUERY: "):
             result = rows[i + 1][1] if i + 1 < len(rows) and rows[i + 1][0] == "user" else None
-            if result is not None and any(m in result.lower() for m in _FAILURE_MARKERS):
+            if result is not None and classify_result(result) == "error":
                 result = None
             out.append((content[len("QUERY: ") :], result))
     return out
 
 
-def check_fact(fact: Fact, log: RawLog) -> str | None:
-    """The code check: None if the Fact is acceptable, else the reason it is rejected."""
+def check_fact(fact: Fact, log: RawLog, check_names: bool = True) -> str | None:
+    """The code check: None if the Fact is acceptable, else the reason it is rejected.
+
+    The source must resolve to real Raw Log turns. With `check_names`, every table and column
+    the Fact names must also appear in the SQL of a successful query of its source Session (a
+    name only in a result does not count). Verdicts that drop a Fact skip the name check."""
     turns = log.turns_of(fact.source.session_id)
     src = fact.source
     if not turns:
@@ -85,10 +106,12 @@ def check_fact(fact: Fact, log: RawLog) -> str | None:
             f"source turns {src.first_turn}-{src.last_turn} do not exist "
             f"in session {src.session_id}"
         )
+    if not check_names:
+        return None
     seen: set[str] = set()
     for sql, result in queries_of(turns):
         if result is not None:
-            seen |= _words(sql) | _words(result)
+            seen |= words(sql)
     for table in fact.tables:
         if table.lower() not in seen:
             return (
@@ -149,7 +172,7 @@ def session_queries(turns: list[Turn]) -> list[tuple[str, bool]]:
     for i, (role, content) in enumerate(rows):
         if role == "assistant" and content.startswith("QUERY: "):
             result = rows[i + 1][1] if i + 1 < len(rows) and rows[i + 1][0] == "user" else None
-            errored = result is not None and any(m in result.lower() for m in _FAILURE_MARKERS)
+            errored = result is not None and classify_result(result) == "error"
             out.append((content[len("QUERY: ") :], errored))
     return out
 
@@ -209,7 +232,7 @@ class FactStore:
     def mark_used(self, turns: list[Turn]) -> None:
         touched: set[str] = set()
         for sql, _ in queries_of(turns):
-            touched |= _words(sql)
+            touched |= words(sql)
         for fact_id in self._loaded:
             fact = self.sheet.facts.get(fact_id)
             if fact and fact.names() & touched:
@@ -227,7 +250,8 @@ class FactStore:
         for proposal in proposals:
             fact, problem = self._build(proposal, session_id, max_claim_chars)
             if fact is not None:
-                problem = check_fact(fact, log)
+                # A stale verdict drops a Fact: it need not prove its names in a query.
+                problem = check_fact(fact, log, check_names=fact.status != "stale")
             if fact is None or problem:
                 self.rejections.append(
                     {"session": session_id, "proposal": proposal, "reason": problem}
@@ -256,6 +280,8 @@ class FactStore:
             return None, f"unknown status {status!r}"
         if fact_id is not None and fact_id not in self.sheet.facts:
             return None, f"no Fact {fact_id} to update"
+        if status == "stale" and fact_id is None:
+            return None, "a stale verdict must name the Fact it drops (id)"
         if fact_id is None:
             fact_id = self.sheet.new_id()
         return Fact(fact_id, claim, tables, columns, source, status), None

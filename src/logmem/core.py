@@ -6,14 +6,13 @@ and the Index summary) is the caller's job: it passes the proposals to `apply_fa
 `add_index_entry`.
 """
 
-import re
 import shutil
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from logmem.facts import MAX_FACTS, MAX_TOKENS, Fact, FactStore
+from logmem.facts import MAX_FACTS, MAX_TOKENS, Fact, FactStore, classify_result, words
 from logmem.index import Index, IndexEntry, TextMatcher
 from logmem.rawlog import RawLog, Turn
 
@@ -27,8 +26,6 @@ FALLBACK_NOTICE = (
     "Index entries about those tables: fall back to the Raw Log (`search`, `query`) and "
     "check the live database."
 )
-_ERROR_MARKERS = ("sql error", "error:", "no such")
-_EMPTY_RESULTS = {"", "[]", "()", "(no results)", "(no rows)", "no results", "none"}
 
 
 @dataclass
@@ -148,14 +145,10 @@ class Logmem:
         """The agent ran `sql` against the live database and got `result`. If that was an error
         or an empty result, every active Fact naming a table or column in the query becomes
         suspect (hidden from `recall` for the rest of the Session). Returns the new suspects."""
-        text = result.strip().lower()
-        if any(m in text for m in _ERROR_MARKERS):
-            trigger = "error"
-        elif text in _EMPTY_RESULTS:
-            trigger = "empty"
-        else:
+        trigger = classify_result(result)
+        if trigger is None:
             return []
-        used = _words(sql)
+        used = words(sql)
         new = [
             f.id
             for f in self.facts.sheet.facts.values()
@@ -245,10 +238,6 @@ class Logmem:
 
 
 _TRIGGER_TEXT = {"error": "failed", "empty": "returned nothing"}
-
-
-def _words(text: str) -> set[str]:
-    return {w.lower() for w in re.findall(r"\w+", text)}
 
 
 def _strings(value: Any) -> list[str]:
