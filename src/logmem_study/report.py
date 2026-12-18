@@ -220,10 +220,99 @@ def _beyond_spread(groups: dict, series: dict[str, dict[str, list[float]]]) -> l
     return lines
 
 
+def _quarters(n: int) -> list[tuple[int, int]]:
+    """Four blocks of consecutive Questions (BIRD Runs have 51 or 66 Questions, not 40)."""
+    edges = [round(n * i / 4) for i in range(5)]
+    return [(edges[i] + 1, edges[i + 1]) for i in range(4)]
+
+
+def _bird_variants(artifacts: list[dict]) -> dict[str, dict[str, list[dict]]]:
+    out: dict[str, dict[str, list[dict]]] = {}
+    for artifact in sorted(artifacts, key=lambda a: a["seed"]):
+        label = artifact.get("benchmark", "")
+        if label.startswith("bird_exploration/"):
+            out.setdefault(label.split("/", 1)[1], {}).setdefault(
+                artifact["memory_setup"], []
+            ).append(artifact)
+    return out
+
+
+def format_bird_report(artifacts: list[dict]) -> str:
+    """BIRD Mini-Dev Exploration Mode: one section per database and hint variant."""
+    variants = _bird_variants(artifacts)
+    if not variants:
+        return ""
+    parts = []
+    for label in sorted(variants):
+        groups = {n: variants[label][n] for n in _ordered(variants[label])}
+        n_questions = len(next(iter(groups.values()))[0]["questions"])
+        blocks = _quarters(n_questions)
+        head = " | ".join(f"Q{lo}-{hi}" for lo, hi in blocks)
+        hint = "WITH the evidence hint" if label.endswith("-hint") else "no hint"
+        runs = ", ".join(f"{n}: {len(rs)}" for n, rs in groups.items())
+        lines = [f"# BIRD {label} ({hint}), {n_questions} Questions. Runs per setup: {runs}", ""]
+        lines.append(f"{'setup':<12}{'accuracy':<16}{'per seed':<20}{'score':<16}per seed")
+        for name, rs in groups.items():
+            acc, score = [r["accuracy"] for r in rs], [r["score"] for r in rs]
+            lines.append(f"{name:<12}{_pm(acc):<16}{_each(acc):<20}{_pm(score):<16}{_each(score)}")
+        lines += ["", "Exploratory queries per Question (mean ± sd; per seed)"]
+        for name, rs in groups.items():
+            per = [sum(q["exploratory_queries"] for q in r["questions"]) / n_questions for r in rs]
+            lines.append(f"{name:<12}{_pm(per, 2):<16}{_each(per, 2)}")
+        for title, value, digits in (
+            ("First-step time, seconds", lambda q: q["first_step_seconds"], 1),
+            ("Memory calls before the first action", _first_step_memory_calls, 1),
+        ):
+            lines += ["", f"{title}, by quarter of the Questions (mean ± sd): {head}"]
+            for name, rs in groups.items():
+                cells = [
+                    _pm([_block_mean(r, lo, hi, value) for r in rs], digits) for lo, hi in blocks
+                ]
+                lines.append(f"{name:<12}" + " | ".join(cells))
+        lines += ["", "Cost per Run, USD (mean ± sd): session | background"]
+        for name, rs in groups.items():
+            sess = [r["cost_usd"]["session"] for r in rs]
+            back = [r["cost_usd"]["background"] for r in rs]
+            lines.append(f"{name:<12}{_pm(sess, 4)} | {_pm(back, 4)}")
+        series = {
+            "accuracy": {n: [r["accuracy"] for r in rs] for n, rs in groups.items()},
+            "score": {n: [r["score"] for r in rs] for n, rs in groups.items()},
+            "exploratory queries per Question": {
+                n: [sum(q["exploratory_queries"] for q in r["questions"]) / n_questions for r in rs]
+                for n, rs in groups.items()
+            },
+        }
+        lines += [""] + _beyond_spread(groups, series)
+        parts.append("\n".join(lines))
+    parts.append(_hint_effect(variants))
+    return "\n\n".join(p for p in parts if p)
+
+
+def _hint_effect(variants: dict[str, dict[str, list[dict]]]) -> str:
+    lines = ["# Effect of the evidence hint (accuracy mean ± sd, same setup and database)", ""]
+    found = False
+    for label in sorted(v for v in variants if v.endswith("-hint")):
+        base = label[: -len("-hint")]
+        for name, rs in variants[label].items():
+            plain = variants.get(base, {}).get(name)
+            if not plain:
+                continue
+            found = True
+            a, b = [r["accuracy"] for r in plain], [r["accuracy"] for r in rs]
+            gap = st.mean(b) - st.mean(a)
+            beyond = abs(gap) > 2 * max(_sd(a), _sd(b))
+            lines.append(
+                f"{base:<20}{name:<10}no hint {_pm(a)} -> hint {_pm(b)}  gap {gap:+.3f}"
+                f"{'  (beyond 2 x sd)' if beyond else ''}"
+            )
+    return "\n".join(lines) if found else ""
+
+
 def format_report(artifacts: list[dict], questions_dir: Path) -> str:
+    bird = format_bird_report(artifacts)
     groups = _group(artifacts)
     if not groups:
-        return "No database_exploration artifacts found."
+        return bird or "No database_exploration or BIRD artifacts found."
     pre, post = load_question_infos(questions_dir)
     sensitive = v2_question_ids(questions_dir / "questions_post_drift.json") - PRC_INDISTINGUISHABLE
     orders = {r["seed"]: question_order(pre, post, r["seed"]) for rs in groups.values() for r in rs}
@@ -253,4 +342,5 @@ def format_report(artifacts: list[dict], questions_dir: Path) -> str:
         _costs(groups),
         _beyond_spread(groups, series),
     ]
-    return "\n\n".join("\n".join(s) for s in sections)
+    text = "\n\n".join("\n".join(s) for s in sections)
+    return f"{text}\n\n{bird}" if bird else text

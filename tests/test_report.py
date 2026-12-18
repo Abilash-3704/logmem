@@ -69,3 +69,21 @@ def test_report_has_every_table_and_marks_unrecorded_sql(tmp_path):
     assert "no-memory vs icl" in text.split("accuracy:")[1].splitlines()[0]
     assert "prc_usd [20, 20, 20]" in text  # logmem: a prc_usd Fact on every post-change Question
     assert "0.310 ± 0.010" in text  # no-memory accuracy mean ± sample sd
+
+
+def _bird(setup, seed, accuracy, label="bird_exploration/formula_1"):
+    run = _run(setup, seed, accuracy)
+    run["benchmark"] = label
+    run["questions"] = run["questions"][:8]
+    return run
+
+
+def test_bird_report_sections_quarters_and_hint_effect(tmp_path):
+    artifacts = [_bird("raw-log", s, 0.30 + 0.01 * s) for s in range(3)] + [
+        _bird("raw-log", s, 0.60 + 0.01 * s, "bird_exploration/formula_1-hint") for s in range(3)
+    ]
+    text = format_report(artifacts, tmp_path)  # no CL-bench artifacts: the questions dir is unused
+    assert "# BIRD formula_1 (no hint), 8 Questions" in text
+    assert "# BIRD formula_1-hint (WITH the evidence hint), 8 Questions" in text
+    assert "Q1-2 | Q3-4 | Q5-6 | Q7-8" in text
+    assert "no hint 0.310 ± 0.010 -> hint 0.610 ± 0.010  gap +0.300  (beyond 2 x sd)" in text
