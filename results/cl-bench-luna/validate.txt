@@ -1,0 +1,9 @@
+Raw Log validation, luna: ours 5 Run(s), published 5 Run(s)
+  ours:      0.457 0.252 0.258 0.245 0.337  mean 0.310
+  published: 0.298 0.330 0.367 0.352 0.435  mean 0.356  sd 0.051
+  gap (published - ours): +0.047; tolerance 2 x sd = 0.102
+  our mean inside the published range: True
+  gap by block of Questions: 1-10 +0.087, 11-20 +0.076, 21-30 -0.012, 31-40 +0.036
+  same Question sequences for the shared run indices: True
+  spend recorded in our artifacts: $0.5477
+RESULT: PASS (within the published run-to-run spread)

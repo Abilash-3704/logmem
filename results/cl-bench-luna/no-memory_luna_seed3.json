@@ -1,0 +1,6120 @@
+{
+ "artifact_type": "logmem_run",
+ "format_version": 1,
+ "memory_setup": "no-memory",
+ "model": "gpt-6-luna",
+ "questions": [
+  {
+   "number": 1,
+   "first_step_seconds": 0.7749879170005443,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 5,
+   "cost_usd": {
+    "session": 0.0008851,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7749879170005443,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7738488750037504
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2679763329942944,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2670626250037458
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1729192920029163,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1715377080108738
+      }
+     ],
+     "sql": "SELECT attr_key, COUNT(*) n FROM attrs_g1 GROUP BY attr_key ORDER BY n DESC LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.1342168749979464,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.1331594999937806
+      }
+     ],
+     "sql": "SELECT attr_val, COUNT(*) n FROM attrs_g1 WHERE attr_key='Date First Available' AND ref_id IN (SELECT ref_id FROM items_g1 WHERE main_cat='Office Products') GROUP BY attr_val ORDER BY n DESC LIMIT 20"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.1668481249944307,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.16591850000259
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT i.ref_id) FROM items_g1 i JOIN attrs_g1 a USING(ref_id) WHERE i.main_cat='Office Products' AND a.attr_key='Date First Available' AND CAST(substr(trim(a.attr_val),-4) AS INTEGER) BETWEEN 1000 AND 2014"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.4152460420009447,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.4132876660005422
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 2,
+   "first_step_seconds": 0.8580514589993982,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 6,
+   "cost_usd": {
+    "session": 0.0008378,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8580514589993982,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8562713749997783
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.39634212499368,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3949724580015754
+      }
+     ],
+     "sql": "SELECT 'g1' g, COUNT(*) n, COUNT(DISTINCT str_nm) brands, GROUP_CONCAT(DISTINCT main_cat) cats FROM items_g1 UNION ALL SELECT 'g2',COUNT(*),COUNT(DISTINCT str_nm),GROUP_CONCAT(DISTINCT main_cat) FROM items_g2 UNION ALL SELECT 'g3',COUNT(*),COUNT(DISTINCT str_nm),GROUP_CONCAT(DISTINCT main_cat) FROM items_g3;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.7875770829996327,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.786777290995815
+      }
+     ],
+     "sql": "SELECT 'g1' g, COUNT(*) n FROM items_g1 WHERE main_cat='Musical Instruments' UNION ALL SELECT 'g2',COUNT(*) FROM items_g2 WHERE main_cat='Musical Instruments' UNION ALL SELECT 'g3',COUNT(*) FROM items_g3 WHERE main_cat='Musical Instruments';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8389041670016013,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8378942090057535
+      }
+     ],
+     "sql": "SELECT ref_id,ttl,str_nm,main_cat FROM items_g3 WHERE main_cat='Musical Instruments' LIMIT 10;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0346416249958565,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0331859580037417
+      }
+     ],
+     "sql": "SELECT attr_key,COUNT(*) n FROM attrs_g3 GROUP BY attr_key ORDER BY n DESC LIMIT 30;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4375225409894483,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4355002079973929
+      }
+     ],
+     "sql": "SELECT a.attr_val brand, COUNT(DISTINCT i.ref_id) products FROM items_g3 i JOIN attrs_g3 a ON a.ref_id=i.ref_id AND a.attr_key='Brand' WHERE i.main_cat='Musical Instruments' AND a.attr_val IS NOT NULL AND TRIM(a.attr_val)<>'' GROUP BY a.attr_val ORDER BY products DESC LIMIT 15;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.8102967500017257,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8090098329994362
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.6,
+   "correct": true
+  },
+  {
+   "number": 3,
+   "first_step_seconds": 0.6844514170079492,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.0005163100000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.6844514170079492,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.6834971670032246
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4264519999996992,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4254895839985693
+      }
+     ],
+     "sql": "SELECT 'g1' AS grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6139594999986002,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6128753749944735
+      }
+     ],
+     "sql": "SELECT f.ts, typeof(f.ts), datetime(f.ts,'unixepoch'), datetime(f.ts/1000,'unixepoch') FROM fdbk_g1 f JOIN items_g1 i ON f.ref_id=i.ref_id WHERE i.main_cat='Office Products' LIMIT 10;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9947554590034997,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9931231249938719
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM fdbk_g1 f JOIN items_g1 i ON f.ref_id=i.ref_id WHERE i.main_cat='Office Products' AND f.ts >= 1924992000000;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.8203748330124654,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8191883749968838
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 4,
+   "first_step_seconds": 0.8050642500020331,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00056786,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8050642500020331,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8042127079970669
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4367912919988157,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4359687910036882
+      }
+     ],
+     "sql": "SELECT 'g1' AS g, main_cat, COUNT(*) n, AVG(prc) avg_prc FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*), AVG(prc_usd) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*), AVG(prc) FROM items_g3 GROUP BY main_cat ORDER BY g, n DESC LIMIT 50;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4729350830020849,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4713585000135936
+      }
+     ],
+     "sql": "SELECT COUNT(*) total, COUNT(prc_usd) priced, AVG(prc_usd) avg_price_usd FROM items_g2;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.3598847910034237,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.3584282500087284
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 5,
+   "first_step_seconds": 0.7127750830113655,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00045371,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7127750830113655,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.711674000005587
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.216669749992434,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2156843749980908
+      }
+     ],
+     "sql": "SELECT 'g1' AS g, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8781082920031622,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8763689999905182
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT i.ref_id) products, COUNT(f.rtg) reviews, AVG(f.rtg) avg_review_rating, AVG(i.avg_rtg) avg_item_rating FROM items_g1 i LEFT JOIN fdbk_g1 f ON f.ref_id=i.ref_id WHERE i.main_cat='Office Products' AND i.prc>50;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.6095305420021759,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.6078961669991259
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8,
+   "correct": true
+  },
+  {
+   "number": 6,
+   "first_step_seconds": 0.8519550409982912,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00053993,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8519550409982912,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8503913750028005
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2718044159992132,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.270693750004284
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.9637275830027647,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.9622880420065485
+      }
+     ],
+     "sql": "SELECT COUNT(*) AS total_reviews, SUM(CASE WHEN f.rtg=1 THEN 1 ELSE 0 END) AS one_star, ROUND(100.0*SUM(CASE WHEN f.rtg=1 THEN 1 ELSE 0 END)/COUNT(*),2) AS pct FROM fdbk_g2 f JOIN items_g2 i ON i.ref_id=f.ref_id WHERE i.prc_usd <= 40 AND LENGTH(f.body)>500;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.8796384999877773,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8785250830114819
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8,
+   "correct": true
+  },
+  {
+   "number": 7,
+   "first_step_seconds": 0.8761634580005193,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.0005094800000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8761634580005193,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8750402500008931
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1319440419902094,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1308614169975044
+      }
+     ],
+     "sql": "SELECT 'g1' AS grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4641431250056485,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4630243749998044
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT item_id) AS distinct_item_id, COUNT(DISTINCT ref_id) AS distinct_ref_id, COUNT(DISTINCT item_id)-COUNT(DISTINCT ref_id) AS difference FROM fdbk_g1 f JOIN items_g1 i ON f.ref_id=i.ref_id WHERE i.main_cat='Office Products' AND f.rtg<=2.0"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1715258750045905,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.170398040994769
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT f.item_id) AS distinct_item_id, COUNT(DISTINCT f.ref_id) AS distinct_ref_id, COUNT(DISTINCT f.item_id)-COUNT(DISTINCT f.ref_id) AS difference FROM fdbk_g1 f JOIN items_g1 i ON f.ref_id=i.ref_id WHERE i.main_cat='Office Products' AND f.rtg<=2.0"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.7653192500001751,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7641636670014123
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 8,
+   "first_step_seconds": 0.7879629999952158,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00048631,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7879629999952158,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.786866624999675
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2171150420035701,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2159068750042934
+      }
+     ],
+     "sql": "SELECT 'g1' AS grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.918223125001532,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9172312499867985
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM (SELECT i.ref_id, i.avg_rtg, AVG(f.rtg) actual_mean FROM items_g1 i JOIN fdbk_g1 f ON f.ref_id=i.ref_id WHERE i.main_cat='Office Products' GROUP BY i.ref_id HAVING ABS(i.avg_rtg-AVG(f.rtg)) > 1.0);"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.5908754999982193,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "nudge",
+       "seconds": 1.0003712080069818
+      },
+      {
+       "kind": "action",
+       "seconds": 0.5879865829920163
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 9,
+   "first_step_seconds": 0.7406252079963451,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.0005065800000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7406252079963451,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.739443124999525
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3988988339988282,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.397996041996521
+      }
+     ],
+     "sql": "SELECT 'g1' AS g, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.2023407079977915,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.2006465000013122
+      }
+     ],
+     "sql": "WITH p AS (SELECT prc_usd AS price, ROW_NUMBER() OVER (ORDER BY prc_usd) AS rn, COUNT(*) OVER () AS n FROM items_g2 WHERE prc_usd > 0) SELECT COUNT(*) AS n, AVG(price) AS median_price FROM p WHERE rn IN ((n+1)/2, (n+2)/2);"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.2598662920063362,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "nudge",
+       "seconds": 0.6904359580075834
+      },
+      {
+       "kind": "action",
+       "seconds": 0.5653161249938421
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 10,
+   "first_step_seconds": 0.8557777499954682,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.00051538,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8557777499954682,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8546533750050003
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3879144579987042,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.386986915997113
+      }
+     ],
+     "sql": "SELECT 'g1' AS grp, main_cat, COUNT(*) FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5031831660016906,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5023423340026056
+      }
+     ],
+     "sql": "SELECT vrf, COUNT(*) FROM fdbk_g2 GROUP BY vrf"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.530703166994499,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.529462834005244
+      }
+     ],
+     "sql": "SELECT rtg, COUNT(*) n, AVG(length(body)) avg_len FROM fdbk_g2 f JOIN items_g2 i USING(ref_id) WHERE i.main_cat='All Electronics' AND f.vrf='true' AND body IS NOT NULL AND trim(body)<>'' AND rtg IN (1,5) GROUP BY rtg"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.7477755419968162,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7468694170092931
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 11,
+   "first_step_seconds": 0.7596693330124253,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.0006221400000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7596693330124253,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7587295830016956
+      }
+     ],
+     "sql": "SELECT name,sql FROM sqlite_master WHERE type='table' ORDER BY name"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3545999159978237,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3527566249977099
+      }
+     ],
+     "sql": "SELECT 'g1' grp, attr_key, COUNT(*) n FROM attrs_g1 GROUP BY attr_key UNION ALL SELECT 'g3', attr_key, COUNT(*) FROM attrs_g3 GROUP BY attr_key ORDER BY grp,attr_key"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.224191166998935,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.2211565420002444
+      }
+     ],
+     "sql": "SELECT 'g1' grp, attr_key, attr_val, COUNT(*) n FROM attrs_g1 WHERE lower(attr_key) LIKE '%discontinu%' OR lower(attr_val) LIKE '%discontinu%' GROUP BY attr_key,attr_val UNION ALL SELECT 'g3',attr_key,attr_val,COUNT(*) FROM attrs_g3 WHERE lower(attr_key) LIKE '%discontinu%' OR lower(attr_val) LIKE '%discontinu%' GROUP BY attr_key,attr_val"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.5967642909963615,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.5955551670049317
+      }
+     ],
+     "sql": "WITH discontinued AS (SELECT DISTINCT ref_id FROM attrs_g1 WHERE lower(trim(attr_key))='is discontinued by manufacturer' AND lower(trim(attr_val)) IN ('yes','true') UNION SELECT DISTINCT ref_id FROM attrs_g3 WHERE lower(trim(attr_key))='is discontinued by manufacturer' AND lower(trim(attr_val)) IN ('yes','true')), rated AS (SELECT ref_id,avg_rtg FROM items_g1 UNION ALL SELECT ref_id,avg_rtg FROM items_g3) SELECT COUNT(*) FROM discontinued d JOIN rated r USING(ref_id) WHERE r.avg_rtg < 3.0"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.6330696670047473,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.6312670829938725
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.7333,
+   "correct": true
+  },
+  {
+   "number": 12,
+   "first_step_seconds": 1.1221519579994492,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 5,
+   "cost_usd": {
+    "session": 0.00061348,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1221519579994492,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.120198332995642
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2622782090038527,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.260934834004729
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY grp,n DESC LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1086159589904128,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1073492499999702
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY grp DESC,n DESC LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8953269160119817,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8942588339996291
+      }
+     ],
+     "sql": "SELECT typeof(ts), ts FROM fdbk_g3 WHERE ts IS NOT NULL LIMIT 10"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8813340000051539,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.880429417011328
+      }
+     ],
+     "sql": "SELECT substr(ts,1,7) AS ym, COUNT(*) AS reviews FROM fdbk_g3 f JOIN items_g3 i ON i.ref_id=f.ref_id WHERE i.main_cat='Musical Instruments' AND ts IS NOT NULL GROUP BY ym ORDER BY reviews DESC LIMIT 10"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.6123062499973457,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.6116522920056013
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.6667,
+   "correct": true
+  },
+  {
+   "number": 13,
+   "first_step_seconds": 0.8892260839929804,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 5,
+   "cost_usd": {
+    "session": 0.00123616,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8892260839929804,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8874940829991829
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.226164207997499,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.225101290998282
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1901990000042133,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1890342910046456
+      }
+     ],
+     "sql": "SELECT ts, datetime(ts,'unixepoch') AS date FROM fdbk_g2 LIMIT 5;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.285873500004527,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.2835214590013493
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM fdbk_g2 WHERE ts >= strftime('%s','2021-10-01') AND ts < strftime('%s','2022-01-01');"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.745123541986686,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.743142415987677
+      }
+     ],
+     "sql": "SELECT 'g1' g,COUNT(*) items,(SELECT COUNT(*) FROM fdbk_g1) reviews FROM items_g1 UNION ALL SELECT 'g2',COUNT(*),(SELECT COUNT(*) FROM fdbk_g2) FROM items_g2 UNION ALL SELECT 'g3',COUNT(*),(SELECT COUNT(*) FROM fdbk_g3) FROM items_g3;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.586466125008883,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.585102834011195
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.6667,
+   "correct": true
+  },
+  {
+   "number": 14,
+   "first_step_seconds": 0.8126265830069315,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 5,
+   "cost_usd": {
+    "session": 0.00099466,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8126265830069315,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8113624999969034
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5843388329958543,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5827839589910582
+      }
+     ],
+     "sql": "SELECT i.main_cat, t.cat_lvl, t.cat_nm, COUNT(*) n FROM items_g2 i LEFT JOIN taxn_g2 t ON i.ref_id=t.ref_id GROUP BY i.main_cat,t.cat_lvl,t.cat_nm ORDER BY n DESC LIMIT 25"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.71432216699759,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.7132357920054346
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT i.ref_id) total, COUNT(DISTINCT CASE WHEN i.prc_usd>0 THEN i.ref_id END) nonzero_usd, AVG(CASE WHEN i.prc_usd>0 THEN i.prc_usd END) avg_usd, COUNT(DISTINCT CASE WHEN i.prc>0 THEN i.ref_id END) nonzero_prc, AVG(CASE WHEN i.prc>0 THEN i.prc END) avg_prc FROM items_g2 i JOIN taxn_g2 t ON i.ref_id=t.ref_id WHERE t.cat_lvl=1 AND t.cat_nm='Computers & Accessories'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.1463706659997115,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.145417459003511
+      }
+     ],
+     "sql": "WITH categorized AS (SELECT i.ref_id, i.prc_usd AS price FROM items_g2 i WHERE EXISTS (SELECT 1 FROM taxn_g2 t WHERE t.ref_id=i.ref_id AND t.cat_lvl=1 AND t.cat_nm='Computers & Accessories')), priced AS (SELECT price FROM categorized WHERE price>0), stats AS (SELECT AVG(price) avg_price FROM priced) SELECT COUNT(*) total_nonzero, SUM(CASE WHEN p.price>s.avg_price THEN 1 ELSE 0 END) above_avg, ROUND(100.0*SUM(CASE WHEN p.price>s.avg_price THEN 1 ELSE 0 END)/COUNT(*),2) percentage, s.avg_price FROM priced p CROSS JOIN stats s"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.564203040994471,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.561110416005249
+      }
+     ],
+     "sql": "WITH p AS (SELECT DISTINCT i.ref_id, i.prc_usd price FROM items_g2 i JOIN taxn_g2 t ON t.ref_id=i.ref_id WHERE t.cat_lvl=1 AND t.cat_nm='Computers & Accessories' AND i.prc_usd>0), q AS (SELECT price, AVG(price) OVER () av FROM p) SELECT COUNT(*) total, SUM(price>av) above, ROUND(100.0*SUM(price>av)/COUNT(*),2) pct, MAX(av) avg_price FROM q"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.3186243339878274,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3168372919899411
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 15,
+   "first_step_seconds": 0.8697381660022074,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 5,
+   "cost_usd": {
+    "session": 0.0016348600000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8697381660022074,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8682252500002505
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2694407909875736,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2675672089972068
+      }
+     ],
+     "sql": "SELECT 'g1' g, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.6443410420033615,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.6431840419973014
+      }
+     ],
+     "sql": "SELECT main_cat, COUNT(*) n FROM items_g2 GROUP BY main_cat ORDER BY n DESC LIMIT 30"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.8973277500044787,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.8958794589998433
+      }
+     ],
+     "sql": "WITH review_counts AS (SELECT i.ref_id, i.prc_usd, i.prc, COUNT(f.id) AS n_reviews FROM items_g2 i LEFT JOIN fdbk_g2 f ON f.ref_id=i.ref_id GROUP BY i.ref_id) SELECT COUNT(*) AS zero_review_products, SUM(CASE WHEN prc_usd IS NOT NULL AND prc_usd != 0 THEN 1 ELSE 0 END) AS with_price_usd, SUM(CASE WHEN prc IS NOT NULL AND prc != 0 THEN 1 ELSE 0 END) AS with_price_prc, SUM(CASE WHEN prc_usd IS NOT NULL OR prc IS NOT NULL THEN 1 ELSE 0 END) AS any_price FROM review_counts WHERE n_reviews=0"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 5.039074708998669,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 5.037731583986897
+      }
+     ],
+     "sql": "SELECT ref_id, ttl, main_cat, prc, prc_usd, avg_rtg FROM items_g2 WHERE prc IS NOT NULL OR prc_usd IS NOT NULL LIMIT 10"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.713680083004874,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.7124282919976395
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.6667,
+   "correct": true
+  },
+  {
+   "number": 16,
+   "first_step_seconds": 0.8801592919917312,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 6,
+   "cost_usd": {
+    "session": 0.0011670299999999999,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8801592919917312,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8790257499931613
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5564243330009049,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5543666250014212
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY grp,n DESC LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.600325041988981,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5987323329900391
+      }
+     ],
+     "sql": "SELECT ref_id,ttl,prc,main_cat FROM items_g1 WHERE main_cat='Office Products' LIMIT 5"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.7392109999927925,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.737432958005229
+      }
+     ],
+     "sql": "SELECT 'g1' g, COUNT(*) reviews, MIN(ts), MAX(ts), COUNT(DISTINCT ref_id) products FROM fdbk_g1 JOIN items_g1 USING(ref_id) WHERE main_cat='Office Products' UNION ALL SELECT 'g2',COUNT(*),MIN(ts),MAX(ts),COUNT(DISTINCT ref_id) FROM fdbk_g2 JOIN items_g2 USING(ref_id) WHERE main_cat='Office Products' UNION ALL SELECT 'g3',COUNT(*),MIN(ts),MAX(ts),COUNT(DISTINCT ref_id) FROM fdbk_g3 JOIN items_g3 USING(ref_id) WHERE main_cat='Office Products'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.2689702920033596,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.26742099999683
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM fdbk_g1 f JOIN items_g1 i USING(ref_id) WHERE i.main_cat='Office Products' AND i.prc>20 AND i.prc<200 AND f.ts>=1640995200000 AND f.ts<1672531200000"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.451494708991959,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.450581916011288
+      }
+     ],
+     "sql": "SELECT COUNT(*) n FROM fdbk_g1 f JOIN items_g1 i USING(ref_id) WHERE i.main_cat='Office Products' AND i.prc>20 AND i.prc<200 AND strftime('%Y',f.ts/1000,'unixepoch')='2022'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.2699431250075577,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "nudge",
+       "seconds": 0.6042055830039317
+      },
+      {
+       "kind": "action",
+       "seconds": 0.6633128749963362
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 17,
+   "first_step_seconds": 0.8280581250000978,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00053722,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8280581250000978,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8263759159890469
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.126382125003147,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.124955166989821
+      }
+     ],
+     "sql": "SELECT 'g1' AS grp, main_cat, COUNT(*) AS n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5402170839952305,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5392294159973972
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT i.ref_id) FROM items_g1 i WHERE i.main_cat='Office Products' AND EXISTS (SELECT 1 FROM fdbk_g1 f WHERE f.ref_id=i.ref_id) AND NOT EXISTS (SELECT 1 FROM attrs_g1 a WHERE a.ref_id=i.ref_id)"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.2592431670054793,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2578795420122333
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 18,
+   "first_step_seconds": 0.8503233750088839,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 6,
+   "cost_usd": {
+    "session": 0.00130845,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8503233750088839,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8484635000058915
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2272319159965264,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.225529125003959
+      }
+     ],
+     "sql": "SELECT 'g1' AS g, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.5985191670042695,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.5969868339889217
+      }
+     ],
+     "sql": "SELECT main_cat, COUNT(*) n FROM items_g3 GROUP BY main_cat ORDER BY n DESC LIMIT 20;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.600407666002866,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.5992899169941666
+      }
+     ],
+     "sql": "SELECT COUNT(*) total, SUM(CASE WHEN prc_usd>50 THEN 1 ELSE 0 END) above50, MIN(prc_usd), MAX(prc_usd) FROM items_g2;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.602361832992756,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.60054054200009
+      }
+     ],
+     "sql": "SELECT COUNT(*) reviews, COUNT(DISTINCT ref_id) products, MIN(cnt), MAX(cnt), AVG(cnt) FROM (SELECT ref_id,COUNT(*) cnt FROM fdbk_g2 GROUP BY ref_id);"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.9013207079988206,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.9003405410039704
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM items_g2 i JOIN (SELECT ref_id, COUNT(*) review_count, AVG(rtg) avg_rating FROM fdbk_g2 GROUP BY ref_id HAVING COUNT(*) >= 5 AND AVG(rtg) < 3.0) r ON r.ref_id=i.ref_id WHERE i.prc_usd > 50 AND i.main_cat='All Electronics';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.946700166008668,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "nudge",
+       "seconds": 1.0897311250009807
+      },
+      {
+       "kind": "action",
+       "seconds": 0.8546968749869848
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 19,
+   "first_step_seconds": 1.09281541701057,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 5,
+   "cost_usd": {
+    "session": 0.00079494,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.09281541701057,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0912427500006743
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4600510000018403,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.45910795799864
+      }
+     ],
+     "sql": "SELECT 'g1' ds, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4487079579994315,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4477270420029527
+      }
+     ],
+     "sql": "SELECT 'g1' ds,COUNT(*) n FROM items_g1 WHERE main_cat='Musical Instruments' UNION ALL SELECT 'g2',COUNT(*) FROM items_g2 WHERE main_cat='Musical Instruments' UNION ALL SELECT 'g3',COUNT(*) FROM items_g3 WHERE main_cat='Musical Instruments'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.0209712499927264,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.0193885000044247
+      }
+     ],
+     "sql": "SELECT 'product_avg_rating' metric, prc IS NOT NULL has_price, COUNT(*) n, AVG(avg_rtg) avg_rating FROM items_g3 GROUP BY prc IS NOT NULL UNION ALL SELECT 'review_rating', i.prc IS NOT NULL, COUNT(f.rtg), AVG(f.rtg) FROM items_g3 i LEFT JOIN fdbk_g3 f ON f.ref_id=i.ref_id GROUP BY i.prc IS NOT NULL"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.3480414999939967,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.34707408399845
+      }
+     ],
+     "sql": "SELECT i.prc IS NOT NULL has_price, COUNT(f.rtg) review_count, AVG(f.rtg) avg_review_rating FROM items_g3 i JOIN fdbk_g3 f ON f.ref_id=i.ref_id WHERE i.main_cat='Musical Instruments' GROUP BY i.prc IS NOT NULL"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.0923042080103187,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0912542500009295
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 20,
+   "first_step_seconds": 0.7986360840004636,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 7,
+   "cost_usd": {
+    "session": 0.00262035,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7986360840004636,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7971567920030793
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5763279169914313,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5747452499927022
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY grp,n DESC LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.3278607919928618,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.326675458010868
+      }
+     ],
+     "sql": "SELECT 'g1' grp,cat_lvl,cat_nm,COUNT(*) n FROM taxn_g1 GROUP BY cat_lvl,cat_nm ORDER BY cat_lvl,n DESC LIMIT 20"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.385484500002349,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.383820332994219
+      }
+     ],
+     "sql": "SELECT 'g1' grp,cat_lvl,cat_nm,COUNT(DISTINCT ref_id) products FROM taxn_g1 WHERE cat_lvl=0 GROUP BY cat_lvl,cat_nm UNION ALL SELECT 'g2',cat_lvl,cat_nm,COUNT(DISTINCT ref_id) FROM taxn_g2 WHERE cat_lvl=0 GROUP BY cat_lvl,cat_nm UNION ALL SELECT 'g3',NULL,main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY grp,products DESC LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.4439419170084875,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.442867042002035
+      }
+     ],
+     "sql": "SELECT 'g1' g,COUNT(*) reviews,COUNT(DISTINCT uid) users FROM fdbk_g1 UNION ALL SELECT 'g2',COUNT(*),COUNT(DISTINCT uid) FROM fdbk_g2 UNION ALL SELECT 'g3',COUNT(*),COUNT(DISTINCT uid) FROM fdbk_g3"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.901418583001941,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.900467333995039
+      }
+     ],
+     "sql": "WITH office_users AS (SELECT DISTINCT f.uid FROM fdbk_g1 f JOIN items_g1 i ON i.ref_id=f.ref_id WHERE i.main_cat='Office Products'), user_cats AS (SELECT f.uid,COUNT(DISTINCT t.cat_nm) n FROM fdbk_g1 f JOIN taxn_g1 t ON t.ref_id=f.ref_id AND t.cat_lvl=0 GROUP BY f.uid) SELECT (SELECT COUNT(*) FROM office_users) denominator, SUM(CASE WHEN COALESCE(c.n,0)>=2 THEN 1 ELSE 0 END) numerator, ROUND(100.0*SUM(CASE WHEN COALESCE(c.n,0)>=2 THEN 1 ELSE 0 END)/(SELECT COUNT(*) FROM office_users),2) pct FROM office_users o LEFT JOIN user_cats c ON c.uid=o.uid"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 6.50428166599886,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 6.503204749998986
+      }
+     ],
+     "sql": "WITH office_users AS (SELECT DISTINCT f.uid FROM fdbk_g1 f JOIN taxn_g1 t ON t.ref_id=f.ref_id WHERE t.cat_lvl=0 AND t.cat_nm='Office Products'), cats AS (SELECT f.uid,t.cat_nm cat FROM fdbk_g1 f JOIN taxn_g1 t ON t.ref_id=f.ref_id AND t.cat_lvl=0 UNION SELECT f.uid,t.cat_nm FROM fdbk_g2 f JOIN taxn_g2 t ON t.ref_id=f.ref_id AND t.cat_lvl=0 UNION SELECT f.uid,i.main_cat FROM fdbk_g3 f JOIN items_g3 i ON i.ref_id=f.ref_id WHERE i.main_cat IS NOT NULL), multi AS (SELECT c.uid FROM cats c JOIN office_users o ON o.uid=c.uid GROUP BY c.uid HAVING COUNT(DISTINCT c.cat)>=2) SELECT (SELECT COUNT(*) FROM office_users) denominator, (SELECT COUNT(*) FROM multi) numerator, ROUND(100.0*(SELECT COUNT(*) FROM multi)/(SELECT COUNT(*) FROM office_users),2) pct"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 6.729908167006215,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 6.728977249993477
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 21,
+   "first_step_seconds": 1.1209442499966826,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.00051458,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1209442499966826,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1192877919966122
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.206913625006564,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.205246540994267
+      }
+     ],
+     "sql": "SELECT main_cat, COUNT(*), SUM(status='active') active FROM items_g1 GROUP BY main_cat ORDER BY COUNT(*) DESC LIMIT 20;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3663557920081075,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3651784579997184
+      }
+     ],
+     "sql": "SELECT vrf, verified_status, COUNT(*) n FROM fdbk_g1 GROUP BY vrf, verified_status ORDER BY n DESC LIMIT 20;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.902332750003552,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9007715420011664
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM (SELECT i.ref_id, AVG(f.rtg) av, COUNT(*) n FROM items_g1 i JOIN fdbk_g1 f ON f.ref_id=i.ref_id WHERE i.main_cat='Office Products' AND i.status='active' AND f.vrf=1 GROUP BY i.ref_id HAVING COUNT(*)>=5 AND AVG(f.rtg)=5.0);"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.6913665419997415,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.6904827079997631
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 22,
+   "first_step_seconds": 0.8096185839967802,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 7,
+   "cost_usd": {
+    "session": 0.00151201,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8096185839967802,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.807761333999224
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2764157920028083,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2747331659920746
+      }
+     ],
+     "sql": "SELECT attr_key, COUNT(*) n, COUNT(DISTINCT attr_val) vals FROM product_attributes_g3 GROUP BY attr_key ORDER BY n DESC"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.3926476670021657,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.391084916991531
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT pa.attr_val) AS brand_count FROM product_attributes_g3 pa JOIN items_g3 i ON i.ref_id=pa.ref_id WHERE pa.attr_key='Brand' AND pa.attr_val IS NOT NULL AND TRIM(pa.attr_val)<>'' AND NOT EXISTS (SELECT 1 FROM fdbk_g3 f WHERE f.ref_id=pa.ref_id AND f.review_year=2022)"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.585539374995278,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.584099875006359
+      }
+     ],
+     "sql": "SELECT COUNT(*) AS brand_count FROM (SELECT DISTINCT pa.attr_val AS brand FROM product_attributes_g3 pa WHERE pa.attr_key='Brand' AND pa.attr_val IS NOT NULL AND TRIM(pa.attr_val)<>'' AND NOT EXISTS (SELECT 1 FROM product_attributes_g3 pb JOIN fdbk_g3 f ON f.ref_id=pb.ref_id WHERE pb.attr_key='Brand' AND pb.attr_val=pa.attr_val AND f.review_year=2022))"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.839717916009249,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.838405207992764
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT p.attr_val) FROM product_attributes_g3 p WHERE p.attr_key='Brand' AND p.attr_val IS NOT NULL AND TRIM(p.attr_val)<>'' AND NOT EXISTS (SELECT 1 FROM product_attributes_g3 q JOIN fdbk_g3 f ON f.ref_id=q.ref_id WHERE q.attr_key='Brand' AND q.attr_val=p.attr_val AND f.review_year=2022)"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.4790652919909917,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.477313707990106
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT b.attr_val) FROM product_attributes_g3 b WHERE b.attr_key='Brand' AND b.attr_val IS NOT NULL AND TRIM(b.attr_val)<>'' AND NOT EXISTS (SELECT 1 FROM product_attributes_g3 p JOIN fdbk_g3 f ON f.ref_id=p.ref_id WHERE p.attr_key='Brand' AND p.ref_id=b.ref_id AND f.review_year=2022)"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.159081582998624,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.157747040997492
+      }
+     ],
+     "sql": "SELECT COUNT(*) AS brand_count FROM (SELECT b.attr_val FROM product_attributes_g3 b LEFT JOIN (SELECT DISTINCT ref_id FROM fdbk_g3 WHERE review_year=2022) r ON r.ref_id=b.ref_id WHERE b.attr_key='Brand' AND b.attr_val IS NOT NULL AND TRIM(b.attr_val)<>'' GROUP BY b.attr_val HAVING COUNT(r.ref_id)=0)"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.2251604580087587,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.2235130419867346
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.5333,
+   "correct": true
+  },
+  {
+   "number": 23,
+   "first_step_seconds": 0.8899784170062048,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 6,
+   "cost_usd": {
+    "session": 0.00139222,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8899784170062048,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.887709459013422
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2666462089982815,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2647835419920739
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6202155829960248,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.619389792002039
+      }
+     ],
+     "sql": "SELECT cat_lvl, COUNT(*) n, COUNT(DISTINCT cat_nm) cats FROM taxn_g2 GROUP BY cat_lvl ORDER BY cat_lvl;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.0435295829956885,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.042663625004934
+      }
+     ],
+     "sql": "SELECT cat_lvl, GROUP_CONCAT(DISTINCT cat_nm) FROM taxn_g2 GROUP BY cat_lvl ORDER BY cat_lvl;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.5823182500025723,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.580663041997468
+      }
+     ],
+     "sql": "SELECT ref_id,ttl,prc,prc_usd,prc_v2 FROM items_g2 WHERE prc_usd>200 LIMIT 8;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.404348999989452,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.402366832990083
+      }
+     ],
+     "sql": "SELECT t.cat_nm, COUNT(DISTINCT i.ref_id) n FROM items_g2 i JOIN taxn_g2 t ON t.ref_id=i.ref_id AND t.cat_lvl=1 JOIN taxn_g2 d ON d.ref_id=i.ref_id AND d.cat_lvl=0 AND d.cat_nm='Electronics' WHERE i.prc_usd>200 GROUP BY t.cat_nm ORDER BY n DESC,t.cat_nm ASC LIMIT 20;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.8654060830012895,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8642738749913406
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.6,
+   "correct": true
+  },
+  {
+   "number": 24,
+   "first_step_seconds": 0.7955434580071596,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 6,
+   "cost_usd": {
+    "session": 0.00138897,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7955434580071596,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7935370420018444
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3076705830026185,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3066509580094134
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.0701562500034925,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.0683756249927683
+      }
+     ],
+     "sql": "SELECT COUNT(*) n, SUM(CASE WHEN prc>0 THEN 1 ELSE 0 END) positive_prc, MIN(prc), MAX(prc), AVG(prc), SUM(CASE WHEN prc_usd>0 THEN 1 ELSE 0 END) pos_usd, MIN(prc_usd), MAX(prc_usd), AVG(prc_usd), SUM(CASE WHEN prc_v2>0 THEN 1 ELSE 0 END) pos_v2, MIN(prc_v2), MAX(prc_v2), AVG(prc_v2) FROM items_g2 WHERE main_cat='All Electronics'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.654475834002369,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6524988750024932
+      }
+     ],
+     "sql": "SELECT ref_id,ttl,prc,prc_usd,prc_v2,main_cat FROM items_g2 WHERE main_cat='All Electronics' AND (prc>0 OR prc_usd>0) LIMIT 10"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.1789051659870893,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.177897000001394
+      }
+     ],
+     "sql": "SELECT COUNT(*) n, SUM(prc IS NULL) null_prc, SUM(prc=0) zero_prc, SUM(prc_usd IS NULL) null_usd, SUM(prc_usd=0) zero_usd, SUM(prc_v2 IS NULL) null_v2, SUM(prc_v2=0) zero_v2, SUM(prc<>prc_v2) diff FROM items_g2 WHERE main_cat='All Electronics'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.74933570799476,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.7475926659972174
+      }
+     ],
+     "sql": "SELECT ROUND(AVG(ABS(prc_usd-(SELECT AVG(prc_usd) FROM items_g2 WHERE main_cat='All Electronics' AND prc_usd>0))),2) mad_usd, ROUND(AVG(ABS(prc-(SELECT AVG(prc) FROM items_g2 WHERE main_cat='All Electronics' AND prc>0)))/100,2) mad_prc_usd, COUNT(*) FILTER(WHERE prc_usd>0) cnt_usd, COUNT(*) FILTER(WHERE prc>0) cnt_prc FROM items_g2 WHERE main_cat='All Electronics' AND prc_usd>0"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.9275235409877496,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.9257877500058385
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 25,
+   "first_step_seconds": 0.9616477499948815,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00030011,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9616477499948815,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9600066659913864
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4356585000059567,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4349980420083739
+      }
+     ],
+     "sql": "SELECT (SELECT COUNT(*) FROM product_attributes_g3) AS current_count, (SELECT COUNT(*) FROM attrs_g3_legacy) AS older_count, ROUND(1.0*(SELECT COUNT(*) FROM product_attributes_g3)/(SELECT COUNT(*) FROM attrs_g3_legacy),2) AS ratio"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.9137916669860715,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.912327334008296
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 26,
+   "first_step_seconds": 0.7031063750036992,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 5,
+   "cost_usd": {
+    "session": 0.00077531,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7031063750036992,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7014169169997331
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5498372500005644,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5485771669918904
+      }
+     ],
+     "sql": "SELECT main_cat, COUNT(*) FROM items_g1 GROUP BY main_cat ORDER BY COUNT(*) DESC;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.1712892089999514,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.169647458998952
+      }
+     ],
+     "sql": "SELECT vrf, verified_status, COUNT(*) FROM fdbk_g1 GROUP BY vrf, verified_status;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.0858317910024198,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.084252667002147
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM items_g1 i WHERE i.main_cat='Office Products' AND i.status='active' AND i.prc>20 AND EXISTS (SELECT 1 FROM fdbk_g1 f WHERE f.ref_id=i.ref_id) AND NOT EXISTS (SELECT 1 FROM fdbk_g1 f WHERE f.ref_id=i.ref_id AND f.vrf=1);"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.44155524999951,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.4400136659969576
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM (SELECT i.ref_id FROM items_g1 i JOIN fdbk_g1 f ON f.ref_id=i.ref_id WHERE i.main_cat='Office Products' AND i.status='active' AND i.prc>20 GROUP BY i.ref_id HAVING SUM(CASE WHEN f.vrf=1 THEN 1 ELSE 0 END)=0);"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.5539736250066198,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.553105625003809
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 27,
+   "first_step_seconds": 0.7386755409970647,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00042042,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7386755409970647,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7380721670051571
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0246909170091385,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0239119170000777
+      }
+     ],
+     "sql": "SELECT main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat ORDER BY n DESC LIMIT 20"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.876487833011197,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8744542919885134
+      }
+     ],
+     "sql": "SELECT COUNT(*) AS n, AVG(CASE WHEN f.verified_status IS NULL THEN LENGTH(f.body) END) AS unlabeled_avg, AVG(CASE WHEN f.verified_status IS NOT NULL THEN LENGTH(f.body) END) AS labeled_avg, AVG(CASE WHEN f.verified_status IS NULL THEN LENGTH(f.body) END)-AVG(CASE WHEN f.verified_status IS NOT NULL THEN LENGTH(f.body) END) AS diff FROM fdbk_g1 f JOIN items_g1 i ON i.ref_id=f.ref_id WHERE i.main_cat='Office Products' AND i.status='active' AND f.body IS NOT NULL"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.8020491669885814,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8009270000038669
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 28,
+   "first_step_seconds": 0.7660132080054609,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.0009093599999999999,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7660132080054609,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.765100042000995
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6548549580038525,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6532871249946766
+      }
+     ],
+     "sql": "SELECT 'g1' dataset, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY dataset,n DESC LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.415491416992154,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4138387080020038
+      }
+     ],
+     "sql": "SELECT ref_id,ttl,prc,prc_usd,prc_v2,img_ct,main_cat FROM items_g2 WHERE main_cat='All Electronics' LIMIT 8"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.661323791995528,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.658964707996347
+      }
+     ],
+     "sql": "WITH p AS (SELECT prc_usd AS price FROM items_g2 WHERE img_ct >= 1 AND prc_usd > 0), ranked AS (SELECT price, ROW_NUMBER() OVER (ORDER BY price) rn, COUNT(*) OVER () n FROM p) SELECT COUNT(*) AS n, AVG(price) AS median_price FROM ranked WHERE rn IN ((n+1)/2, (n+2)/2)"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.5902862919901963,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.587954250004259
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 29,
+   "first_step_seconds": 0.8951006669958588,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 8,
+   "cost_usd": {
+    "session": 0.00133771,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8951006669958588,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8933891670021694
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3131146249943413,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3118963750021067
+      }
+     ],
+     "sql": "SELECT f.id, f.ts, f.review_year, f.review_month, i.str_nm, i.main_cat FROM fdbk_g3 f JOIN items_g3 i USING(ref_id) LIMIT 12;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8924905000021681,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8907045829982962
+      }
+     ],
+     "sql": "SELECT COUNT(*) total, SUM(review_year IS NOT NULL) years, SUM(ts IS NOT NULL) timestamps, SUM(review_year IS NULL) no_year, SUM(ts IS NULL) no_ts, SUM(review_year IS NOT NULL AND ts IS NOT NULL AND CAST(substr(ts,1,4) AS INTEGER)<>review_year) mismatch FROM fdbk_g3;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3823919580026995,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3806067499972414
+      }
+     ],
+     "sql": "SELECT * FROM product_attributes_g3 LIMIT 12;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1667637079954147,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.165068042013445
+      }
+     ],
+     "sql": "SELECT attr_key, COUNT(*) n, COUNT(DISTINCT ref_id) refs FROM product_attributes_g3 GROUP BY attr_key ORDER BY n DESC LIMIT 20;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.197241749992827,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.195065500010969
+      }
+     ],
+     "sql": "SELECT main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY COUNT(*) DESC;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.894764708005823,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.8928852079989156
+      }
+     ],
+     "sql": "WITH yrs AS (SELECT ref_id, COALESCE(review_year, CAST(substr(ts,1,4) AS INTEGER)) AS yr FROM fdbk_g3), brand_year AS (SELECT DISTINCT a.attr_val AS brand, y.yr FROM items_g3 i JOIN product_attributes_g3 a ON a.ref_id=i.ref_id AND a.attr_key='Brand' JOIN yrs y ON y.ref_id=i.ref_id WHERE i.main_cat='Musical Instruments' AND y.yr IN (2019,2020,2021) AND a.attr_val IS NOT NULL AND trim(a.attr_val)<>'') SELECT COUNT(*) FROM (SELECT brand FROM brand_year GROUP BY brand HAVING COUNT(DISTINCT yr)=3);"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.6057053330005147,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.60457070900884
+      }
+     ],
+     "sql": "WITH yrs AS (SELECT ref_id, COALESCE(review_year, CAST(substr(ts,1,4) AS INTEGER)) AS yr FROM fdbk_g3), by AS (SELECT DISTINCT a.attr_val brand, y.yr FROM items_g3 i JOIN product_attributes_g3 a ON a.ref_id=i.ref_id AND a.attr_key='Brand' JOIN yrs y ON y.ref_id=i.ref_id WHERE i.main_cat='Musical Instruments' AND y.yr IN(2019,2020,2021) AND trim(a.attr_val)<>'') SELECT yr, COUNT(DISTINCT brand) FROM by GROUP BY yr;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.6832650830037892,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.682396374992095
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 30,
+   "first_step_seconds": 0.6683685000025434,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00060112,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.6683685000025434,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.6668006249965401
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.20491904100345,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.2030779170017922
+      }
+     ],
+     "sql": "SELECT 'g1' dataset, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.275042041001143,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.2727908329979982
+      }
+     ],
+     "sql": "SELECT CASE WHEN i.prc < 15 THEN 'under15' WHEN i.prc < 30 THEN '15to30' WHEN i.prc < 60 THEN '30to60' ELSE '60plus' END band, COUNT(DISTINCT i.ref_id) products, COUNT(f.id) reviews, AVG(f.rtg) avg_rating FROM items_g1 i JOIN fdbk_g1 f ON f.ref_id=i.ref_id WHERE i.main_cat='Office Products' AND i.status='active' AND f.vrf=1 GROUP BY band ORDER BY CASE band WHEN 'under15' THEN 1 WHEN '15to30' THEN 2 WHEN '30to60' THEN 3 ELSE 4 END"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.146716707997257,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.145073500010767
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8,
+   "correct": true
+  },
+  {
+   "number": 31,
+   "first_step_seconds": 0.7769360420061275,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 5,
+   "cost_usd": {
+    "session": 0.00136529,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7769360420061275,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7756386659893906
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1860485000070184,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1842916659952607
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY grp,n DESC LIMIT 50;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.5921799169882433,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.589742166994256
+      }
+     ],
+     "sql": "SELECT ref_id,ttl,avg_rtg,prc,prc_usd,prc_v2,main_cat FROM items_g2 LIMIT 10;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.626298624993069,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.625249042001087
+      }
+     ],
+     "sql": "SELECT COUNT(*) AS eligible, SUM(CASE WHEN i.prc_usd > 60 THEN 1 ELSE 0 END) AS above60, ROUND(100.0*SUM(CASE WHEN i.prc_usd > 60 THEN 1 ELSE 0 END)/COUNT(*),1) AS pct FROM items_g2 i JOIN (SELECT ref_id, COUNT(*) n FROM fdbk_g2 GROUP BY ref_id HAVING COUNT(*)>=3) r ON r.ref_id=i.ref_id;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.313663084001746,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.3116470420063706
+      }
+     ],
+     "sql": "SELECT COUNT(*) total_reviews3, SUM(CASE WHEN prc_usd IS NULL THEN 1 ELSE 0 END) null_price, SUM(CASE WHEN prc_usd IS NOT NULL THEN 1 ELSE 0 END) priced FROM items_g2 i JOIN (SELECT ref_id FROM fdbk_g2 GROUP BY ref_id HAVING COUNT(*)>=3) r ON r.ref_id=i.ref_id;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.099109625007259,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.097043625006336
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 32,
+   "first_step_seconds": 0.8676548329967773,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 6,
+   "cost_usd": {
+    "session": 0.00123435,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8676548329967773,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8658171670103911
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.857974500002456,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8566288750007516
+      }
+     ],
+     "sql": "SELECT 'g1' dataset, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY dataset, n DESC LIMIT 50;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5275410000031115,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5258794999972451
+      }
+     ],
+     "sql": "SELECT 'g2' ds, main_cat,COUNT(*) n FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY ds,n DESC LIMIT 50;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8239550840080483,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8230348749930272
+      }
+     ],
+     "sql": "SELECT ts, COUNT(*) n FROM fdbk_g3 GROUP BY ts ORDER BY n DESC LIMIT 25;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.931080167007167,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.9299216249928577
+      }
+     ],
+     "sql": "SELECT length(ts) len, COUNT(*) n FROM fdbk_g3 GROUP BY length(ts) ORDER BY len;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.142310625000391,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.140797208005097
+      }
+     ],
+     "sql": "WITH instruments AS (SELECT ref_id, prc FROM items_g3 WHERE main_cat='Musical Instruments' AND prc IS NOT NULL), avg_price AS (SELECT AVG(prc) a FROM instruments), missing_reviews AS (SELECT f.ref_id FROM fdbk_g3 f JOIN instruments i ON f.ref_id=i.ref_id WHERE f.ts IS NULL) SELECT (SELECT a FROM avg_price) avg_price, COUNT(*) missing_reviews, SUM(CASE WHEN i.prc > a THEN 1 ELSE 0 END) above_avg, ROUND(100.0*SUM(CASE WHEN i.prc > a THEN 1 ELSE 0 END)/COUNT(*),1) pct FROM missing_reviews m JOIN instruments i ON m.ref_id=i.ref_id CROSS JOIN avg_price;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.946974708000198,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9457813749904744
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 33,
+   "first_step_seconds": 0.9184960419952404,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 6,
+   "cost_usd": {
+    "session": 0.0012563,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9184960419952404,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9173366670001997
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.606453334010439,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6053335839969805
+      }
+     ],
+     "sql": "SELECT 'g1' AS g, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6069706249982119,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6060775420046411
+      }
+     ],
+     "sql": "SELECT main_cat,COUNT(*) n FROM items_g3 GROUP BY main_cat ORDER BY n DESC"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.8164692499995,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.8155234580044635
+      }
+     ],
+     "sql": "SELECT str_nm, COUNT(*) products, SUM(rtg_ct) total_reviews, AVG(avg_rtg) avg_product_rating, SUM(avg_rtg*rtg_ct)/SUM(rtg_ct) weighted_rating FROM items_g3 WHERE main_cat='Musical Instruments' GROUP BY str_nm ORDER BY total_reviews DESC LIMIT 12"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1407350419904105,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1398142090038164
+      }
+     ],
+     "sql": "SELECT attr_key, COUNT(*) n, COUNT(DISTINCT attr_val) vals FROM product_attributes_g3 GROUP BY attr_key ORDER BY n DESC LIMIT 30"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.94155570800649,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.9399834999931045
+      }
+     ],
+     "sql": "WITH brands AS (SELECT ref_id, attr_val brand FROM product_attributes_g3 WHERE attr_key='Brand'), agg AS (SELECT b.brand, SUM(i.rtg_ct) reviews, AVG(i.avg_rtg) avg_rating, SUM(i.avg_rtg*i.rtg_ct)/NULLIF(SUM(i.rtg_ct),0) weighted_rating FROM items_g3 i JOIN brands b USING(ref_id) WHERE i.main_cat='Musical Instruments' AND b.brand IS NOT NULL AND b.brand<>'' GROUP BY b.brand) SELECT * FROM agg ORDER BY reviews DESC LIMIT 15"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.1639888749923557,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.1623157499998342
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 34,
+   "first_step_seconds": 0.7691341659956379,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 7,
+   "cost_usd": {
+    "session": 0.00212819,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7691341659956379,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7681467919901479
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4734948340046685,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4719635419896804
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2', main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3', main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY grp,n DESC LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.4161345840111608,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.415052625001408
+      }
+     ],
+     "sql": "SELECT COUNT(*) total, SUM(prc>0), AVG(CASE WHEN prc>0 THEN prc END) avg_prc, SUM(prc_usd>0), AVG(CASE WHEN prc_usd>0 THEN prc_usd END) avg_usd, SUM(prc_v2>0), AVG(CASE WHEN prc_v2>0 THEN prc_v2 END) avg_v2, MIN(prc), MAX(prc), MIN(prc_usd), MAX(prc_usd) FROM items_g2"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.097182082987274,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.09625070898619
+      }
+     ],
+     "sql": "SELECT ref_id,ttl,main_cat,prc,prc_usd,prc_v2 FROM items_g2 WHERE prc>0 LIMIT 12"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.7772218749887543,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.7752634580101585
+      }
+     ],
+     "sql": "SELECT COUNT(*) total, AVG(prc_usd) mean_usd, SUM(prc_usd >= 1.15*(SELECT AVG(prc_usd) FROM items_g2 WHERE prc_usd>0)) cnt_usd, AVG(prc) mean_prc, SUM(prc >= 1.15*(SELECT AVG(prc) FROM items_g2 WHERE prc>0)) cnt_prc, AVG(prc_v2) mean_v2, SUM(prc_v2 >= 1.15*(SELECT AVG(prc_v2) FROM items_g2 WHERE prc_v2>0)) cnt_v2 FROM items_g2 WHERE prc_usd>0"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6829242920066463,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6813384999986738
+      }
+     ],
+     "sql": "SELECT cat_lvl,cat_nm,COUNT(*) n FROM taxn_g2 GROUP BY cat_lvl,cat_nm ORDER BY cat_lvl,n DESC LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.9780955419992097,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.9769073750067037
+      }
+     ],
+     "sql": "WITH elec AS (SELECT DISTINCT i.ref_id,i.prc_usd FROM items_g2 i JOIN taxn_g2 t ON t.ref_id=i.ref_id WHERE t.cat_lvl=0 AND t.cat_nm='Electronics' AND i.prc_usd>0) SELECT COUNT(*) positive_products, AVG(prc_usd) mean_list_price, SUM(prc_usd >= 1.15*(SELECT AVG(prc_usd) FROM elec)) qualifying FROM elec"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 7.036861749991658,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 7.035240083001554
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 35,
+   "first_step_seconds": 0.9246111249958631,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00062286,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9246111249958631,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9233565830072621
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.792382917003124,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.788765749995946
+      }
+     ],
+     "sql": "SELECT main_cat, COUNT(*) AS n, MIN(prc_usd), MAX(prc_usd), COUNT(CASE WHEN img_ct>=3 THEN 1 END) AS img3 FROM items_g2 GROUP BY main_cat ORDER BY n DESC LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8505929579987423,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8497254169924418
+      }
+     ],
+     "sql": "SELECT ROUND(AVG(prc_usd),2) AS average_list_price, COUNT(*) AS n FROM items_g2 WHERE img_ct >= 3 AND prc_usd > 0"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.534293582997634,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.5327493340009823
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 36,
+   "first_step_seconds": 0.8791232090006815,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00044637,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8791232090006815,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8774696670006961
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4638378329982515,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4615855410083896
+      }
+     ],
+     "sql": "SELECT main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat ORDER BY n DESC LIMIT 20;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6833771249948768,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6825215830031084
+      }
+     ],
+     "sql": "SELECT f.verified_status, i.status, COUNT(*) n FROM fdbk_g1 f JOIN items_g1 i ON f.ref_id=i.ref_id WHERE i.main_cat='Office Products' GROUP BY f.verified_status, i.status ORDER BY n DESC;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.0675100840016967,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0660156250087311
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 37,
+   "first_step_seconds": 1.0237017080071382,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 6,
+   "cost_usd": {
+    "session": 0.0007805900000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0237017080071382,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0217981250025332
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.843795417007641,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8417166669969447
+      }
+     ],
+     "sql": "SELECT 'g1' dataset, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY dataset,n DESC;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0030813750054222,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0015307080029743
+      }
+     ],
+     "sql": "SELECT main_cat,COUNT(*) n FROM items_g3 GROUP BY main_cat ORDER BY n DESC;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.496856082987506,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4942925829964224
+      }
+     ],
+     "sql": "SELECT str_nm,COUNT(*) n,AVG(prc) avg_price FROM items_g3 WHERE main_cat='Musical Instruments' GROUP BY str_nm HAVING COUNT(*)>=50 ORDER BY avg_price DESC, str_nm ASC LIMIT 20;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.250877958998899,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2491795829992043
+      }
+     ],
+     "sql": "SELECT attr_key,COUNT(*) n FROM product_attributes_g3 a JOIN items_g3 i USING(ref_id) WHERE i.main_cat='Musical Instruments' GROUP BY attr_key ORDER BY n DESC LIMIT 30;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8751882910000859,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8742067919956753
+      }
+     ],
+     "sql": "WITH brands AS (SELECT ref_id, attr_val AS brand FROM product_attributes_g3 WHERE attr_key='Brand' AND attr_val IS NOT NULL GROUP BY ref_id,attr_val) SELECT brand,COUNT(*) AS product_count,AVG(i.prc) AS avg_price FROM brands b JOIN items_g3 i USING(ref_id) WHERE i.main_cat='Musical Instruments' GROUP BY brand HAVING COUNT(*)>=50 ORDER BY avg_price DESC, brand COLLATE NOCASE ASC LIMIT 20;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.6733117080002557,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.6721687090030173
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 38,
+   "first_step_seconds": 1.115312834008364,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.0006525,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.115312834008364,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1143000419979217
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.561090791990864,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5595380000013392
+      }
+     ],
+     "sql": "SELECT 'g1' grp, main_cat, status, COUNT(*) n FROM items_g1 GROUP BY main_cat,status UNION ALL SELECT 'g2',main_cat,NULL,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,NULL,COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY grp, n DESC LIMIT 50;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5038284170004772,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5022312920045806
+      }
+     ],
+     "sql": "SELECT f.vrf, f.verified_status, COUNT(*) n FROM fdbk_g1 f JOIN items_g1 i ON i.ref_id=f.ref_id WHERE i.main_cat='Office Products' AND i.status='archived' GROUP BY f.vrf,f.verified_status ORDER BY n DESC;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.1697572090051835,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.1681969999917783
+      }
+     ],
+     "sql": "SELECT COUNT(*) total, SUM(CASE WHEN vrf=1 THEN 1 ELSE 0 END) verified, ROUND(100.0*SUM(CASE WHEN vrf=1 THEN 1 ELSE 0 END)/COUNT(*),1) pct FROM fdbk_g1 f JOIN items_g1 i ON i.ref_id=f.ref_id WHERE i.main_cat='Office Products' AND i.status='archived';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.6388228329888079,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.6376960409979802
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.7333,
+   "correct": true
+  },
+  {
+   "number": 39,
+   "first_step_seconds": 0.8674992919986835,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00076607,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8674992919986835,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8659371249959804
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3912497919955058,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.389715499986778
+      }
+     ],
+     "sql": "SELECT 'g1' dataset, main_cat, COUNT(*) n FROM items_g1 GROUP BY main_cat UNION ALL SELECT 'g2',main_cat,COUNT(*) FROM items_g2 GROUP BY main_cat UNION ALL SELECT 'g3',main_cat,COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY dataset,n DESC LIMIT 50;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.564126707991818,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.5626785839995136
+      }
+     ],
+     "sql": "SELECT COUNT(*) total, SUM(avg_rtg IS NOT NULL) rated, SUM(prc>0) positive_prc, SUM(prc_usd>0) positive_usd, SUM(avg_rtg IS NOT NULL AND prc>0) eligible_prc, SUM(avg_rtg>=4.5 AND prc>0) high_prc, SUM(avg_rtg IS NOT NULL AND prc_usd>0) eligible_usd, SUM(avg_rtg>=4.5 AND prc_usd>0) high_usd FROM items_g2;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.362436333001824,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.361553583003115
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8,
+   "correct": true
+  },
+  {
+   "number": 40,
+   "first_step_seconds": 0.8389659579988802,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 6,
+   "cost_usd": {
+    "session": 0.000881,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8389659579988802,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.837498124994454
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5673439170059282,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5663992920017336
+      }
+     ],
+     "sql": "SELECT 'items_g3' AS src, main_cat, COUNT(*) FROM items_g3 GROUP BY main_cat ORDER BY COUNT(*) DESC LIMIT 20;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.44109712500358,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4402431249909569
+      }
+     ],
+     "sql": "SELECT 'current' source, attr_key, COUNT(*) n, COUNT(DISTINCT ref_id) products FROM product_attributes_g3 GROUP BY attr_key UNION ALL SELECT 'legacy', attr_key, COUNT(*), COUNT(DISTINCT ref_id) FROM attrs_g3_legacy GROUP BY attr_key ORDER BY source, products DESC;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5336010839964729,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5327989579964196
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT c.ref_id) FROM product_attributes_g3 c JOIN items_g3 i ON i.ref_id=c.ref_id WHERE i.main_cat='Musical Instruments' AND c.attr_key='Brand' AND NOT EXISTS (SELECT 1 FROM attrs_g3_legacy l WHERE l.ref_id=c.ref_id AND l.attr_key='Brand');"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.2411590830015484,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.2396184999961406
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM product_attributes_g3 WHERE attr_key='Brand';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.1643880829942646,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.1626238339958945
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM (SELECT ref_id FROM product_attributes_g3 WHERE attr_key='Brand' INTERSECT SELECT ref_id FROM items_g3 WHERE main_cat='Musical Instruments' EXCEPT SELECT ref_id FROM attrs_g3_legacy WHERE attr_key='Brand');"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.6509529169998132,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "nudge",
+       "seconds": 0.8481038329919102
+      },
+      {
+       "kind": "action",
+       "seconds": 0.7998233749967767
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  }
+ ],
+ "memory_calls": [],
+ "model_calls": [
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-17T13:50:49.914339+00:00",
+   "seconds": 0.7738488750037504,
+   "input_tokens": 408,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.53e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-17T13:50:50.691535+00:00",
+   "seconds": 1.2670626250037458,
+   "input_tokens": 1159,
+   "cached_input_tokens": 0,
+   "output_tokens": 113,
+   "cost_usd": 0.00017240000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-17T13:50:51.989858+00:00",
+   "seconds": 1.1715377080108738,
+   "input_tokens": 1857,
+   "cached_input_tokens": 1156,
+   "output_tokens": 78,
+   "cost_usd": 0.00012066000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-17T13:50:53.186452+00:00",
+   "seconds": 2.1331594999937806,
+   "input_tokens": 2319,
+   "cached_input_tokens": 1854,
+   "output_tokens": 208,
+   "cost_usd": 0.00016904
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-17T13:50:55.356768+00:00",
+   "seconds": 2.16591850000259,
+   "input_tokens": 2657,
+   "cached_input_tokens": 2316,
+   "output_tokens": 245,
+   "cost_usd": 0.00017976
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-17T13:50:57.550055+00:00",
+   "seconds": 2.4132876660005422,
+   "input_tokens": 2773,
+   "cached_input_tokens": 2654,
+   "output_tokens": 299,
+   "cost_usd": 0.00018794
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-17T13:50:59.966147+00:00",
+   "seconds": 0.8562713749997783,
+   "input_tokens": 406,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 5.71e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-17T13:51:00.824730+00:00",
+   "seconds": 1.3949724580015754,
+   "input_tokens": 1162,
+   "cached_input_tokens": 0,
+   "output_tokens": 143,
+   "cost_usd": 0.00018769999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-17T13:51:02.267245+00:00",
+   "seconds": 2.786777290995815,
+   "input_tokens": 1702,
+   "cached_input_tokens": 1159,
+   "output_tokens": 273,
+   "cost_usd": 0.00020239
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-17T13:51:05.078592+00:00",
+   "seconds": 1.8378942090057535,
+   "input_tokens": 1833,
+   "cached_input_tokens": 1699,
+   "output_tokens": 108,
+   "cost_usd": 8.439e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-17T13:51:06.917775+00:00",
+   "seconds": 1.0331859580037417,
+   "input_tokens": 2323,
+   "cached_input_tokens": 1830,
+   "output_tokens": 86,
+   "cost_usd": 0.0001106
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-17T13:51:07.975469+00:00",
+   "seconds": 1.4355002079973929,
+   "input_tokens": 2645,
+   "cached_input_tokens": 2320,
+   "output_tokens": 160,
+   "cost_usd": 0.0001357
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-17T13:51:09.442683+00:00",
+   "seconds": 0.8090098329994362,
+   "input_tokens": 2887,
+   "cached_input_tokens": 2642,
+   "output_tokens": 18,
+   "cost_usd": 5.992e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-17T13:51:10.253375+00:00",
+   "seconds": 0.6834971670032246,
+   "input_tokens": 415,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.6e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-17T13:51:10.937954+00:00",
+   "seconds": 1.4254895839985693,
+   "input_tokens": 1166,
+   "cached_input_tokens": 0,
+   "output_tokens": 111,
+   "cost_usd": 0.00017210000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-17T13:51:12.397578+00:00",
+   "seconds": 1.6128753749944735,
+   "input_tokens": 1866,
+   "cached_input_tokens": 1163,
+   "output_tokens": 158,
+   "cost_usd": 0.00016093000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-17T13:51:14.012381+00:00",
+   "seconds": 0.9931231249938719,
+   "input_tokens": 2258,
+   "cached_input_tokens": 1863,
+   "output_tokens": 58,
+   "cost_usd": 8.713e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-17T13:51:15.008401+00:00",
+   "seconds": 0.8191883749968838,
+   "input_tokens": 2346,
+   "cached_input_tokens": 2255,
+   "output_tokens": 17,
+   "cost_usd": 4.015e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-17T13:51:15.829158+00:00",
+   "seconds": 0.8042127079970669,
+   "input_tokens": 409,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.5400000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-17T13:51:16.634408+00:00",
+   "seconds": 1.4359687910036882,
+   "input_tokens": 1160,
+   "cached_input_tokens": 0,
+   "output_tokens": 160,
+   "cost_usd": 0.000196
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-17T13:51:18.108854+00:00",
+   "seconds": 1.4713585000135936,
+   "input_tokens": 2272,
+   "cached_input_tokens": 1157,
+   "output_tokens": 136,
+   "cost_usd": 0.00019107
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-17T13:51:19.594439+00:00",
+   "seconds": 3.3584282500087284,
+   "input_tokens": 2371,
+   "cached_input_tokens": 2269,
+   "output_tokens": 185,
+   "cost_usd": 0.00012539
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-17T13:51:22.954727+00:00",
+   "seconds": 0.711674000005587,
+   "input_tokens": 412,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.5700000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-17T13:51:23.667743+00:00",
+   "seconds": 1.2156843749980908,
+   "input_tokens": 1163,
+   "cached_input_tokens": 0,
+   "output_tokens": 108,
+   "cost_usd": 0.00017030000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-17T13:51:24.915418+00:00",
+   "seconds": 1.8763689999905182,
+   "input_tokens": 1814,
+   "cached_input_tokens": 1160,
+   "output_tokens": 210,
+   "cost_usd": 0.000182
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-17T13:51:26.831258+00:00",
+   "seconds": 0.6078961669991259,
+   "input_tokens": 1972,
+   "cached_input_tokens": 1811,
+   "output_tokens": 23,
+   "cost_usd": 4.571e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-17T13:51:27.441019+00:00",
+   "seconds": 0.8503913750028005,
+   "input_tokens": 434,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.7900000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-17T13:51:28.293534+00:00",
+   "seconds": 1.270693750004284,
+   "input_tokens": 1185,
+   "cached_input_tokens": 0,
+   "output_tokens": 122,
+   "cost_usd": 0.0001795
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-17T13:51:29.603355+00:00",
+   "seconds": 2.9622880420065485,
+   "input_tokens": 1884,
+   "cached_input_tokens": 1182,
+   "output_tokens": 351,
+   "cost_usd": 0.00025751999999999996
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-17T13:51:32.606486+00:00",
+   "seconds": 0.8785250830114819,
+   "input_tokens": 2043,
+   "cached_input_tokens": 1881,
+   "output_tokens": 20,
+   "cost_usd": 4.501e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-17T13:51:33.486477+00:00",
+   "seconds": 0.8750402500008931,
+   "input_tokens": 447,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.92e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-17T13:51:34.363119+00:00",
+   "seconds": 1.1308614169975044,
+   "input_tokens": 1198,
+   "cached_input_tokens": 0,
+   "output_tokens": 109,
+   "cost_usd": 0.0001743
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-17T13:51:35.526210+00:00",
+   "seconds": 1.4630243749998044,
+   "input_tokens": 1897,
+   "cached_input_tokens": 1195,
+   "output_tokens": 138,
+   "cost_usd": 0.00015115000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-17T13:51:36.990988+00:00",
+   "seconds": 1.170398040994769,
+   "input_tokens": 2022,
+   "cached_input_tokens": 1894,
+   "output_tokens": 97,
+   "cost_usd": 8.024e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-17T13:51:38.408839+00:00",
+   "seconds": 0.7641636670014123,
+   "input_tokens": 2173,
+   "cached_input_tokens": 2019,
+   "output_tokens": 18,
+   "cost_usd": 4.4590000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-17T13:51:39.174452+00:00",
+   "seconds": 0.786866624999675,
+   "input_tokens": 422,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.67e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-17T13:51:39.962841+00:00",
+   "seconds": 1.2159068750042934,
+   "input_tokens": 1173,
+   "cached_input_tokens": 0,
+   "output_tokens": 106,
+   "cost_usd": 0.00017030000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-17T13:51:41.215692+00:00",
+   "seconds": 1.9172312499867985,
+   "input_tokens": 1873,
+   "cached_input_tokens": 1170,
+   "output_tokens": 224,
+   "cost_usd": 0.000194
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-17T13:51:43.500350+00:00",
+   "seconds": 1.0003712080069818,
+   "input_tokens": 1994,
+   "cached_input_tokens": 1870,
+   "output_tokens": 6,
+   "cost_usd": 3.41e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-17T13:51:44.501934+00:00",
+   "seconds": 0.5879865829920163,
+   "input_tokens": 2014,
+   "cached_input_tokens": 1991,
+   "output_tokens": 18,
+   "cost_usd": 3.121e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-17T13:51:45.092036+00:00",
+   "seconds": 0.739443124999525,
+   "input_tokens": 423,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.6800000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-17T13:51:45.832714+00:00",
+   "seconds": 1.397996041996521,
+   "input_tokens": 1174,
+   "cached_input_tokens": 0,
+   "output_tokens": 130,
+   "cost_usd": 0.00018240000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-17T13:51:47.271611+00:00",
+   "seconds": 2.2006465000013122,
+   "input_tokens": 1825,
+   "cached_input_tokens": 1171,
+   "output_tokens": 247,
+   "cost_usd": 0.00020061000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-17T13:51:49.495002+00:00",
+   "seconds": 0.6904359580075834,
+   "input_tokens": 1958,
+   "cached_input_tokens": 1822,
+   "output_tokens": 7,
+   "cost_usd": 3.532e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-17T13:51:50.187742+00:00",
+   "seconds": 0.5653161249938421,
+   "input_tokens": 1979,
+   "cached_input_tokens": 1955,
+   "output_tokens": 19,
+   "cost_usd": 3.1450000000000006e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-17T13:51:50.755429+00:00",
+   "seconds": 0.8546533750050003,
+   "input_tokens": 439,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.84e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-17T13:51:51.611264+00:00",
+   "seconds": 1.386986915997113,
+   "input_tokens": 1190,
+   "cached_input_tokens": 0,
+   "output_tokens": 120,
+   "cost_usd": 0.000179
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-17T13:51:53.031335+00:00",
+   "seconds": 1.5023423340026056,
+   "input_tokens": 1889,
+   "cached_input_tokens": 1187,
+   "output_tokens": 117,
+   "cost_usd": 0.00014057
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-17T13:51:54.541049+00:00",
+   "seconds": 1.529462834005244,
+   "input_tokens": 1968,
+   "cached_input_tokens": 1886,
+   "output_tokens": 130,
+   "cost_usd": 9.206e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-17T13:51:56.147336+00:00",
+   "seconds": 0.7468694170092931,
+   "input_tokens": 2127,
+   "cached_input_tokens": 1965,
+   "output_tokens": 19,
+   "cost_usd": 4.5350000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-17T13:51:56.895320+00:00",
+   "seconds": 0.7587295830016956,
+   "input_tokens": 429,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 5.890000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-17T13:51:57.655457+00:00",
+   "seconds": 1.3527566249977099,
+   "input_tokens": 1184,
+   "cached_input_tokens": 0,
+   "output_tokens": 123,
+   "cost_usd": 0.0001799
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-17T13:51:59.039915+00:00",
+   "seconds": 3.2211565420002444,
+   "input_tokens": 1879,
+   "cached_input_tokens": 1181,
+   "output_tokens": 158,
+   "cost_usd": 0.00016061000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-17T13:52:02.613734+00:00",
+   "seconds": 3.5955551670049317,
+   "input_tokens": 2210,
+   "cached_input_tokens": 1876,
+   "output_tokens": 246,
+   "cost_usd": 0.00017516
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-17T13:52:06.400911+00:00",
+   "seconds": 0.6312670829938725,
+   "input_tokens": 2377,
+   "cached_input_tokens": 2207,
+   "output_tokens": 17,
+   "cost_usd": 4.757e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-17T13:52:07.034826+00:00",
+   "seconds": 1.120198332995642,
+   "input_tokens": 422,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 5.8200000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-17T13:52:08.157602+00:00",
+   "seconds": 1.260934834004729,
+   "input_tokens": 1177,
+   "cached_input_tokens": 0,
+   "output_tokens": 131,
+   "cost_usd": 0.00018319999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-17T13:52:09.459672+00:00",
+   "seconds": 1.1073492499999702,
+   "input_tokens": 1881,
+   "cached_input_tokens": 1174,
+   "output_tokens": 87,
+   "cost_usd": 0.00012594
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-17T13:52:10.608902+00:00",
+   "seconds": 0.8942588339996291,
+   "input_tokens": 2582,
+   "cached_input_tokens": 1878,
+   "output_tokens": 36,
+   "cost_usd": 0.00010718
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-17T13:52:11.504619+00:00",
+   "seconds": 0.880429417011328,
+   "input_tokens": 2760,
+   "cached_input_tokens": 2579,
+   "output_tokens": 75,
+   "cost_usd": 8.139e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-17T13:52:12.698460+00:00",
+   "seconds": 0.6116522920056013,
+   "input_tokens": 2957,
+   "cached_input_tokens": 2757,
+   "output_tokens": 20,
+   "cost_usd": 5.757e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-17T13:52:13.310948+00:00",
+   "seconds": 0.8874940829991829,
+   "input_tokens": 415,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.6e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-17T13:52:14.200849+00:00",
+   "seconds": 1.225101290998282,
+   "input_tokens": 1166,
+   "cached_input_tokens": 0,
+   "output_tokens": 107,
+   "cost_usd": 0.00017010000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-17T13:52:15.459184+00:00",
+   "seconds": 1.1890342910046456,
+   "input_tokens": 1865,
+   "cached_input_tokens": 1163,
+   "output_tokens": 104,
+   "cost_usd": 0.00013382999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-17T13:52:16.649516+00:00",
+   "seconds": 3.2835214590013493,
+   "input_tokens": 2030,
+   "cached_input_tokens": 1862,
+   "output_tokens": 366,
+   "cost_usd": 0.00021842
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-17T13:52:19.936783+00:00",
+   "seconds": 4.743142415987677,
+   "input_tokens": 2117,
+   "cached_input_tokens": 2027,
+   "output_tokens": 669,
+   "cost_usd": 0.00036376999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-17T13:52:24.687825+00:00",
+   "seconds": 4.585102834011195,
+   "input_tokens": 2278,
+   "cached_input_tokens": 2114,
+   "output_tokens": 513,
+   "cost_usd": 0.00029404
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-17T13:52:29.274902+00:00",
+   "seconds": 0.8113624999969034,
+   "input_tokens": 436,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.81e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-17T13:52:30.088510+00:00",
+   "seconds": 1.5827839589910582,
+   "input_tokens": 1187,
+   "cached_input_tokens": 0,
+   "output_tokens": 153,
+   "cost_usd": 0.0001952
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-17T13:52:31.756811+00:00",
+   "seconds": 2.7132357920054346,
+   "input_tokens": 1695,
+   "cached_input_tokens": 1184,
+   "output_tokens": 273,
+   "cost_usd": 0.00019944
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-17T13:52:34.502783+00:00",
+   "seconds": 3.145417459003511,
+   "input_tokens": 1930,
+   "cached_input_tokens": 1692,
+   "output_tokens": 375,
+   "cost_usd": 0.00022822
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-17T13:52:47.651257+00:00",
+   "seconds": 3.561110416005249,
+   "input_tokens": 2126,
+   "cached_input_tokens": 1927,
+   "output_tokens": 356,
+   "cost_usd": 0.00021717
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-17T13:52:51.237451+00:00",
+   "seconds": 1.3168372919899411,
+   "input_tokens": 2316,
+   "cached_input_tokens": 2123,
+   "output_tokens": 112,
+   "cost_usd": 9.653e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-17T13:52:52.556714+00:00",
+   "seconds": 0.8682252500002505,
+   "input_tokens": 424,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.690000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-17T13:52:53.427038+00:00",
+   "seconds": 1.2675672089972068,
+   "input_tokens": 1175,
+   "cached_input_tokens": 0,
+   "output_tokens": 110,
+   "cost_usd": 0.0001725
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-17T13:52:54.777227+00:00",
+   "seconds": 3.6431840419973014,
+   "input_tokens": 1824,
+   "cached_input_tokens": 1172,
+   "output_tokens": 487,
+   "cost_usd": 0.00032042
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-17T13:52:58.442706+00:00",
+   "seconds": 3.8958794589998433,
+   "input_tokens": 2133,
+   "cached_input_tokens": 1821,
+   "output_tokens": 565,
+   "cost_usd": 0.00033191000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-17T13:53:02.406691+00:00",
+   "seconds": 5.037731583986897,
+   "input_tokens": 2376,
+   "cached_input_tokens": 2130,
+   "output_tokens": 555,
+   "cost_usd": 0.0003234
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-17T13:53:07.446166+00:00",
+   "seconds": 4.7124282919976395,
+   "input_tokens": 3148,
+   "cached_input_tokens": 2373,
+   "output_tokens": 657,
+   "cost_usd": 0.00042973
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-17T13:53:12.160346+00:00",
+   "seconds": 0.8790257499931613,
+   "input_tokens": 431,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 5.91e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-17T13:53:13.040905+00:00",
+   "seconds": 1.5543666250014212,
+   "input_tokens": 1186,
+   "cached_input_tokens": 0,
+   "output_tokens": 137,
+   "cost_usd": 0.00018710000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-17T13:53:14.704489+00:00",
+   "seconds": 1.5987323329900391,
+   "input_tokens": 1890,
+   "cached_input_tokens": 1183,
+   "output_tokens": 128,
+   "cost_usd": 0.00014653
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-17T13:53:16.305499+00:00",
+   "seconds": 2.737432958005229,
+   "input_tokens": 2175,
+   "cached_input_tokens": 1887,
+   "output_tokens": 301,
+   "cost_usd": 0.00019817
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-17T13:53:20.066316+00:00",
+   "seconds": 2.26742099999683,
+   "input_tokens": 2455,
+   "cached_input_tokens": 2172,
+   "output_tokens": 233,
+   "cost_usd": 0.00016651999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-17T13:53:22.489196+00:00",
+   "seconds": 4.450581916011288,
+   "input_tokens": 2560,
+   "cached_input_tokens": 2452,
+   "output_tokens": 594,
+   "cost_usd": 0.00033232
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-17T13:53:27.041898+00:00",
+   "seconds": 0.6042055830039317,
+   "input_tokens": 2665,
+   "cached_input_tokens": 2557,
+   "output_tokens": 6,
+   "cost_usd": 3.9370000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-17T13:53:27.646928+00:00",
+   "seconds": 0.6633128749963362,
+   "input_tokens": 2685,
+   "cached_input_tokens": 2662,
+   "output_tokens": 18,
+   "cost_usd": 3.792e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-17T13:53:28.312606+00:00",
+   "seconds": 0.8263759159890469,
+   "input_tokens": 418,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.6300000000000006e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-17T13:53:29.141207+00:00",
+   "seconds": 2.124955166989821,
+   "input_tokens": 1169,
+   "cached_input_tokens": 0,
+   "output_tokens": 227,
+   "cost_usd": 0.00023040000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-17T13:53:31.298892+00:00",
+   "seconds": 1.5392294159973972,
+   "input_tokens": 1869,
+   "cached_input_tokens": 1166,
+   "output_tokens": 168,
+   "cost_usd": 0.00016596
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-17T13:53:32.882291+00:00",
+   "seconds": 1.2578795420122333,
+   "input_tokens": 1985,
+   "cached_input_tokens": 1866,
+   "output_tokens": 108,
+   "cost_usd": 8.456e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-17T13:53:34.142315+00:00",
+   "seconds": 0.8484635000058915,
+   "input_tokens": 420,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.65e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-17T13:53:34.992902+00:00",
+   "seconds": 1.225529125003959,
+   "input_tokens": 1171,
+   "cached_input_tokens": 0,
+   "output_tokens": 110,
+   "cost_usd": 0.00017210000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-17T13:53:36.254904+00:00",
+   "seconds": 3.5969868339889217,
+   "input_tokens": 1822,
+   "cached_input_tokens": 1168,
+   "output_tokens": 514,
+   "cost_usd": 0.00033408000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-17T13:53:39.886871+00:00",
+   "seconds": 3.5992899169941666,
+   "input_tokens": 2053,
+   "cached_input_tokens": 1819,
+   "output_tokens": 437,
+   "cost_usd": 0.00026009000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-17T13:53:43.497113+00:00",
+   "seconds": 4.60054054200009,
+   "input_tokens": 2180,
+   "cached_input_tokens": 2050,
+   "output_tokens": 389,
+   "cost_usd": 0.000228
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-17T13:53:48.115817+00:00",
+   "seconds": 2.9003405410039704,
+   "input_tokens": 2316,
+   "cached_input_tokens": 2177,
+   "output_tokens": 297,
+   "cost_usd": 0.00018417000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-17T13:53:51.202896+00:00",
+   "seconds": 1.0897311250009807,
+   "input_tokens": 2441,
+   "cached_input_tokens": 2313,
+   "output_tokens": 5,
+   "cost_usd": 3.843e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-17T13:53:52.293879+00:00",
+   "seconds": 0.8546968749869848,
+   "input_tokens": 2460,
+   "cached_input_tokens": 2438,
+   "output_tokens": 17,
+   "cost_usd": 3.5079999999999996e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-17T13:53:53.150153+00:00",
+   "seconds": 1.0912427500006743,
+   "input_tokens": 432,
+   "cached_input_tokens": 0,
+   "output_tokens": 46,
+   "cost_usd": 6.62e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-17T13:53:54.243251+00:00",
+   "seconds": 1.45910795799864,
+   "input_tokens": 1183,
+   "cached_input_tokens": 0,
+   "output_tokens": 109,
+   "cost_usd": 0.0001728
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-17T13:53:55.735633+00:00",
+   "seconds": 1.4477270420029527,
+   "input_tokens": 1831,
+   "cached_input_tokens": 1180,
+   "output_tokens": 132,
+   "cost_usd": 0.0001429
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-17T13:53:57.230062+00:00",
+   "seconds": 3.0193885000044247,
+   "input_tokens": 1961,
+   "cached_input_tokens": 1828,
+   "output_tokens": 403,
+   "cost_usd": 0.00023308
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-17T13:54:01.091255+00:00",
+   "seconds": 2.34707408399845,
+   "input_tokens": 2201,
+   "cached_input_tokens": 1958,
+   "output_tokens": 178,
+   "cost_usd": 0.00013288
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-17T13:54:03.795529+00:00",
+   "seconds": 1.0912542500009295,
+   "input_tokens": 2354,
+   "cached_input_tokens": 2198,
+   "output_tokens": 19,
+   "cost_usd": 4.7079999999999996e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-17T13:54:04.888326+00:00",
+   "seconds": 0.7971567920030793,
+   "input_tokens": 423,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 5.830000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-17T13:54:05.687411+00:00",
+   "seconds": 1.5747452499927022,
+   "input_tokens": 1178,
+   "cached_input_tokens": 0,
+   "output_tokens": 170,
+   "cost_usd": 0.00020280000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-17T13:54:07.301129+00:00",
+   "seconds": 2.326675458010868,
+   "input_tokens": 1882,
+   "cached_input_tokens": 1175,
+   "output_tokens": 266,
+   "cost_usd": 0.00021544999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-17T13:54:09.685825+00:00",
+   "seconds": 3.383820332994219,
+   "input_tokens": 2342,
+   "cached_input_tokens": 1879,
+   "output_tokens": 421,
+   "cost_usd": 0.00027559000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-17T13:54:13.118076+00:00",
+   "seconds": 4.442867042002035,
+   "input_tokens": 3031,
+   "cached_input_tokens": 2339,
+   "output_tokens": 557,
+   "cost_usd": 0.00037109
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-17T13:54:18.068899+00:00",
+   "seconds": 4.900467333995039,
+   "input_tokens": 3187,
+   "cached_input_tokens": 3028,
+   "output_tokens": 706,
+   "cost_usd": 0.00039918
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-17T13:54:24.493502+00:00",
+   "seconds": 6.503204749998986,
+   "input_tokens": 3423,
+   "cached_input_tokens": 3184,
+   "output_tokens": 1011,
+   "cost_usd": 0.00056124
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-17T13:54:33.491132+00:00",
+   "seconds": 6.728977249993477,
+   "input_tokens": 3710,
+   "cached_input_tokens": 3420,
+   "output_tokens": 947,
+   "cost_usd": 0.0005367000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-17T13:54:40.595742+00:00",
+   "seconds": 1.1192877919966122,
+   "input_tokens": 447,
+   "cached_input_tokens": 0,
+   "output_tokens": 44,
+   "cost_usd": 6.670000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-17T13:54:41.719554+00:00",
+   "seconds": 1.205246540994267,
+   "input_tokens": 1258,
+   "cached_input_tokens": 0,
+   "output_tokens": 93,
+   "cost_usd": 0.00017230000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-17T13:54:42.948368+00:00",
+   "seconds": 1.3651784579997184,
+   "input_tokens": 1586,
+   "cached_input_tokens": 1255,
+   "output_tokens": 114,
+   "cost_usd": 0.00010265
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-17T13:54:44.487351+00:00",
+   "seconds": 1.9007715420011664,
+   "input_tokens": 1713,
+   "cached_input_tokens": 1583,
+   "output_tokens": 211,
+   "cost_usd": 0.00013433
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-17T13:54:46.863637+00:00",
+   "seconds": 0.6904827079997631,
+   "input_tokens": 1840,
+   "cached_input_tokens": 1710,
+   "output_tokens": 17,
+   "cost_usd": 3.86e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-17T13:54:47.555568+00:00",
+   "seconds": 0.807761333999224,
+   "input_tokens": 425,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.7e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-17T13:54:48.365684+00:00",
+   "seconds": 1.2747331659920746,
+   "input_tokens": 1236,
+   "cached_input_tokens": 0,
+   "output_tokens": 115,
+   "cost_usd": 0.0001811
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-17T13:54:49.762484+00:00",
+   "seconds": 2.391084916991531,
+   "input_tokens": 1946,
+   "cached_input_tokens": 1233,
+   "output_tokens": 304,
+   "cost_usd": 0.00023563
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-17T13:54:52.276074+00:00",
+   "seconds": 2.584099875006359,
+   "input_tokens": 2078,
+   "cached_input_tokens": 1943,
+   "output_tokens": 296,
+   "cost_usd": 0.00018093000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-17T13:55:04.862353+00:00",
+   "seconds": 2.838405207992764,
+   "input_tokens": 2222,
+   "cached_input_tokens": 2075,
+   "output_tokens": 304,
+   "cost_usd": 0.00018744999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-17T13:55:17.703472+00:00",
+   "seconds": 3.477313707990106,
+   "input_tokens": 2358,
+   "cached_input_tokens": 2219,
+   "output_tokens": 406,
+   "cost_usd": 0.00023909000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-17T13:55:21.331386+00:00",
+   "seconds": 4.157747040997492,
+   "input_tokens": 2499,
+   "cached_input_tokens": 2355,
+   "output_tokens": 513,
+   "cost_usd": 0.00029445
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-17T13:55:25.847043+00:00",
+   "seconds": 2.2235130419867346,
+   "input_tokens": 2630,
+   "cached_input_tokens": 2496,
+   "output_tokens": 196,
+   "cost_usd": 0.00013636
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-17T13:55:28.073089+00:00",
+   "seconds": 0.887709459013422,
+   "input_tokens": 444,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.890000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-17T13:55:28.963798+00:00",
+   "seconds": 1.2647835419920739,
+   "input_tokens": 1255,
+   "cached_input_tokens": 0,
+   "output_tokens": 126,
+   "cost_usd": 0.0001885
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-17T13:55:30.261486+00:00",
+   "seconds": 1.619389792002039,
+   "input_tokens": 1954,
+   "cached_input_tokens": 1252,
+   "output_tokens": 154,
+   "cost_usd": 0.00015972
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-17T13:55:31.917113+00:00",
+   "seconds": 2.042663625004934,
+   "input_tokens": 2110,
+   "cached_input_tokens": 1951,
+   "output_tokens": 200,
+   "cost_usd": 0.00013541
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-17T13:55:33.993266+00:00",
+   "seconds": 2.580663041997468,
+   "input_tokens": 5696,
+   "cached_input_tokens": 2107,
+   "output_tokens": 273,
+   "cost_usd": 0.00051647
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-17T13:55:36.576529+00:00",
+   "seconds": 2.402366832990083,
+   "input_tokens": 6262,
+   "cached_input_tokens": 5693,
+   "output_tokens": 239,
+   "cost_usd": 0.00023333000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-17T13:55:39.008744+00:00",
+   "seconds": 0.8642738749913406,
+   "input_tokens": 6532,
+   "cached_input_tokens": 6259,
+   "output_tokens": 20,
+   "cost_usd": 9.989e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-17T13:55:39.874421+00:00",
+   "seconds": 0.7935370420018444,
+   "input_tokens": 434,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.7900000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-17T13:55:40.670677+00:00",
+   "seconds": 1.3066509580094134,
+   "input_tokens": 1245,
+   "cached_input_tokens": 0,
+   "output_tokens": 100,
+   "cost_usd": 0.0001745
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-17T13:55:42.016087+00:00",
+   "seconds": 2.0683756249927683,
+   "input_tokens": 1943,
+   "cached_input_tokens": 1242,
+   "output_tokens": 221,
+   "cost_usd": 0.00019302000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-17T13:55:44.103860+00:00",
+   "seconds": 1.6524988750024932,
+   "input_tokens": 2288,
+   "cached_input_tokens": 1940,
+   "output_tokens": 164,
+   "cost_usd": 0.00013619999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-17T13:55:45.759238+00:00",
+   "seconds": 3.177897000001394,
+   "input_tokens": 3037,
+   "cached_input_tokens": 2285,
+   "output_tokens": 406,
+   "cost_usd": 0.00030105
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-17T13:55:48.946433+00:00",
+   "seconds": 2.7475926659972174,
+   "input_tokens": 3249,
+   "cached_input_tokens": 3034,
+   "output_tokens": 310,
+   "cost_usd": 0.00020684
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-17T13:55:51.722527+00:00",
+   "seconds": 3.9257877500058385,
+   "input_tokens": 3466,
+   "cached_input_tokens": 3246,
+   "output_tokens": 530,
+   "cost_usd": 0.00031946
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-17T13:55:55.650375+00:00",
+   "seconds": 0.9600066659913864,
+   "input_tokens": 433,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.78e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-17T13:55:56.612389+00:00",
+   "seconds": 1.4349980420083739,
+   "input_tokens": 1244,
+   "cached_input_tokens": 0,
+   "output_tokens": 140,
+   "cost_usd": 0.0001944
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-17T13:55:58.052923+00:00",
+   "seconds": 0.912327334008296,
+   "input_tokens": 1371,
+   "cached_input_tokens": 1241,
+   "output_tokens": 45,
+   "cost_usd": 4.7909999999999994e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-17T13:55:58.967305+00:00",
+   "seconds": 0.7014169169997331,
+   "input_tokens": 418,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.6300000000000006e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-17T13:55:59.670827+00:00",
+   "seconds": 1.5485771669918904,
+   "input_tokens": 1229,
+   "cached_input_tokens": 0,
+   "output_tokens": 122,
+   "cost_usd": 0.0001839
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-17T13:56:01.249369+00:00",
+   "seconds": 2.169647458998952,
+   "input_tokens": 1556,
+   "cached_input_tokens": 1226,
+   "output_tokens": 159,
+   "cost_usd": 0.00012476
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-17T13:56:03.566039+00:00",
+   "seconds": 2.084252667002147,
+   "input_tokens": 1676,
+   "cached_input_tokens": 1553,
+   "output_tokens": 246,
+   "cost_usd": 0.00015083000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-17T13:56:15.652518+00:00",
+   "seconds": 3.4400136659969576,
+   "input_tokens": 1802,
+   "cached_input_tokens": 1673,
+   "output_tokens": 236,
+   "cost_usd": 0.00014763
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-17T13:56:19.199926+00:00",
+   "seconds": 1.553105625003809,
+   "input_tokens": 1923,
+   "cached_input_tokens": 1799,
+   "output_tokens": 163,
+   "cost_usd": 0.00011189
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-17T13:56:20.754156+00:00",
+   "seconds": 0.7380721670051571,
+   "input_tokens": 452,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.97e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-17T13:56:21.492918+00:00",
+   "seconds": 1.0239119170000777,
+   "input_tokens": 1263,
+   "cached_input_tokens": 0,
+   "output_tokens": 78,
+   "cost_usd": 0.0001653
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-17T13:56:22.541369+00:00",
+   "seconds": 1.8744542919885134,
+   "input_tokens": 1495,
+   "cached_input_tokens": 1260,
+   "output_tokens": 225,
+   "cost_usd": 0.0001486
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-17T13:56:24.700673+00:00",
+   "seconds": 0.8009270000038669,
+   "input_tokens": 1716,
+   "cached_input_tokens": 1492,
+   "output_tokens": 19,
+   "cost_usd": 4.682e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-17T13:56:25.503144+00:00",
+   "seconds": 0.765100042000995,
+   "input_tokens": 425,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 5.85e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-17T13:56:26.269482+00:00",
+   "seconds": 1.6532871249946766,
+   "input_tokens": 1240,
+   "cached_input_tokens": 0,
+   "output_tokens": 186,
+   "cost_usd": 0.000217
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-17T13:56:27.963193+00:00",
+   "seconds": 1.4138387080020038,
+   "input_tokens": 1944,
+   "cached_input_tokens": 1237,
+   "output_tokens": 121,
+   "cost_usd": 0.00014356999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-17T13:56:29.379564+00:00",
+   "seconds": 3.658964707996347,
+   "input_tokens": 2541,
+   "cached_input_tokens": 1941,
+   "output_tokens": 445,
+   "cost_usd": 0.00030190999999999996
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-17T13:56:33.060966+00:00",
+   "seconds": 2.587954250004259,
+   "input_tokens": 2683,
+   "cached_input_tokens": 2538,
+   "output_tokens": 297,
+   "cost_usd": 0.00018837999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-17T13:56:35.651721+00:00",
+   "seconds": 0.8933891670021694,
+   "input_tokens": 444,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.890000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-17T13:56:36.547398+00:00",
+   "seconds": 1.3118963750021067,
+   "input_tokens": 1255,
+   "cached_input_tokens": 0,
+   "output_tokens": 115,
+   "cost_usd": 0.000183
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-17T13:56:37.860926+00:00",
+   "seconds": 1.8907045829982962,
+   "input_tokens": 1656,
+   "cached_input_tokens": 1252,
+   "output_tokens": 172,
+   "cost_usd": 0.00013892
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-17T13:56:39.840201+00:00",
+   "seconds": 1.3806067499972414,
+   "input_tokens": 1821,
+   "cached_input_tokens": 1653,
+   "output_tokens": 89,
+   "cost_usd": 7.782999999999999e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-17T13:56:41.223303+00:00",
+   "seconds": 1.165068042013445,
+   "input_tokens": 2110,
+   "cached_input_tokens": 1818,
+   "output_tokens": 97,
+   "cost_usd": 9.588e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-17T13:56:42.514273+00:00",
+   "seconds": 2.195065500010969,
+   "input_tokens": 2457,
+   "cached_input_tokens": 2107,
+   "output_tokens": 246,
+   "cost_usd": 0.00017907
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-17T13:56:44.733120+00:00",
+   "seconds": 2.8928852079989156,
+   "input_tokens": 2765,
+   "cached_input_tokens": 2454,
+   "output_tokens": 385,
+   "cost_usd": 0.00024814
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-17T13:56:47.878712+00:00",
+   "seconds": 2.60457070900884,
+   "input_tokens": 2958,
+   "cached_input_tokens": 2762,
+   "output_tokens": 351,
+   "cost_usd": 0.00022272
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-17T13:56:50.731734+00:00",
+   "seconds": 1.682396374992095,
+   "input_tokens": 3162,
+   "cached_input_tokens": 2955,
+   "output_tokens": 166,
+   "cost_usd": 0.00013325
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-17T13:56:52.415217+00:00",
+   "seconds": 0.6668006249965401,
+   "input_tokens": 474,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 6.19e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-17T13:56:53.084211+00:00",
+   "seconds": 2.2030779170017922,
+   "input_tokens": 1285,
+   "cached_input_tokens": 0,
+   "output_tokens": 155,
+   "cost_usd": 0.000206
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-17T13:56:55.324230+00:00",
+   "seconds": 2.2727908329979982,
+   "input_tokens": 1983,
+   "cached_input_tokens": 1282,
+   "output_tokens": 317,
+   "cost_usd": 0.00024142
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-17T13:56:58.131100+00:00",
+   "seconds": 1.145073500010767,
+   "input_tokens": 2280,
+   "cached_input_tokens": 1980,
+   "output_tokens": 84,
+   "cost_usd": 9.18e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-17T13:56:59.278422+00:00",
+   "seconds": 0.7756386659893906,
+   "input_tokens": 423,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.6800000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-17T13:57:00.055696+00:00",
+   "seconds": 1.1842916659952607,
+   "input_tokens": 1234,
+   "cached_input_tokens": 0,
+   "output_tokens": 134,
+   "cost_usd": 0.0001904
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-17T13:57:01.290012+00:00",
+   "seconds": 2.589742166994256,
+   "input_tokens": 1939,
+   "cached_input_tokens": 1231,
+   "output_tokens": 312,
+   "cost_usd": 0.00023911
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-17T13:57:03.883269+00:00",
+   "seconds": 3.625249042001087,
+   "input_tokens": 2675,
+   "cached_input_tokens": 1936,
+   "output_tokens": 456,
+   "cost_usd": 0.00032125999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-17T13:57:07.526507+00:00",
+   "seconds": 3.3116470420063706,
+   "input_tokens": 2843,
+   "cached_input_tokens": 2672,
+   "output_tokens": 402,
+   "cost_usd": 0.00024482
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-17T13:57:10.863679+00:00",
+   "seconds": 4.097043625006336,
+   "input_tokens": 2995,
+   "cached_input_tokens": 2840,
+   "output_tokens": 538,
+   "cost_usd": 0.00031289999999999996
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-17T13:57:14.963596+00:00",
+   "seconds": 0.8658171670103911,
+   "input_tokens": 432,
+   "cached_input_tokens": 0,
+   "output_tokens": 50,
+   "cost_usd": 6.82e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-17T13:57:15.831792+00:00",
+   "seconds": 1.8566288750007516,
+   "input_tokens": 1248,
+   "cached_input_tokens": 0,
+   "output_tokens": 212,
+   "cost_usd": 0.0002308
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-17T13:57:17.727798+00:00",
+   "seconds": 1.5258794999972451,
+   "input_tokens": 1954,
+   "cached_input_tokens": 1245,
+   "output_tokens": 125,
+   "cost_usd": 0.00014585000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-17T13:57:19.283168+00:00",
+   "seconds": 1.8230348749930272,
+   "input_tokens": 2585,
+   "cached_input_tokens": 1951,
+   "output_tokens": 198,
+   "cost_usd": 0.00018191000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-17T13:57:21.134993+00:00",
+   "seconds": 2.9299216249928577,
+   "input_tokens": 2904,
+   "cached_input_tokens": 2582,
+   "output_tokens": 352,
+   "cost_usd": 0.00023402
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-17T13:57:24.131269+00:00",
+   "seconds": 4.140797208005097,
+   "input_tokens": 2989,
+   "cached_input_tokens": 2901,
+   "output_tokens": 543,
+   "cost_usd": 0.00030931
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-17T13:57:28.576326+00:00",
+   "seconds": 0.9457813749904744,
+   "input_tokens": 3230,
+   "cached_input_tokens": 2986,
+   "output_tokens": 20,
+   "cost_usd": 6.426000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-17T13:57:29.523913+00:00",
+   "seconds": 0.9173366670001997,
+   "input_tokens": 436,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.81e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-17T13:57:30.443056+00:00",
+   "seconds": 1.6053335839969805,
+   "input_tokens": 1247,
+   "cached_input_tokens": 0,
+   "output_tokens": 159,
+   "cost_usd": 0.00020419999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-17T13:57:32.080108+00:00",
+   "seconds": 1.6060775420046411,
+   "input_tokens": 1897,
+   "cached_input_tokens": 1244,
+   "output_tokens": 139,
+   "cost_usd": 0.00014724
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-17T13:57:33.701903+00:00",
+   "seconds": 2.8155234580044635,
+   "input_tokens": 2203,
+   "cached_input_tokens": 1894,
+   "output_tokens": 345,
+   "cost_usd": 0.00022234000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-17T13:57:36.530423+00:00",
+   "seconds": 1.1398142090038164,
+   "input_tokens": 2367,
+   "cached_input_tokens": 2200,
+   "output_tokens": 87,
+   "cost_usd": 8.22e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-17T13:57:37.793941+00:00",
+   "seconds": 2.9399834999931045,
+   "input_tokens": 2831,
+   "cached_input_tokens": 2364,
+   "output_tokens": 370,
+   "cost_usd": 0.00025534
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-17T13:57:40.771698+00:00",
+   "seconds": 3.1623157499998342,
+   "input_tokens": 3414,
+   "cached_input_tokens": 2828,
+   "output_tokens": 400,
+   "cost_usd": 0.00028688
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-17T13:57:43.936362+00:00",
+   "seconds": 0.7681467919901479,
+   "input_tokens": 423,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.6800000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-17T13:57:44.705614+00:00",
+   "seconds": 1.4719635419896804,
+   "input_tokens": 1234,
+   "cached_input_tokens": 0,
+   "output_tokens": 120,
+   "cost_usd": 0.0001834
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-17T13:57:46.217843+00:00",
+   "seconds": 3.415052625001408,
+   "input_tokens": 1938,
+   "cached_input_tokens": 1231,
+   "output_tokens": 427,
+   "cost_usd": 0.00029651
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-17T13:57:49.648531+00:00",
+   "seconds": 3.09625070898619,
+   "input_tokens": 2243,
+   "cached_input_tokens": 1935,
+   "output_tokens": 392,
+   "cost_usd": 0.00024615
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-17T13:57:52.746536+00:00",
+   "seconds": 3.7752634580101585,
+   "input_tokens": 2897,
+   "cached_input_tokens": 2240,
+   "output_tokens": 549,
+   "cost_usd": 0.00036260000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-17T13:57:56.551128+00:00",
+   "seconds": 1.6813384999986738,
+   "input_tokens": 3164,
+   "cached_input_tokens": 2894,
+   "output_tokens": 200,
+   "cost_usd": 0.00015594
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-17T13:57:58.297974+00:00",
+   "seconds": 2.9769073750067037,
+   "input_tokens": 3861,
+   "cached_input_tokens": 3161,
+   "output_tokens": 409,
+   "cost_usd": 0.00030611
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-17T13:58:01.311498+00:00",
+   "seconds": 7.035240083001554,
+   "input_tokens": 4034,
+   "cached_input_tokens": 3858,
+   "output_tokens": 929,
+   "cost_usd": 0.0005206799999999999
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-17T13:58:08.349083+00:00",
+   "seconds": 0.9233565830072621,
+   "input_tokens": 431,
+   "cached_input_tokens": 0,
+   "output_tokens": 37,
+   "cost_usd": 6.16e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-17T13:58:09.274295+00:00",
+   "seconds": 1.788765749995946,
+   "input_tokens": 1234,
+   "cached_input_tokens": 0,
+   "output_tokens": 155,
+   "cost_usd": 0.0002009
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-17T13:58:11.093221+00:00",
+   "seconds": 1.8497254169924418,
+   "input_tokens": 2138,
+   "cached_input_tokens": 1231,
+   "output_tokens": 157,
+   "cost_usd": 0.00018151
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-17T13:58:12.951649+00:00",
+   "seconds": 2.5327493340009823,
+   "input_tokens": 2235,
+   "cached_input_tokens": 2135,
+   "output_tokens": 295,
+   "cost_usd": 0.00017884999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-17T13:58:15.486481+00:00",
+   "seconds": 0.8774696670006961,
+   "input_tokens": 429,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.7400000000000006e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-17T13:58:16.366383+00:00",
+   "seconds": 1.4615855410083896,
+   "input_tokens": 1240,
+   "cached_input_tokens": 0,
+   "output_tokens": 151,
+   "cost_usd": 0.0001995
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-17T13:58:17.859601+00:00",
+   "seconds": 1.6825215830031084,
+   "input_tokens": 1473,
+   "cached_input_tokens": 1237,
+   "output_tokens": 179,
+   "cost_usd": 0.00012547
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-17T13:58:19.927557+00:00",
+   "seconds": 1.0660156250087311,
+   "input_tokens": 1638,
+   "cached_input_tokens": 1470,
+   "output_tokens": 65,
+   "cost_usd": 6.4e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-17T13:58:20.995639+00:00",
+   "seconds": 1.0217981250025332,
+   "input_tokens": 437,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 6.02e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-17T13:58:22.020180+00:00",
+   "seconds": 1.8417166669969447,
+   "input_tokens": 1253,
+   "cached_input_tokens": 0,
+   "output_tokens": 112,
+   "cost_usd": 0.00018130000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-17T13:58:23.905456+00:00",
+   "seconds": 1.0015307080029743,
+   "input_tokens": 1964,
+   "cached_input_tokens": 1250,
+   "output_tokens": 59,
+   "cost_usd": 0.0001134
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-17T13:58:24.929291+00:00",
+   "seconds": 1.4942925829964224,
+   "input_tokens": 2271,
+   "cached_input_tokens": 1961,
+   "output_tokens": 105,
+   "cost_usd": 0.00010311
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-17T13:58:26.441267+00:00",
+   "seconds": 1.2491795829992043,
+   "input_tokens": 2391,
+   "cached_input_tokens": 2268,
+   "output_tokens": 97,
+   "cost_usd": 8.348000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-17T13:58:27.801064+00:00",
+   "seconds": 1.8742067919956753,
+   "input_tokens": 2735,
+   "cached_input_tokens": 2388,
+   "output_tokens": 226,
+   "cost_usd": 0.00017157999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-17T13:58:29.728134+00:00",
+   "seconds": 0.6721687090030173,
+   "input_tokens": 3044,
+   "cached_input_tokens": 2732,
+   "output_tokens": 18,
+   "cost_usd": 6.752e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-17T13:58:30.401735+00:00",
+   "seconds": 1.1143000419979217,
+   "input_tokens": 420,
+   "cached_input_tokens": 0,
+   "output_tokens": 56,
+   "cost_usd": 7e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-17T13:58:31.517301+00:00",
+   "seconds": 1.5595380000013392,
+   "input_tokens": 1236,
+   "cached_input_tokens": 0,
+   "output_tokens": 158,
+   "cost_usd": 0.00020260000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-17T13:58:33.116928+00:00",
+   "seconds": 1.5022312920045806,
+   "input_tokens": 2079,
+   "cached_input_tokens": 1233,
+   "output_tokens": 152,
+   "cost_usd": 0.00017293
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-17T13:58:35.000971+00:00",
+   "seconds": 2.1681969999917783,
+   "input_tokens": 2234,
+   "cached_input_tokens": 2076,
+   "output_tokens": 246,
+   "cost_usd": 0.00015956
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-17T13:58:37.203513+00:00",
+   "seconds": 0.6376960409979802,
+   "input_tokens": 2382,
+   "cached_input_tokens": 2231,
+   "output_tokens": 20,
+   "cost_usd": 4.7409999999999995e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-17T13:58:37.842864+00:00",
+   "seconds": 0.8659371249959804,
+   "input_tokens": 433,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.78e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-17T13:58:38.710599+00:00",
+   "seconds": 1.389715499986778,
+   "input_tokens": 1244,
+   "cached_input_tokens": 0,
+   "output_tokens": 143,
+   "cost_usd": 0.00019590000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-17T13:58:40.138737+00:00",
+   "seconds": 2.5626785839995136,
+   "input_tokens": 1949,
+   "cached_input_tokens": 1241,
+   "output_tokens": 325,
+   "cost_usd": 0.00024571
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-17T13:58:42.719760+00:00",
+   "seconds": 3.361553583003115,
+   "input_tokens": 2183,
+   "cached_input_tokens": 1946,
+   "output_tokens": 447,
+   "cost_usd": 0.00026666
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-17T13:58:46.082327+00:00",
+   "seconds": 0.837498124994454,
+   "input_tokens": 431,
+   "cached_input_tokens": 0,
+   "output_tokens": 54,
+   "cost_usd": 7.01e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-17T13:58:46.921953+00:00",
+   "seconds": 1.5663992920017336,
+   "input_tokens": 1247,
+   "cached_input_tokens": 0,
+   "output_tokens": 129,
+   "cost_usd": 0.0001892
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-17T13:58:48.502994+00:00",
+   "seconds": 1.4402431249909569,
+   "input_tokens": 1566,
+   "cached_input_tokens": 1244,
+   "output_tokens": 150,
+   "cost_usd": 0.00011964
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-17T13:58:50.202046+00:00",
+   "seconds": 1.5327989579964196,
+   "input_tokens": 2440,
+   "cached_input_tokens": 1563,
+   "output_tokens": 165,
+   "cost_usd": 0.00018582999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-17T13:59:01.736008+00:00",
+   "seconds": 2.2396184999961406,
+   "input_tokens": 2560,
+   "cached_input_tokens": 2437,
+   "output_tokens": 122,
+   "cost_usd": 9.767e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-17T13:59:04.001609+00:00",
+   "seconds": 2.1626238339958945,
+   "input_tokens": 2622,
+   "cached_input_tokens": 2557,
+   "output_tokens": 219,
+   "cost_usd": 0.00014157
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-17T13:59:06.211377+00:00",
+   "seconds": 0.8481038329919102,
+   "input_tokens": 2723,
+   "cached_input_tokens": 2619,
+   "output_tokens": 5,
+   "cost_usd": 3.909e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-17T13:59:07.060904+00:00",
+   "seconds": 0.7998233749967767,
+   "input_tokens": 2742,
+   "cached_input_tokens": 2720,
+   "output_tokens": 17,
+   "cost_usd": 3.79e-05
+  }
+ ],
+ "cost_usd": {
+  "session": 0.03663308,
+  "background": 0
+ },
+ "benchmark": "database_exploration",
+ "model_alias": "luna",
+ "seed": 3,
+ "status": "complete",
+ "score": 0.2316675,
+ "accuracy": 0.325
+}
