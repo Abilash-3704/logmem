@@ -1,0 +1,6317 @@
+{
+ "artifact_type": "logmem_run",
+ "format_version": 1,
+ "memory_setup": "no-memory",
+ "model": "gpt-6-luna",
+ "code_commit": "75f19f0a4bb1acc9d28d30214a81a34f129d5f89",
+ "result_cap_chars": 50000,
+ "questions": [
+  {
+   "number": 1,
+   "first_step_seconds": 0.9435652500251308,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00060136,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9435652500251308,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9420791249722242
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.7548985409957822,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.752934499992989
+      }
+     ],
+     "sql": "SELECT raceId, year, round, name FROM races WHERE raceId=20;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.7193702920048963,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7170886250096373
+      }
+     ],
+     "sql": "SELECT d.driverRef, q.position, q.q1, q.q2, q.q3 FROM qualifying q JOIN drivers d ON d.driverId=q.driverId WHERE q.raceId=20 ORDER BY q.position;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.1614010840130504,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.159414208988892
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 2,
+   "first_step_seconds": 1.0914460839994717,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00050891,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0914460839994717,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.08919766600593
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.605016333021922,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.6032168329984415
+      }
+     ],
+     "sql": "SELECT r.raceId,r.year,r.round,r.name, q.q2,d.surname FROM races r JOIN qualifying q ON r.raceId=q.raceId JOIN drivers d ON d.driverId=q.driverId WHERE r.raceId=19 AND q.q2 IS NOT NULL ORDER BY q.q2 LIMIT 10;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.9377053750213236,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9355372080171946
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 3,
+   "first_step_seconds": 1.0273194159963168,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00040982,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0273194159963168,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0248282910033595
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8280438749934547,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8264699579740409
+      }
+     ],
+     "sql": "SELECT DISTINCT c.name AS circuit, r.name AS race FROM circuits c JOIN races r USING (circuitId) WHERE c.country='Germany' ORDER BY r.year;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.6105958340049256,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6085659170057625
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 4,
+   "first_step_seconds": 1.0494477909815032,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0002458,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0494477909815032,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0474257089954335
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.9482674579776358,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9465566250146367
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 5,
+   "first_step_seconds": 0.9107848329877015,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00033418,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9107848329877015,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9084632500016596
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3693041669903323,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3673542920150794
+      }
+     ],
+     "sql": "SELECT name, location, country, lat, lng FROM circuits WHERE name LIKE '%Abu Dhabi%' OR location LIKE '%Abu Dhabi%' OR circuitRef LIKE '%abu%';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.9786901250190567,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9766270830004942
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 6,
+   "first_step_seconds": 1.0197823749913368,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00035515,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0197823749913368,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0176284170011058
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2376167080074083,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2353480420133565
+      }
+     ],
+     "sql": "SELECT d.forename, d.surname, q.raceId, q.q1, q.position FROM qualifying q JOIN drivers d ON d.driverId=q.driverId WHERE q.raceId=354 AND d.forename='Bruno' AND d.surname='Senna'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.1721959580027033,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1706706670229323
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 7,
+   "first_step_seconds": 0.8795462500129361,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00058918,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8795462500129361,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.87723625000217
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6219905839825515,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6197225409850944
+      }
+     ],
+     "sql": "SELECT q.number, q.q3, d.forename, d.surname FROM qualifying q JOIN drivers d ON d.driverId=q.driverId WHERE q.raceId=903 AND q.q3='0:01:54'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0874920000205748,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0851672920107376
+      }
+     ],
+     "sql": "SELECT q.number,q.q1,q.q2,q.q3,d.forename,d.surname FROM qualifying q JOIN drivers d ON d.driverId=q.driverId WHERE q.raceId=903"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.5775016249972396,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.575995333987521
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 8,
+   "first_step_seconds": 0.8216046669986099,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00049126,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8216046669986099,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8200547079904936
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9131216249952558,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9109193749900442
+      }
+     ],
+     "sql": "SELECT s.status, COUNT(*) AS n FROM races r JOIN results x ON x.raceId=r.raceId JOIN status s ON s.statusId=x.statusId WHERE r.year=2007 AND r.name LIKE '%Bahrain%' GROUP BY s.status ORDER BY n DESC;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.411123541998677,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.409417957998812
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 9,
+   "first_step_seconds": 0.991151833004551,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.0006576800000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.991151833004551,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9891513750189915
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.558747292001499,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.5568219170090742
+      }
+     ],
+     "sql": "SELECT r.raceId,r.year,r.name,d.forename,d.surname,d.dob,s.status,res.position,res.positionText,res.positionOrder,res.laps FROM results res JOIN races r ON r.raceId=res.raceId JOIN drivers d ON d.driverId=res.driverId JOIN status s ON s.statusId=res.statusId WHERE r.raceId=592 ORDER BY res.positionOrder;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.4574945000058506,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.4552122080058325
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 10,
+   "first_step_seconds": 0.8555211669881828,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0003015,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8555211669881828,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8533121250220574
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.6988784580025822,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.697037083999021
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 11,
+   "first_step_seconds": 0.8799356250092387,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.0003176,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8799356250092387,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8777164170169272
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9975783340050839,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.995397958002286
+      }
+     ],
+     "sql": "SELECT name, location, country, lat, lng FROM circuits WHERE name LIKE '%Malaysian%' OR location LIKE '%Sepang%' OR country='Malaysia';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.1870714590186253,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1855557909875643
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 12,
+   "first_step_seconds": 0.7707591670041438,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.0004907,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7707591670041438,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.768569000007119
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.7832219999982044,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7809473749948665
+      }
+     ],
+     "sql": "SELECT raceId, year, round, name FROM races WHERE raceId=9 OR round=9 ORDER BY raceId LIMIT 30;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.8962872920092195,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.893760167004075
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 13,
+   "first_step_seconds": 0.968842832982773,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.0007326100000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.968842832982773,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9664986249990761
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.0068261249980424,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.0044432079885155
+      }
+     ],
+     "sql": "SELECT r.raceId, r.year, r.name, q.q3, d.code, d.forename, d.surname FROM qualifying q JOIN races r ON q.raceId=r.raceId JOIN drivers d ON d.driverId=q.driverId WHERE r.raceId=45 AND q.q3 LIKE '%01:33%';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.4748393330082763,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4725062919897027
+      }
+     ],
+     "sql": "SELECT r.raceId,r.year,r.name,q.position,q.q1,q.q2,q.q3,d.code,d.forename,d.surname FROM qualifying q JOIN races r ON r.raceId=q.raceId JOIN drivers d ON d.driverId=q.driverId WHERE r.raceId=45 LIMIT 50;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.9256300420092884,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.9232373329869006
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8,
+   "correct": true
+  },
+  {
+   "number": 14,
+   "first_step_seconds": 0.8937245830020402,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0002641,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8937245830020402,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8913789170037489
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.0509471249824855,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.048671958007617
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 15,
+   "first_step_seconds": 0.9589869999908842,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00069248,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9589869999908842,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9569160419923719
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9802696660044603,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9781409589922987
+      }
+     ],
+     "sql": "SELECT d.forename, d.surname, d.dob, r.position, r.positionText, s.status FROM results r JOIN drivers d ON r.driverId=d.driverId JOIN status s ON r.statusId=s.statusId WHERE r.raceId=872 ORDER BY r.positionOrder"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.364580875000684,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.3623540840053465
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 16,
+   "first_step_seconds": 1.0165480420109816,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00041266,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0165480420109816,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0143373330065515
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6377118749951478,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.635389542003395
+      }
+     ],
+     "sql": "SELECT d.forename, d.surname, d.nationality, r.fastestLapSpeed, r.rank, ra.year, ra.name FROM results r JOIN drivers d USING(driverId) JOIN races ra USING(raceId) WHERE r.fastestLapSpeed IS NOT NULL ORDER BY CAST(r.fastestLapSpeed AS REAL) DESC LIMIT 10;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.3252335419820156,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3230086670082528
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 17,
+   "first_step_seconds": 0.9058806670072954,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00058443,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9058806670072954,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9041469999938272
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.1619344580103643,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.1598560409911443
+      }
+     ],
+     "sql": "SELECT r.raceId,r.year,r.round,r.name,d.forename,d.surname,res.fastestLapSpeed,res.fastestLapTime,res.rank FROM races r JOIN results res ON res.raceId=r.raceId JOIN drivers d ON d.driverId=res.driverId WHERE (d.forename='Paul' AND d.surname='di Resta') AND r.raceId IN (853,854) ORDER BY r.raceId;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.0653012080001645,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.063934459001757
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 18,
+   "first_step_seconds": 1.0174898340192158,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.0008953499999999999,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0174898340192158,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0143859999952838
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.832060041022487,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.830388333008159
+      }
+     ],
+     "sql": "SELECT r.raceId,r.name,r.date, COUNT(*) participants, GROUP_CONCAT(DISTINCT s.status) statuses FROM races r JOIN results x ON x.raceId=r.raceId JOIN status s ON s.statusId=x.statusId WHERE r.date='1983-07-16' GROUP BY r.raceId;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.7290411250141915,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7269582500157412
+      }
+     ],
+     "sql": "SELECT s.status, COUNT(*) n FROM results x JOIN status s ON s.statusId=x.statusId WHERE x.raceId=460 GROUP BY s.status ORDER BY n DESC;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 6.698399209009949,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 6.696383458998753
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 19,
+   "first_step_seconds": 0.9040571660152636,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00045667,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9040571660152636,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9021373750001658
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.702518375008367,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7003112079983111
+      }
+     ],
+     "sql": "SELECT MIN(year) AS min_year, MIN(date) AS min_date, COUNT(*) AS n FROM races;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.6016863329859916,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.6001506249886006
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 20,
+   "first_step_seconds": 0.979731166997226,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00031910000000000006,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.979731166997226,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9775234159897082
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.8943512919940986,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.892072292015655
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 21,
+   "first_step_seconds": 1.1432728329964448,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00041747,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1432728329964448,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1423983330023475
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.549782584013883,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.54828204200021
+      }
+     ],
+     "sql": "SELECT lt.milliseconds, lt.time, d.forename, d.surname, r.name AS race, r.year FROM lapTimes lt JOIN drivers d ON d.driverId=lt.driverId JOIN races r ON r.raceId=lt.raceId WHERE lt.milliseconds=(SELECT MIN(milliseconds) FROM lapTimes)"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.8532732499879785,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8511296669894364
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 22,
+   "first_step_seconds": 0.9456464590039104,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00034146,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9456464590039104,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9434883329959121
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3313837500172667,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3290316250058822
+      }
+     ],
+     "sql": "SELECT r.raceId, d.driverId FROM races r JOIN lapTimes l ON l.raceId=r.raceId JOIN drivers d ON d.driverId=l.driverId WHERE r.year=2009 AND r.name LIKE '%Malaysian%' AND d.forename='Lewis' AND d.surname='Hamilton' LIMIT 5;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.2237470420077443,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.221460875007324
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 23,
+   "first_step_seconds": 0.9634652499807999,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00054562,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9634652499807999,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9613599159929436
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.2507002080092207,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.2489523330004886
+      }
+     ],
+     "sql": "SELECT d.driverId,d.forename,d.surname,MIN(r.year),MAX(r.year),COUNT(*) starts, SUM(CASE WHEN res.positionOrder=1 THEN 1 ELSE 0 END) wins, SUM(CASE WHEN res.positionOrder<>1 THEN 1 ELSE 0 END) not_wins FROM drivers d JOIN results res ON res.driverId=d.driverId JOIN races r ON r.raceId=res.raceId WHERE d.surname='Hamilton' AND r.year>=2010 GROUP BY d.driverId;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.7559473750006873,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.7543549590045586
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 24,
+   "first_step_seconds": 0.947089291003067,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00059479,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.947089291003067,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.944875042012427
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.2647142090136185,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.2632577500189655
+      }
+     ],
+     "sql": "SELECT d.driverId, d.forename || ' ' || d.surname AS driver, d.nationality, COUNT(*) AS wins, MAX(r.points) AS max_result_points, (SELECT MAX(ds.points) FROM driverStandings ds WHERE ds.driverId=d.driverId) AS max_standings_points FROM results r JOIN drivers d USING(driverId) WHERE r.position=1 GROUP BY d.driverId ORDER BY wins DESC LIMIT 10"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.685247832996538,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.68366820900701
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 25,
+   "first_step_seconds": 0.8423464999941643,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00058781,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8423464999941643,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8401408750214614
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6104677080002148,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.609604124998441
+      }
+     ],
+     "sql": "SELECT forename, surname, dob, nationality FROM drivers WHERE nationality LIKE '%Japanese%' ORDER BY dob DESC LIMIT 20;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.227163458999712,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.22514733299613
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 26,
+   "first_step_seconds": 0.8896450840111356,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0002789,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8896450840111356,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.887295249995077
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.458351290988503,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4563635000085924
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 27,
+   "first_step_seconds": 0.8951707080123015,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.00101779,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8951707080123015,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8928148750273976
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9713712919910904,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9689918340009172
+      }
+     ],
+     "sql": "SELECT r.year, r.name, res.number, res.grid, res.positionText FROM drivers d JOIN results res ON d.driverId=res.driverId JOIN races r ON r.raceId=res.raceId WHERE d.forename='Alex' AND d.surname='Yoong' AND res.number < 20 ORDER BY r.year, r.round;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8328641249972861,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8306863339967094
+      }
+     ],
+     "sql": "SELECT driverId, forename, surname, driverRef FROM drivers WHERE forename LIKE '%Alex%' OR surname LIKE '%Yoong%';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.071575292007765,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.069288749975385
+      }
+     ],
+     "sql": "SELECT r.year, r.name, r.round, r.circuitId, res.number, res.grid, res.positionText FROM drivers d JOIN results res ON d.driverId=res.driverId JOIN races r ON r.raceId=res.raceId WHERE d.driverRef='yoong' ORDER BY r.year,r.round;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.272059708018787,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 5.269707457977347
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 28,
+   "first_step_seconds": 0.8897349999751896,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.0006506400000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8897349999751896,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8874629999918398
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.043911541986745,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.0414138750056736
+      }
+     ],
+     "sql": "SELECT r.year, r.name, res.fastestLapTime, res.fastestLap, res.rank FROM results res JOIN drivers d ON d.driverId=res.driverId JOIN races r ON r.raceId=res.raceId WHERE d.forename='Michael' AND d.surname='Schumacher' AND res.fastestLapTime IS NOT NULL ORDER BY res.rank, r.year;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.7109392909915186,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.7087178330111783
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 29,
+   "first_step_seconds": 0.7654744999890681,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 5,
+   "cost_usd": {
+    "session": 0.00119432,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.7654744999890681,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.763386917009484
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5522387079836335,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.549997207999695
+      }
+     ],
+     "sql": "SELECT d.forename, d.surname, r.year, r.name, r.date, res.points, res.position, res.positionText FROM drivers d JOIN results res ON res.driverId=d.driverId JOIN races r ON r.raceId=res.raceId WHERE d.forename='Lewis' AND d.surname='Hamilton' ORDER BY r.date, r.raceId LIMIT 5;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.6400327919982374,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.6378230410045944
+      }
+     ],
+     "sql": "SELECT r.raceId,r.round,r.name,r.date, d.driverId, res.points FROM races r LEFT JOIN results res ON res.raceId=r.raceId AND res.driverId=(SELECT driverId FROM drivers WHERE driverRef='hamilton') WHERE r.year=2007 ORDER BY r.round;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.5037275420036167,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.501336999994237
+      }
+     ],
+     "sql": "SELECT driverId, driverRef FROM drivers WHERE forename='Lewis' AND surname='Hamilton';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.693069833010668,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6907888329878915
+      }
+     ],
+     "sql": "SELECT r.raceId,r.round,r.name,r.date,res.points,res.position,res.positionText FROM races r LEFT JOIN results res ON res.raceId=r.raceId AND res.driverId=1 WHERE r.year=2007 ORDER BY r.round;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.478280417009955,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 5.4775415410113055
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 30,
+   "first_step_seconds": 1.0445522500085644,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00040057,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0445522500085644,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0424906660045963
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5119230830168817,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5095610420103185
+      }
+     ],
+     "sql": "SELECT r.name, COUNT(*) AS total, SUM(CASE WHEN c.country='Germany' THEN 1 ELSE 0 END) AS germany FROM races r JOIN circuits c ON c.circuitId=r.circuitId WHERE r.name LIKE '%European Grand Prix%' GROUP BY r.name;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.7418887079984415,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7395217499870341
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 31,
+   "first_step_seconds": 0.8050941670080647,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0002645,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8050941670080647,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8033171659917571
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.2792155839852057,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.277077917009592
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 32,
+   "first_step_seconds": 0.9035900830058381,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00029810000000000004,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9035900830058381,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9012490410241298
+      }
+     ],
+     "sql": "SELECT name FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0443780000205152,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0420711659826338
+      }
+     ],
+     "sql": "PRAGMA table_info(circuits);"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9516363749862649,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9493178749980871
+      }
+     ],
+     "sql": "SELECT circuitRef FROM circuits WHERE name = 'Marina Bay Street Circuit';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.8297677919908892,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8275023750029504
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8,
+   "correct": true
+  },
+  {
+   "number": 33,
+   "first_step_seconds": 0.9786262910056394,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00035456,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9786262910056394,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9765795420098584
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.0419255000015255,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.0396905840025283
+      }
+     ],
+     "sql": "SELECT forename, surname, dob, nationality FROM drivers WHERE dob IS NOT NULL ORDER BY dob ASC LIMIT 5;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.470379917009268,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4685517920006532
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 34,
+   "first_step_seconds": 0.8861409999954049,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0002649,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8861409999954049,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8841606670175679
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.2304466250061523,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2283562920056283
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 35,
+   "first_step_seconds": 1.0598853749979753,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.00102932,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0598853749979753,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0575156249979045
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' AND name LIKE '%race%' OR name LIKE '%result%' "
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.3663830409932416,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.3640160000068136
+      }
+     ],
+     "sql": "SELECT d.driverId, d.forename, d.surname FROM drivers d WHERE d.forename='Lewis' AND d.surname='Hamilton'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.576702291989932,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.5743066249997355
+      }
+     ],
+     "sql": "SELECT r.name, r.year, x.position, x.positionOrder, x.rank FROM results x JOIN races r ON x.raceId=r.raceId WHERE x.driverId=1 ORDER BY x.rank DESC LIMIT 10"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.02158208299079,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.0192774159950204
+      }
+     ],
+     "sql": "SELECT MAX(rank) FROM results WHERE driverId=1"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.761111375002656,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.758753207977861
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 36,
+   "first_step_seconds": 0.9302822919853497,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00036626,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9302822919853497,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9277051660174038
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.3863944170007017,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.384063540986972
+      }
+     ],
+     "sql": "SELECT r.fastestLapSpeed FROM results r JOIN races g ON g.raceId=r.raceId WHERE g.year=2009 AND g.name LIKE '%Spanish%' ORDER BY CAST(r.fastestLapSpeed AS REAL) DESC LIMIT 10"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.3928836249979213,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3907773749961052
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 37,
+   "first_step_seconds": 0.9748415420181118,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00037697,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9748415420181118,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9725920000055339
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6379076669982169,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6357978339947294
+      }
+     ],
+     "sql": "SELECT r.name, r.year, d.forename, d.surname, res.position, res.positionText, res.positionOrder FROM races r JOIN results res ON r.raceId=res.raceId JOIN drivers d ON d.driverId=res.driverId WHERE r.year=2008 AND r.name LIKE '%Chinese%' AND d.forename='Lewis' AND d.surname='Hamilton';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.269513791979989,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2673540840041824
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 38,
+   "first_step_seconds": 1.0362785000179429,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 7,
+   "cost_usd": {
+    "session": 0.0016924000000000002,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0362785000179429,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0341303749883082
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.449695834016893,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4474845420045312
+      }
+     ],
+     "sql": "SELECT raceId, year, name FROM races WHERE year=2008 AND lower(name) LIKE '%grand prix%'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.698314625013154,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6959087919967715
+      }
+     ],
+     "sql": "SELECT raceId,year,name FROM races WHERE year=2008 ORDER BY round"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5644887919770554,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5621457920060493
+      }
+     ],
+     "sql": "SELECT raceId,year,round,name FROM races WHERE year=2008 OR name LIKE '%Australian%' ORDER BY year,round"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.4035428329952992,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.401709916011896
+      }
+     ],
+     "sql": "SELECT r.raceId,r.year,r.round,r.name,d.forename,d.surname,res.position,res.positionOrder,res.time FROM races r JOIN results res USING(raceId) JOIN drivers d USING(driverId) WHERE r.year=2008 AND r.round=1 ORDER BY res.positionOrder"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.2621452500170562,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.2598536660079844
+      }
+     ],
+     "sql": "SELECT raceId,year,round,name,date FROM races WHERE raceId BETWEEN 1 AND 25 ORDER BY raceId"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.449226042022929,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.446973834012169
+      }
+     ],
+     "sql": "SELECT r.name,d.forename,d.surname,res.position,res.positionOrder,res.time FROM races r JOIN results res USING(raceId) JOIN drivers d USING(driverId) WHERE r.year=2008 AND r.name LIKE '%Chinese%' ORDER BY res.positionOrder LIMIT 5"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 6.298432415991556,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 6.2961483749968465
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 39,
+   "first_step_seconds": 0.950558667012956,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00100133,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.950558667012956,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9481650829839054
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8037113750178833,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8013879590143915
+      }
+     ],
+     "sql": "SELECT r.raceId, r.year, r.name, COUNT(*) AS n, SUM(CASE WHEN s.status='Finished' THEN 1 ELSE 0 END) AS finished FROM races r JOIN results x ON x.raceId=r.raceId JOIN status s ON s.statusId=x.statusId WHERE r.year=2008 AND r.name LIKE '%Chinese%' GROUP BY r.raceId;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.96920812499593,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.9666862090234645
+      }
+     ],
+     "sql": "SELECT s.status, COUNT(*) n FROM results x JOIN status s ON s.statusId=x.statusId WHERE x.raceId=34 GROUP BY s.status;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.71446245801053,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 5.713034083019011
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 40,
+   "first_step_seconds": 0.9288988749904092,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 8,
+   "cost_usd": {
+    "session": 0.00328806,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9288988749904092,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9268972080026288
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.4562602909863926,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.4539467089925893
+      }
+     ],
+     "sql": "SELECT r.raceId, r.year, r.name, d.forename||' '||d.surname AS driver, x.position, x.positionOrder, x.laps, x.time, x.milliseconds, s.status FROM races r JOIN results x ON x.raceId=r.raceId JOIN drivers d ON d.driverId=x.driverId JOIN status s ON s.statusId=x.statusId WHERE r.year=2008 AND r.name LIKE '%Australian%' ORDER BY x.positionOrder;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0027448749751784,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0005753330187872
+      }
+     ],
+     "sql": "SELECT raceId,year,name FROM races WHERE year=2008;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.438592582999263,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.43626329198014
+      }
+     ],
+     "sql": "SELECT raceId,year,name FROM races WHERE name LIKE '%Australian%';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.004088999994565,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.001523624989204
+      }
+     ],
+     "sql": "SELECT raceId,year,name FROM races WHERE raceId BETWEEN 1 AND 25 ORDER BY raceId;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.851219542004401,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.8489489589992445
+      }
+     ],
+     "sql": "SELECT x.raceId, COUNT(*) n, MIN(x.positionOrder) first_order, MAX(x.positionOrder) last_order FROM results x WHERE x.raceId BETWEEN 1 AND 40 GROUP BY x.raceId ORDER BY x.raceId;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2930933339812327,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2914647089783102
+      }
+     ],
+     "sql": "SELECT * FROM races WHERE raceId IN (1,18);"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.839468541991664,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.837642917002086
+      }
+     ],
+     "sql": "SELECT raceId,year,round,name FROM races WHERE year=2008 ORDER BY round;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 23.565220040996792,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 23.56260795900016
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 41,
+   "first_step_seconds": 1.0692214170121588,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0002707,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0692214170121588,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.067257624992635
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.3335727920057252,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.331552332994761
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 42,
+   "first_step_seconds": 0.9214617499965243,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00045887,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9214617499965243,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.919101707986556
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.4109872080152854,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.4085889589914586
+      }
+     ],
+     "sql": "SELECT c.nationality, MAX(cs.points) AS max_standings, (SELECT MAX(cr.points) FROM constructorResults cr JOIN constructors c2 ON c2.constructorId=cr.constructorId WHERE c2.nationality='British') AS max_race_points FROM constructors c JOIN constructorStandings cs ON c.constructorId=cs.constructorId WHERE c.nationality='British'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.7177529580076225,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.715438124985667
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 43,
+   "first_step_seconds": 0.9034530000062659,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.000297,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9034530000062659,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9010421659913845
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.6991204170044512,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6968455830065068
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 44,
+   "first_step_seconds": 1.2098396669898648,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00054903,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2098396669898648,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2074320410029031
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.543228291993728,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.540991625020979
+      }
+     ],
+     "sql": "SELECT c.constructorId,c.name,c.nationality, COUNT(*) AS races, SUM(CASE WHEN cr.points=0 THEN 1 ELSE 0 END) AS zero_point_races FROM constructors c JOIN constructorResults cr USING(constructorId) WHERE c.nationality='Japanese' GROUP BY c.constructorId HAVING zero_point_races=2"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.3807137919939123,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.378360208007507
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 45,
+   "first_step_seconds": 0.9112825419870205,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.0011499400000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9112825419870205,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9090720000094734
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.099443416984286,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.097140792000573
+      }
+     ],
+     "sql": "SELECT d.driverId,d.forename,d.surname,d.nationality, COUNT(*) starts, SUM(CASE WHEN s.status='Finished' OR s.status LIKE '+% Lap%' THEN 1 ELSE 0 END) finished, SUM(r.laps) laps, SUM(CASE WHEN r.position IS NOT NULL THEN 1 ELSE 0 END) classified FROM drivers d JOIN results r USING(driverId) JOIN races ra USING(raceId) JOIN status s USING(statusId) WHERE d.nationality='Japanese' AND ra.year BETWEEN 2007 AND 2009 GROUP BY d.driverId;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.1534885829896666,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.1511009160021786
+      }
+     ],
+     "sql": "SELECT ra.year,ra.name, r.laps,r.position,r.positionText,s.status,d.surname FROM results r JOIN races ra USING(raceId) JOIN drivers d USING(driverId) JOIN status s USING(statusId) WHERE d.nationality='Japanese' AND ra.year BETWEEN 2007 AND 2009 ORDER BY ra.year,ra.round,d.surname LIMIT 30;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 6.839852750010323,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 6.837408457999118
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 46,
+   "first_step_seconds": 0.8566473749815486,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00058767,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8566473749815486,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8542580409848597
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.914911458006827,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.912679000000935
+      }
+     ],
+     "sql": "SELECT r.year, COUNT(*) n, COUNT(res.milliseconds) ms_count, AVG(res.milliseconds)/1000.0 avg_secs FROM races r JOIN results res ON r.raceId=res.raceId WHERE r.year<1975 AND res.position=1 GROUP BY r.year ORDER BY r.year LIMIT 50"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.1669271659920923,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.165276832995005
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 47,
+   "first_step_seconds": 0.9207729170157108,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00074385,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9207729170157108,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9186502920056228
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.9187180000008084,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.91804858398973
+      }
+     ],
+     "sql": "SELECT r.name, d.forename, d.surname, res.position, res.fastestLap, res.fastestLapTime FROM results res JOIN races r ON r.raceId=res.raceId JOIN drivers d ON d.driverId=res.driverId WHERE r.year=2009 AND d.forename='Jenson' AND d.surname='Button' ORDER BY r.round;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.278393416985637,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.275040792010259
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 48,
+   "first_step_seconds": 0.9377544590097386,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0003223,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9377544590097386,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.934682207996957
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.1390216659929138,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.1366504580073524
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 49,
+   "first_step_seconds": 0.9598112919775303,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00092937,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9598112919775303,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9580897499981802
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.363363000011304,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.361343875003513
+      }
+     ],
+     "sql": "SELECT COUNT(*) lap_rows, COUNT(DISTINCT lt.driverId) drivers, COUNT(DISTINCT lt.raceId) races, MIN(lt.lap), MAX(lt.lap), COUNT(DISTINCT CASE WHEN d.dob < '1985-01-01' THEN lt.driverId END) pre1985_drivers, COUNT(DISTINCT CASE WHEN d.dob < '1985-01-01' AND lt.lap > 50 THEN lt.driverId END) pre1985_over50_drivers FROM lapTimes lt JOIN races r ON r.raceId=lt.raceId JOIN drivers d ON d.driverId=lt.driverId WHERE r.year BETWEEN 2000 AND 2005"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.657468667021021,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 5.655778875021497
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 50,
+   "first_step_seconds": 1.056630958977621,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0003495,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.056630958977621,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0549604580155574
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.4875193329935428,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.485357165976893
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 51,
+   "first_step_seconds": 1.518993625009898,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0002716,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.518993625009898,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5169604999828152
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.3750711659959052,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3733264159818646
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 52,
+   "first_step_seconds": 1.099200666998513,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00052948,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.099200666998513,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.098545374989044
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.914718082989566,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.912507208995521
+      }
+     ],
+     "sql": "SELECT code, forename, surname, dob, nationality FROM drivers WHERE dob IS NOT NULL ORDER BY dob DESC LIMIT 3"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.629140083998209,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.627765040990198
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 53,
+   "first_step_seconds": 0.8520732919860166,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00038799,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8520732919860166,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8498711249849293
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5546097909973469,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.552162000007229
+      }
+     ],
+     "sql": "SELECT driverRef, forename, surname, dob, nationality FROM drivers WHERE nationality='German' ORDER BY dob ASC LIMIT 10;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.3044145420135465,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.302611084014643
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 54,
+   "first_step_seconds": 1.1468309999909252,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00051795,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1468309999909252,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1451596670085564
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.6269100840145256,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.6254891249991488
+      }
+     ],
+     "sql": "SELECT d.driverId,d.code,d.dob,r.raceId,r.fastestLapTime,r.rank FROM drivers d JOIN results r ON d.driverId=r.driverId WHERE d.dob LIKE '1971%' AND r.rank=1 LIMIT 50;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.989005375013221,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9868432499933988
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 55,
+   "first_step_seconds": 1.0036242500063963,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00052877,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0036242500063963,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0015899580030236
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9048061670036986,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.90319404201
+      }
+     ],
+     "sql": "SELECT s.status, COUNT(*) n, MIN(r.raceId) minrace, MAX(r.raceId) maxrace FROM results x JOIN status s ON x.statusId=s.statusId JOIN races r ON r.raceId=x.raceId WHERE r.raceId BETWEEN 50 AND 100 GROUP BY s.status ORDER BY n DESC;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.8778714170039166,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8756636659963988
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 56,
+   "first_step_seconds": 1.2215105000068434,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00045835,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2215105000068434,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2192829999839887
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.5458962919947226,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5438300000096206
+      }
+     ],
+     "sql": "SELECT c.name AS circuit, c.location, c.lat, c.lng, COUNT(r.raceId) AS times_held FROM circuits c JOIN races r ON r.circuitId=c.circuitId WHERE c.country='Austria' GROUP BY c.circuitId ORDER BY times_held DESC, c.name"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.148620249994565,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.1463267499930225
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 57,
+   "first_step_seconds": 1.010791667009471,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00052004,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.010791667009471,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0085131250089034
+      }
+     ],
+     "sql": "SELECT name,sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6308799579855986,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6288131669862196
+      }
+     ],
+     "sql": "SELECT driverId,forename,surname,dob FROM drivers WHERE dob=(SELECT MAX(dob) FROM drivers);"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.335818499996094,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3337049999972805
+      }
+     ],
+     "sql": "SELECT r.year,r.name,r.date,r.time FROM qualifying q JOIN races r ON q.raceId=r.raceId WHERE q.driverId=840 ORDER BY r.date,r.year,r.round LIMIT 1;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.8015273330092896,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7991891670098994
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 58,
+   "first_step_seconds": 1.1506440000084694,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00045574000000000005,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1506440000084694,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1490537920035422
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.7380067920021247,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7367732499842532
+      }
+     ],
+     "sql": "SELECT d.driverId, d.forename, d.surname, d.dob, d.nationality, COUNT(p.milliseconds) n, AVG(p.milliseconds) avg_ms FROM drivers d JOIN pitStops p ON p.driverId=d.driverId WHERE d.nationality='German' AND d.dob BETWEEN '1980-01-01' AND '1985-12-31' GROUP BY d.driverId ORDER BY avg_ms LIMIT 10;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.8480812500056345,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.846467750001466
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 59,
+   "first_step_seconds": 1.049327832995914,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00035948,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.049327832995914,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0471388330042828
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0921911250043195,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0894599170133006
+      }
+     ],
+     "sql": "SELECT r.year,r.name,d.forename,d.surname,res.position,res.time,res.milliseconds FROM races r JOIN results res USING(raceId) JOIN drivers d USING(driverId) WHERE r.year=2008 AND r.name LIKE '%Canadian%' AND res.positionOrder=1"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.3062342500197701,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3040866249939427
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 60,
+   "first_step_seconds": 0.867146957985824,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00030879999999999997,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.867146957985824,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8648254170257133
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.802143332984997,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7998670840170234
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 61,
+   "first_step_seconds": 0.8177339579851832,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.00064545,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8177339579851832,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8155805830028839
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8451902919914573,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8432133339811116
+      }
+     ],
+     "sql": "SELECT c.name, c.nationality, SUM(cr.points) AS score FROM constructorResults cr JOIN races r ON r.raceId=cr.raceId JOIN circuits ci ON ci.circuitId=r.circuitId JOIN constructors c ON c.constructorId=cr.constructorId WHERE r.year BETWEEN 1980 AND 2010 AND ci.name='Monaco Grand Prix' GROUP BY c.constructorId ORDER BY score DESC LIMIT 10;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.531489832996158,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5290008750162087
+      }
+     ],
+     "sql": "SELECT r.year,r.name,ci.name FROM races r JOIN circuits ci ON ci.circuitId=r.circuitId WHERE r.year BETWEEN 1980 AND 2010 AND (r.name LIKE '%Monaco%' OR ci.name LIKE '%Monaco%') LIMIT 10;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.531995083001675,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.5295068330015056
+      }
+     ],
+     "sql": "SELECT c.name,c.nationality,SUM(cr.points) score FROM constructorResults cr JOIN races r USING(raceId) JOIN constructors c USING(constructorId) WHERE r.year BETWEEN 1980 AND 2010 AND r.name='Monaco Grand Prix' GROUP BY c.constructorId ORDER BY score DESC LIMIT 10;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.7198025830148254,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7174999580020085
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 62,
+   "first_step_seconds": 1.2074220420036,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00059079,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2074220420036,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2053099170152564
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.778999500005739,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.777880916983122
+      }
+     ],
+     "sql": "SELECT r.name, r.year, c.name AS circuit, q.position, d.forename, d.surname, q.q1, q.q2, q.q3 FROM qualifying q JOIN races r ON r.raceId=q.raceId JOIN circuits c ON c.circuitId=r.circuitId JOIN drivers d ON d.driverId=q.driverId WHERE r.year=2008 AND c.name LIKE '%Marina Bay%' AND q.position=1"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.986592583009042,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.9843487500038464
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 63,
+   "first_step_seconds": 0.8125802499998827,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.0005302,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8125802499998827,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8108647500048392
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table';"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.05075479199877,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.048636916006217
+      }
+     ],
+     "sql": "SELECT d.driverId,d.forename,d.surname,d.dob,d.nationality, MIN(r.date) AS first_date FROM drivers d LEFT JOIN results x ON x.driverId=d.driverId LEFT JOIN races r ON r.raceId=x.raceId WHERE d.dob IS NOT NULL GROUP BY d.driverId ORDER BY d.dob DESC LIMIT 10;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.4544903750065714,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.45223154098494
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 64,
+   "first_step_seconds": 0.8604642080026679,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00059514,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8604642080026679,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8583484170085285
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8437390830076765,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8414616250083782
+      }
+     ],
+     "sql": "SELECT s.status, COUNT(*) n FROM results r JOIN status s ON s.statusId=r.statusId JOIN races ra ON ra.raceId=r.raceId WHERE ra.name LIKE '%Canadian%' GROUP BY s.status ORDER BY n DESC"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9864539169939235,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9840437090024352
+      }
+     ],
+     "sql": "SELECT d.forename, d.surname, COUNT(*) AS accidents FROM results r JOIN status s ON s.statusId=r.statusId JOIN races ra ON ra.raceId=r.raceId JOIN drivers d ON d.driverId=r.driverId WHERE ra.name LIKE '%Canadian%' AND s.status='Accident' GROUP BY d.driverId ORDER BY accidents DESC LIMIT 10"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.436777708993759,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4350689589919057
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.8,
+   "correct": true
+  },
+  {
+   "number": 65,
+   "first_step_seconds": 0.8215203330037184,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00064346,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.8215203330037184,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.8195338330115192
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.291349959006766,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.288928207999561
+      }
+     ],
+     "sql": "SELECT d.forename, d.surname, lt.time, lt.milliseconds, r.year, r.name FROM lapTimes lt JOIN drivers d USING(driverId) JOIN races r USING(raceId) WHERE lt.milliseconds IS NOT NULL ORDER BY lt.milliseconds ASC LIMIT 20;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.220863833994372,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.219221915991511
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 66,
+   "first_step_seconds": 0.9779058330168482,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 9,
+   "cost_usd": {
+    "session": 0.00293689,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9779058330168482,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.975881250022212
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.360670416994253,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.358916249999311
+      }
+     ],
+     "sql": "SELECT c.circuitId,c.name,COUNT(r.resultId) n, MIN(r.fastestLapTime) AS min_time FROM circuits c LEFT JOIN races ra ON c.circuitId=ra.circuitId LEFT JOIN results r ON r.raceId=ra.raceId WHERE c.country='Italy' GROUP BY c.circuitId,c.name"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.160706458002096,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.1586379170184955
+      }
+     ],
+     "sql": "SELECT c.name, ra.year, d.forename, d.surname, r.fastestLapTime, r.fastestLapSpeed, r.rank FROM circuits c JOIN races ra ON ra.circuitId=c.circuitId JOIN results r ON r.raceId=ra.raceId JOIN drivers d ON d.driverId=r.driverId WHERE c.country='Italy' AND r.fastestLapTime IS NOT NULL ORDER BY c.name, r.rank, r.fastestLapTime LIMIT 20"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.495056624989957,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.4928361249913
+      }
+     ],
+     "sql": "SELECT c.name, ra.year, ra.name race, d.forename||' '||d.surname driver, r.fastestLapTime, r.fastestLapSpeed, r.rank, r.fastestLap FROM circuits c JOIN races ra ON ra.circuitId=c.circuitId JOIN results r ON r.raceId=ra.raceId JOIN drivers d ON d.driverId=r.driverId WHERE c.country='Italy' AND r.fastestLapTime IS NOT NULL AND r.rank=1 ORDER BY c.name, r.milliseconds LIMIT 50"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.2531740840058774,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.2508448750013486
+      }
+     ],
+     "sql": "SELECT c.name, COUNT(lt.milliseconds) n, MIN(lt.milliseconds) ms FROM circuits c JOIN races ra ON ra.circuitId=c.circuitId LEFT JOIN lapTimes lt ON lt.raceId=ra.raceId WHERE c.country='Italy' GROUP BY c.circuitId"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.136568540998269,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.1342484999913722
+      }
+     ],
+     "sql": "SELECT c.name, MIN(lt.milliseconds) ms, COUNT(*) ties FROM circuits c JOIN races ra ON ra.circuitId=c.circuitId JOIN lapTimes lt ON lt.raceId=ra.raceId WHERE c.country='Italy' GROUP BY c.circuitId,c.name"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.342731375014409,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.339295542013133
+      }
+     ],
+     "sql": "SELECT c.name, ra.year, d.forename||' '||d.surname driver, r.fastestLapTime, r.fastestLapSpeed, r.fastestLap, r.rank FROM circuits c JOIN races ra ON ra.circuitId=c.circuitId JOIN results r ON r.raceId=ra.raceId JOIN drivers d ON d.driverId=r.driverId WHERE c.country='Italy' AND r.fastestLapTime IS NOT NULL ORDER BY c.circuitId, r.fastestLapTime LIMIT 15"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 6.749467584013473,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 6.746659334021388
+      }
+     ],
+     "sql": "SELECT c.name,ra.year,ra.name race,d.forename||' '||d.surname driver,lt.lap,lt.time,lt.milliseconds FROM circuits c JOIN races ra ON ra.circuitId=c.circuitId JOIN lapTimes lt ON lt.raceId=ra.raceId JOIN drivers d ON d.driverId=lt.driverId WHERE c.country='Italy' AND lt.milliseconds=(SELECT MIN(lt2.milliseconds) FROM lapTimes lt2 JOIN races r2 ON r2.raceId=lt2.raceId WHERE r2.circuitId=c.circuitId) ORDER BY c.name"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.233759791997727,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.232297332986491
+      }
+     ],
+     "sql": "SELECT c.name, ra.year, d.forename||' '||d.surname driver, r.fastestLapTime, r.fastestLapSpeed, r.fastestLap FROM circuits c JOIN races ra ON ra.circuitId=c.circuitId JOIN results r ON r.raceId=ra.raceId JOIN drivers d ON d.driverId=r.driverId WHERE c.country='Italy' AND r.fastestLapTime IS NOT NULL AND r.milliseconds=(SELECT MIN(r2.milliseconds) FROM results r2 JOIN races ra2 ON ra2.raceId=r2.raceId WHERE ra2.circuitId=c.circuitId AND r2.fastestLapTime IS NOT NULL)"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 8.321495459007565,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 8.319224167003995
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  }
+ ],
+ "memory_calls": [],
+ "model_calls": [
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T09:46:03.396080+00:00",
+   "seconds": 0.9420791249722242,
+   "input_tokens": 382,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.27e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T09:46:04.341190+00:00",
+   "seconds": 1.752934499992989,
+   "input_tokens": 1762,
+   "cached_input_tokens": 0,
+   "output_tokens": 155,
+   "cost_usd": 0.00025370000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T09:46:06.096603+00:00",
+   "seconds": 1.7170886250096373,
+   "input_tokens": 1850,
+   "cached_input_tokens": 1759,
+   "output_tokens": 165,
+   "cost_usd": 0.00010919
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T09:46:07.818295+00:00",
+   "seconds": 2.159414208988892,
+   "input_tokens": 2525,
+   "cached_input_tokens": 1847,
+   "output_tokens": 199,
+   "cost_usd": 0.00018576999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T09:46:09.981407+00:00",
+   "seconds": 1.08919766600593,
+   "input_tokens": 384,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2900000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T09:46:11.073682+00:00",
+   "seconds": 2.6032168329984415,
+   "input_tokens": 1764,
+   "cached_input_tokens": 0,
+   "output_tokens": 274,
+   "cost_usd": 0.0003134
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T09:46:13.679901+00:00",
+   "seconds": 1.9355372080171946,
+   "input_tokens": 2146,
+   "cached_input_tokens": 1761,
+   "output_tokens": 173,
+   "cost_usd": 0.00014261000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T09:46:15.620654+00:00",
+   "seconds": 1.0248282910033595,
+   "input_tokens": 375,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T09:46:16.648598+00:00",
+   "seconds": 1.8264699579740409,
+   "input_tokens": 1755,
+   "cached_input_tokens": 0,
+   "output_tokens": 151,
+   "cost_usd": 0.000251
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T09:46:18.477617+00:00",
+   "seconds": 1.6085659170057625,
+   "input_tokens": 1890,
+   "cached_input_tokens": 1752,
+   "output_tokens": 151,
+   "cost_usd": 0.00010682
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T09:46:20.090066+00:00",
+   "seconds": 1.0474257089954335,
+   "input_tokens": 374,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.19e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T09:46:21.140183+00:00",
+   "seconds": 0.9465566250146367,
+   "input_tokens": 1754,
+   "cached_input_tokens": 0,
+   "output_tokens": 37,
+   "cost_usd": 0.0001939
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T09:46:22.089644+00:00",
+   "seconds": 0.9084632500016596,
+   "input_tokens": 371,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.16e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T09:46:23.001142+00:00",
+   "seconds": 1.3673542920150794,
+   "input_tokens": 1751,
+   "cached_input_tokens": 0,
+   "output_tokens": 116,
+   "cost_usd": 0.00023310000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T09:46:24.370780+00:00",
+   "seconds": 0.9766270830004942,
+   "input_tokens": 1873,
+   "cached_input_tokens": 1748,
+   "output_tokens": 39,
+   "cost_usd": 4.948e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T09:46:25.350671+00:00",
+   "seconds": 1.0176284170011058,
+   "input_tokens": 378,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2300000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T09:46:26.371118+00:00",
+   "seconds": 1.2353480420133565,
+   "input_tokens": 1758,
+   "cached_input_tokens": 0,
+   "output_tokens": 104,
+   "cost_usd": 0.0002278
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T09:46:27.610378+00:00",
+   "seconds": 1.1706706670229323,
+   "input_tokens": 1900,
+   "cached_input_tokens": 1755,
+   "output_tokens": 86,
+   "cost_usd": 7.505e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T09:46:28.784262+00:00",
+   "seconds": 0.87723625000217,
+   "input_tokens": 387,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.3200000000000006e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T09:46:29.664805+00:00",
+   "seconds": 1.6197225409850944,
+   "input_tokens": 1767,
+   "cached_input_tokens": 0,
+   "output_tokens": 138,
+   "cost_usd": 0.0002457
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T09:46:31.288629+00:00",
+   "seconds": 1.0851672920107376,
+   "input_tokens": 1857,
+   "cached_input_tokens": 1764,
+   "output_tokens": 79,
+   "cost_usd": 6.644e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T09:46:32.378036+00:00",
+   "seconds": 2.575995333987521,
+   "input_tokens": 2562,
+   "cached_input_tokens": 1854,
+   "output_tokens": 269,
+   "cost_usd": 0.00022384
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T09:46:34.956779+00:00",
+   "seconds": 0.8200547079904936,
+   "input_tokens": 379,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.24e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T09:46:35.779058+00:00",
+   "seconds": 1.9109193749900442,
+   "input_tokens": 1759,
+   "cached_input_tokens": 0,
+   "output_tokens": 194,
+   "cost_usd": 0.00027289999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T09:46:37.706782+00:00",
+   "seconds": 2.409417957998812,
+   "input_tokens": 1930,
+   "cached_input_tokens": 1756,
+   "output_tokens": 262,
+   "cost_usd": 0.00016596000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T09:46:40.123220+00:00",
+   "seconds": 0.9891513750189915,
+   "input_tokens": 381,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2600000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T09:46:41.114821+00:00",
+   "seconds": 2.5568219170090742,
+   "input_tokens": 1761,
+   "cached_input_tokens": 0,
+   "output_tokens": 276,
+   "cost_usd": 0.00031410000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T09:46:43.677364+00:00",
+   "seconds": 2.4552122080058325,
+   "input_tokens": 3177,
+   "cached_input_tokens": 1758,
+   "output_tokens": 263,
+   "cost_usd": 0.00029098000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T09:46:46.140334+00:00",
+   "seconds": 0.8533121250220574,
+   "input_tokens": 390,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.35e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T09:46:46.996631+00:00",
+   "seconds": 1.697037083999021,
+   "input_tokens": 1770,
+   "cached_input_tokens": 0,
+   "output_tokens": 142,
+   "cost_usd": 0.000248
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-18T09:46:48.698589+00:00",
+   "seconds": 0.8777164170169272,
+   "input_tokens": 373,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.1800000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-18T09:46:49.579090+00:00",
+   "seconds": 0.995397958002286,
+   "input_tokens": 1753,
+   "cached_input_tokens": 0,
+   "output_tokens": 49,
+   "cost_usd": 0.0001998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-18T09:46:50.577474+00:00",
+   "seconds": 1.1855557909875643,
+   "input_tokens": 1870,
+   "cached_input_tokens": 1750,
+   "output_tokens": 73,
+   "cost_usd": 6.6e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T09:46:51.765121+00:00",
+   "seconds": 0.768569000007119,
+   "input_tokens": 383,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.28e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T09:46:52.536731+00:00",
+   "seconds": 1.7809473749948665,
+   "input_tokens": 1763,
+   "cached_input_tokens": 0,
+   "output_tokens": 182,
+   "cost_usd": 0.0002673
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T09:46:54.321006+00:00",
+   "seconds": 1.893760167004075,
+   "input_tokens": 2300,
+   "cached_input_tokens": 1760,
+   "output_tokens": 198,
+   "cost_usd": 0.0001706
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-18T09:46:56.223232+00:00",
+   "seconds": 0.9664986249990761,
+   "input_tokens": 392,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.3700000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-18T09:46:57.192753+00:00",
+   "seconds": 2.0044432079885155,
+   "input_tokens": 1772,
+   "cached_input_tokens": 0,
+   "output_tokens": 202,
+   "cost_usd": 0.00027820000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-18T09:46:59.201727+00:00",
+   "seconds": 1.4725062919897027,
+   "input_tokens": 1885,
+   "cached_input_tokens": 1769,
+   "output_tokens": 131,
+   "cost_usd": 9.479e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-18T09:47:00.678590+00:00",
+   "seconds": 2.9232373329869006,
+   "input_tokens": 2978,
+   "cached_input_tokens": 1882,
+   "output_tokens": 355,
+   "cost_usd": 0.00030592
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T09:47:03.606626+00:00",
+   "seconds": 0.8913789170037489,
+   "input_tokens": 378,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2300000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T09:47:04.501030+00:00",
+   "seconds": 1.048671958007617,
+   "input_tokens": 1758,
+   "cached_input_tokens": 0,
+   "output_tokens": 72,
+   "cost_usd": 0.0002118
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T09:47:05.552777+00:00",
+   "seconds": 0.9569160419923719,
+   "input_tokens": 381,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2600000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T09:47:06.512092+00:00",
+   "seconds": 1.9781409589922987,
+   "input_tokens": 1761,
+   "cached_input_tokens": 0,
+   "output_tokens": 190,
+   "cost_usd": 0.00027110000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T09:47:08.496099+00:00",
+   "seconds": 4.3623540840053465,
+   "input_tokens": 2520,
+   "cached_input_tokens": 1758,
+   "output_tokens": 550,
+   "cost_usd": 0.00036878
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T09:47:12.866614+00:00",
+   "seconds": 1.0143373330065515,
+   "input_tokens": 376,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 5.41e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T09:47:13.884056+00:00",
+   "seconds": 1.635389542003395,
+   "input_tokens": 1759,
+   "cached_input_tokens": 0,
+   "output_tokens": 136,
+   "cost_usd": 0.0002439
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T09:47:15.528987+00:00",
+   "seconds": 1.3230086670082528,
+   "input_tokens": 2192,
+   "cached_input_tokens": 1756,
+   "output_tokens": 107,
+   "cost_usd": 0.00011466
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T09:47:16.868105+00:00",
+   "seconds": 0.9041469999938272,
+   "input_tokens": 396,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.41e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T09:47:17.774556+00:00",
+   "seconds": 2.1598560409911443,
+   "input_tokens": 1776,
+   "cached_input_tokens": 0,
+   "output_tokens": 233,
+   "cost_usd": 0.00029410000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T09:47:19.940998+00:00",
+   "seconds": 3.063934459001757,
+   "input_tokens": 2028,
+   "cached_input_tokens": 1773,
+   "output_tokens": 386,
+   "cost_usd": 0.00023623
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T09:47:23.020297+00:00",
+   "seconds": 1.0143859999952838,
+   "input_tokens": 385,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.3e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T09:47:24.038304+00:00",
+   "seconds": 1.830388333008159,
+   "input_tokens": 1765,
+   "cached_input_tokens": 0,
+   "output_tokens": 174,
+   "cost_usd": 0.0002635
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T09:47:25.875903+00:00",
+   "seconds": 1.7269582500157412,
+   "input_tokens": 1946,
+   "cached_input_tokens": 1762,
+   "output_tokens": 151,
+   "cost_usd": 0.00011152000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T09:47:27.608183+00:00",
+   "seconds": 6.696383458998753,
+   "input_tokens": 2102,
+   "cached_input_tokens": 1943,
+   "output_tokens": 864,
+   "cost_usd": 0.00046732999999999996
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T09:47:34.315152+00:00",
+   "seconds": 0.9021373750001658,
+   "input_tokens": 377,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 5.42e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T09:47:35.219777+00:00",
+   "seconds": 1.7003112079983111,
+   "input_tokens": 1760,
+   "cached_input_tokens": 0,
+   "output_tokens": 140,
+   "cost_usd": 0.000246
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T09:47:36.923346+00:00",
+   "seconds": 2.6001506249886006,
+   "input_tokens": 1851,
+   "cached_input_tokens": 1757,
+   "output_tokens": 259,
+   "cost_usd": 0.00015647
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-18T09:47:39.527802+00:00",
+   "seconds": 0.9775234159897082,
+   "input_tokens": 378,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2300000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-18T09:47:40.508221+00:00",
+   "seconds": 1.892072292015655,
+   "input_tokens": 1758,
+   "cached_input_tokens": 0,
+   "output_tokens": 182,
+   "cost_usd": 0.00026680000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T09:47:42.431484+00:00",
+   "seconds": 1.1423983330023475,
+   "input_tokens": 380,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.25e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T09:47:43.574840+00:00",
+   "seconds": 1.54828204200021,
+   "input_tokens": 1760,
+   "cached_input_tokens": 0,
+   "output_tokens": 154,
+   "cost_usd": 0.000253
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T09:47:45.207642+00:00",
+   "seconds": 1.8511296669894364,
+   "input_tokens": 1916,
+   "cached_input_tokens": 1757,
+   "output_tokens": 157,
+   "cost_usd": 0.00011197
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T09:47:47.138042+00:00",
+   "seconds": 0.9434883329959121,
+   "input_tokens": 379,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.24e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T09:47:48.085138+00:00",
+   "seconds": 1.3290316250058822,
+   "input_tokens": 1759,
+   "cached_input_tokens": 0,
+   "output_tokens": 85,
+   "cost_usd": 0.0002184
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T09:47:49.417358+00:00",
+   "seconds": 1.221460875007324,
+   "input_tokens": 1907,
+   "cached_input_tokens": 1756,
+   "output_tokens": 76,
+   "cost_usd": 7.065999999999999e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T09:47:50.705568+00:00",
+   "seconds": 0.9613599159929436,
+   "input_tokens": 385,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.3e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T09:47:51.669913+00:00",
+   "seconds": 2.2489523330004886,
+   "input_tokens": 1765,
+   "cached_input_tokens": 0,
+   "output_tokens": 245,
+   "cost_usd": 0.000299
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T09:47:53.930639+00:00",
+   "seconds": 2.7543549590045586,
+   "input_tokens": 1982,
+   "cached_input_tokens": 1762,
+   "output_tokens": 308,
+   "cost_usd": 0.00019362
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T09:47:56.695377+00:00",
+   "seconds": 0.944875042012427,
+   "input_tokens": 380,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 5.4e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T09:47:57.643318+00:00",
+   "seconds": 4.2632577500189655,
+   "input_tokens": 1762,
+   "cached_input_tokens": 0,
+   "output_tokens": 284,
+   "cost_usd": 0.00031820000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T09:48:01.961223+00:00",
+   "seconds": 2.68366820900701,
+   "input_tokens": 2179,
+   "cached_input_tokens": 1759,
+   "output_tokens": 326,
+   "cost_usd": 0.00022259
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T09:48:04.654196+00:00",
+   "seconds": 0.8401408750214614,
+   "input_tokens": 374,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.19e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T09:48:05.497343+00:00",
+   "seconds": 1.609604124998441,
+   "input_tokens": 1754,
+   "cached_input_tokens": 0,
+   "output_tokens": 130,
+   "cost_usd": 0.00024040000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T09:48:07.107970+00:00",
+   "seconds": 4.22514733299613,
+   "input_tokens": 2191,
+   "cached_input_tokens": 1751,
+   "output_tokens": 468,
+   "cost_usd": 0.00029550999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T09:48:11.336700+00:00",
+   "seconds": 0.887295249995077,
+   "input_tokens": 382,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.27e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T09:48:12.226860+00:00",
+   "seconds": 1.4563635000085924,
+   "input_tokens": 1762,
+   "cached_input_tokens": 0,
+   "output_tokens": 100,
+   "cost_usd": 0.00022620000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T09:48:13.686422+00:00",
+   "seconds": 0.8928148750273976,
+   "input_tokens": 379,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.24e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T09:48:14.582312+00:00",
+   "seconds": 1.9689918340009172,
+   "input_tokens": 1759,
+   "cached_input_tokens": 0,
+   "output_tokens": 177,
+   "cost_usd": 0.0002644
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T09:48:16.562848+00:00",
+   "seconds": 1.8306863339967094,
+   "input_tokens": 1873,
+   "cached_input_tokens": 1756,
+   "output_tokens": 163,
+   "cost_usd": 0.00011075999999999999
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T09:48:18.396932+00:00",
+   "seconds": 3.069288749975385,
+   "input_tokens": 2056,
+   "cached_input_tokens": 1870,
+   "output_tokens": 344,
+   "cost_usd": 0.00020930000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T09:48:21.479338+00:00",
+   "seconds": 5.269707457977347,
+   "input_tokens": 2587,
+   "cached_input_tokens": 2053,
+   "output_tokens": 614,
+   "cost_usd": 0.00038093000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-18T09:48:26.770025+00:00",
+   "seconds": 0.8874629999918398,
+   "input_tokens": 377,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.22e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-18T09:48:27.660572+00:00",
+   "seconds": 2.0414138750056736,
+   "input_tokens": 1757,
+   "cached_input_tokens": 0,
+   "output_tokens": 224,
+   "cost_usd": 0.00028770000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-18T09:48:29.711530+00:00",
+   "seconds": 2.7087178330111783,
+   "input_tokens": 3061,
+   "cached_input_tokens": 1754,
+   "output_tokens": 325,
+   "cost_usd": 0.00031074
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T09:48:32.474465+00:00",
+   "seconds": 0.763386917009484,
+   "input_tokens": 379,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.24e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T09:48:33.240837+00:00",
+   "seconds": 1.549997207999695,
+   "input_tokens": 1759,
+   "cached_input_tokens": 0,
+   "output_tokens": 148,
+   "cost_usd": 0.0002499
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T09:48:34.802149+00:00",
+   "seconds": 2.6378230410045944,
+   "input_tokens": 2088,
+   "cached_input_tokens": 1756,
+   "output_tokens": 262,
+   "cost_usd": 0.00018176
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T09:48:37.442948+00:00",
+   "seconds": 2.501336999994237,
+   "input_tokens": 2201,
+   "cached_input_tokens": 2085,
+   "output_tokens": 259,
+   "cost_usd": 0.00016194999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T09:48:39.947597+00:00",
+   "seconds": 1.6907888329878915,
+   "input_tokens": 2276,
+   "cached_input_tokens": 2198,
+   "output_tokens": 156,
+   "cost_usd": 0.00010778
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T09:48:41.644755+00:00",
+   "seconds": 5.4775415410113055,
+   "input_tokens": 2926,
+   "cached_input_tokens": 2273,
+   "output_tokens": 705,
+   "cost_usd": 0.00044052999999999996
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T09:48:47.129870+00:00",
+   "seconds": 1.0424906660045963,
+   "input_tokens": 380,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.25e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T09:48:48.175363+00:00",
+   "seconds": 1.5095610420103185,
+   "input_tokens": 1760,
+   "cached_input_tokens": 0,
+   "output_tokens": 132,
+   "cost_usd": 0.000242
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T09:48:49.688882+00:00",
+   "seconds": 1.7395217499870341,
+   "input_tokens": 1882,
+   "cached_input_tokens": 1757,
+   "output_tokens": 152,
+   "cost_usd": 0.00010606999999999999
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-18T09:48:51.432152+00:00",
+   "seconds": 0.8033171659917571,
+   "input_tokens": 370,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.15e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-18T09:48:52.237776+00:00",
+   "seconds": 1.277077917009592,
+   "input_tokens": 1750,
+   "cached_input_tokens": 0,
+   "output_tokens": 76,
+   "cost_usd": 0.000213
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-18T09:48:53.517878+00:00",
+   "seconds": 0.9012490410241298,
+   "input_tokens": 371,
+   "cached_input_tokens": 0,
+   "output_tokens": 27,
+   "cost_usd": 5.0600000000000003e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-18T09:48:54.422166+00:00",
+   "seconds": 1.0420711659826338,
+   "input_tokens": 467,
+   "cached_input_tokens": 0,
+   "output_tokens": 40,
+   "cost_usd": 6.670000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-18T09:48:55.467301+00:00",
+   "seconds": 0.9493178749980871,
+   "input_tokens": 714,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 8.740000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-18T09:48:56.419593+00:00",
+   "seconds": 0.8275023750029504,
+   "input_tokens": 779,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 9.340000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-18T09:48:57.250283+00:00",
+   "seconds": 0.9765795420098584,
+   "input_tokens": 369,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.1399999999999996e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-18T09:48:58.229445+00:00",
+   "seconds": 2.0396905840025283,
+   "input_tokens": 1749,
+   "cached_input_tokens": 0,
+   "output_tokens": 122,
+   "cost_usd": 0.00023590000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-18T09:49:00.272537+00:00",
+   "seconds": 1.4685517920006532,
+   "input_tokens": 1924,
+   "cached_input_tokens": 1746,
+   "output_tokens": 64,
+   "cost_usd": 6.726e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T09:49:01.743674+00:00",
+   "seconds": 0.8841606670175679,
+   "input_tokens": 382,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.27e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T09:49:02.630430+00:00",
+   "seconds": 1.2283562920056283,
+   "input_tokens": 1762,
+   "cached_input_tokens": 0,
+   "output_tokens": 72,
+   "cost_usd": 0.0002122
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T09:49:03.867367+00:00",
+   "seconds": 1.0575156249979045,
+   "input_tokens": 374,
+   "cached_input_tokens": 0,
+   "output_tokens": 42,
+   "cost_usd": 5.8399999999999997e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T09:49:04.927993+00:00",
+   "seconds": 2.3640160000068136,
+   "input_tokens": 902,
+   "cached_input_tokens": 0,
+   "output_tokens": 242,
+   "cost_usd": 0.00021119999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T09:49:07.295281+00:00",
+   "seconds": 3.5743066249997355,
+   "input_tokens": 992,
+   "cached_input_tokens": 0,
+   "output_tokens": 423,
+   "cost_usd": 0.00031069999999999996
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T09:49:10.875599+00:00",
+   "seconds": 3.0192774159950204,
+   "input_tokens": 1295,
+   "cached_input_tokens": 0,
+   "output_tokens": 309,
+   "cost_usd": 0.000284
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T09:49:13.900847+00:00",
+   "seconds": 2.758753207977861,
+   "input_tokens": 1353,
+   "cached_input_tokens": 1292,
+   "output_tokens": 292,
+   "cost_usd": 0.00016502000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T09:49:16.673149+00:00",
+   "seconds": 0.9277051660174038,
+   "input_tokens": 379,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.24e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T09:49:17.603910+00:00",
+   "seconds": 1.384063540986972,
+   "input_tokens": 1759,
+   "cached_input_tokens": 0,
+   "output_tokens": 94,
+   "cost_usd": 0.0002229
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T09:49:18.995212+00:00",
+   "seconds": 1.3907773749961052,
+   "input_tokens": 1895,
+   "cached_input_tokens": 1756,
+   "output_tokens": 119,
+   "cost_usd": 9.096000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T09:49:20.395869+00:00",
+   "seconds": 0.9725920000055339,
+   "input_tokens": 377,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 5.42e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T09:49:21.371921+00:00",
+   "seconds": 1.6357978339947294,
+   "input_tokens": 1760,
+   "cached_input_tokens": 0,
+   "output_tokens": 145,
+   "cost_usd": 0.0002485
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T09:49:23.012248+00:00",
+   "seconds": 1.2673540840041824,
+   "input_tokens": 1934,
+   "cached_input_tokens": 1757,
+   "output_tokens": 78,
+   "cost_usd": 7.426999999999999e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T09:49:24.288770+00:00",
+   "seconds": 1.0341303749883082,
+   "input_tokens": 384,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2900000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T09:49:25.325850+00:00",
+   "seconds": 1.4474845420045312,
+   "input_tokens": 1764,
+   "cached_input_tokens": 0,
+   "output_tokens": 101,
+   "cost_usd": 0.0002269
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T09:49:26.776532+00:00",
+   "seconds": 1.6959087919967715,
+   "input_tokens": 2026,
+   "cached_input_tokens": 1761,
+   "output_tokens": 146,
+   "cost_usd": 0.00011711
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T09:49:28.475893+00:00",
+   "seconds": 1.5621457920060493,
+   "input_tokens": 2281,
+   "cached_input_tokens": 2023,
+   "output_tokens": 137,
+   "cost_usd": 0.00011453
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T09:49:30.041627+00:00",
+   "seconds": 2.401709916011896,
+   "input_tokens": 2784,
+   "cached_input_tokens": 2278,
+   "output_tokens": 229,
+   "cost_usd": 0.00018788
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T09:49:32.448842+00:00",
+   "seconds": 3.2598536660079844,
+   "input_tokens": 2886,
+   "cached_input_tokens": 2781,
+   "output_tokens": 310,
+   "cost_usd": 0.00019331
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T09:49:35.712073+00:00",
+   "seconds": 4.446973834012169,
+   "input_tokens": 3517,
+   "cached_input_tokens": 2883,
+   "output_tokens": 567,
+   "cost_usd": 0.00037573
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T09:49:40.164205+00:00",
+   "seconds": 6.2961483749968465,
+   "input_tokens": 3763,
+   "cached_input_tokens": 3514,
+   "output_tokens": 728,
+   "cost_usd": 0.00042404000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T09:49:46.469739+00:00",
+   "seconds": 0.9481650829839054,
+   "input_tokens": 389,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.3400000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T09:49:47.421079+00:00",
+   "seconds": 1.8013879590143915,
+   "input_tokens": 1769,
+   "cached_input_tokens": 0,
+   "output_tokens": 179,
+   "cost_usd": 0.00026639999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T09:49:49.229768+00:00",
+   "seconds": 3.9666862090234645,
+   "input_tokens": 1930,
+   "cached_input_tokens": 1766,
+   "output_tokens": 443,
+   "cost_usd": 0.00025556
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T09:49:53.201938+00:00",
+   "seconds": 5.713034083019011,
+   "input_tokens": 2044,
+   "cached_input_tokens": 1927,
+   "output_tokens": 790,
+   "cost_usd": 0.00042597
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T09:50:02.633390+00:00",
+   "seconds": 0.9268972080026288,
+   "input_tokens": 386,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.31e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T09:50:03.562952+00:00",
+   "seconds": 2.4539467089925893,
+   "input_tokens": 1766,
+   "cached_input_tokens": 0,
+   "output_tokens": 265,
+   "cost_usd": 0.00030910000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T09:50:06.024536+00:00",
+   "seconds": 1.0005753330187872,
+   "input_tokens": 1909,
+   "cached_input_tokens": 1763,
+   "output_tokens": 52,
+   "cost_usd": 5.823e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T09:50:07.028006+00:00",
+   "seconds": 1.43626329198014,
+   "input_tokens": 2162,
+   "cached_input_tokens": 1906,
+   "output_tokens": 101,
+   "cost_usd": 9.515999999999999e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T09:50:08.468079+00:00",
+   "seconds": 4.001523624989204,
+   "input_tokens": 2350,
+   "cached_input_tokens": 2159,
+   "output_tokens": 424,
+   "cost_usd": 0.00025269
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T09:50:12.473019+00:00",
+   "seconds": 4.8489489589992445,
+   "input_tokens": 2679,
+   "cached_input_tokens": 2347,
+   "output_tokens": 587,
+   "cost_usd": 0.00035017
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T09:50:17.328493+00:00",
+   "seconds": 1.2914647089783102,
+   "input_tokens": 3272,
+   "cached_input_tokens": 2676,
+   "output_tokens": 98,
+   "cost_usd": 0.00013536
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T09:50:18.622464+00:00",
+   "seconds": 4.837642917002086,
+   "input_tokens": 3329,
+   "cached_input_tokens": 3269,
+   "output_tokens": 554,
+   "cost_usd": 0.00031569
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T09:50:23.462699+00:00",
+   "seconds": 23.56260795900016,
+   "input_tokens": 3659,
+   "cached_input_tokens": 3326,
+   "output_tokens": 3304,
+   "cost_usd": 0.00171856
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 41,
+   "started_at": "2026-12-18T09:50:47.032848+00:00",
+   "seconds": 1.067257624992635,
+   "input_tokens": 371,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.16e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 41,
+   "started_at": "2026-12-18T09:50:48.102669+00:00",
+   "seconds": 1.331552332994761,
+   "input_tokens": 1751,
+   "cached_input_tokens": 0,
+   "output_tokens": 88,
+   "cost_usd": 0.0002191
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T09:50:49.437390+00:00",
+   "seconds": 0.919101707986556,
+   "input_tokens": 370,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.15e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T09:50:50.359580+00:00",
+   "seconds": 2.4085889589914586,
+   "input_tokens": 1750,
+   "cached_input_tokens": 0,
+   "output_tokens": 252,
+   "cost_usd": 0.000301
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T09:50:52.783385+00:00",
+   "seconds": 1.715438124985667,
+   "input_tokens": 1901,
+   "cached_input_tokens": 1747,
+   "output_tokens": 147,
+   "cost_usd": 0.00010637
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T09:50:54.513339+00:00",
+   "seconds": 0.9010421659913845,
+   "input_tokens": 375,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T09:50:55.417544+00:00",
+   "seconds": 1.6968455830065068,
+   "input_tokens": 1755,
+   "cached_input_tokens": 0,
+   "output_tokens": 139,
+   "cost_usd": 0.000245
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T09:50:57.120755+00:00",
+   "seconds": 1.2074320410029031,
+   "input_tokens": 374,
+   "cached_input_tokens": 0,
+   "output_tokens": 58,
+   "cost_usd": 6.64e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T09:50:58.331369+00:00",
+   "seconds": 2.540991625020979,
+   "input_tokens": 1756,
+   "cached_input_tokens": 0,
+   "output_tokens": 293,
+   "cost_usd": 0.0003221
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T09:51:00.879682+00:00",
+   "seconds": 2.378360208007507,
+   "input_tokens": 1908,
+   "cached_input_tokens": 1753,
+   "output_tokens": 255,
+   "cost_usd": 0.00016053
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T09:51:03.269058+00:00",
+   "seconds": 0.9090720000094734,
+   "input_tokens": 379,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.24e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T09:51:04.180877+00:00",
+   "seconds": 3.097140792000573,
+   "input_tokens": 1759,
+   "cached_input_tokens": 0,
+   "output_tokens": 317,
+   "cost_usd": 0.0003344
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T09:51:07.293202+00:00",
+   "seconds": 3.1511009160021786,
+   "input_tokens": 2071,
+   "cached_input_tokens": 1756,
+   "output_tokens": 316,
+   "cost_usd": 0.00020706
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T09:51:10.451760+00:00",
+   "seconds": 6.837408457999118,
+   "input_tokens": 3047,
+   "cached_input_tokens": 2068,
+   "output_tokens": 875,
+   "cost_usd": 0.00055608
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T09:51:17.305702+00:00",
+   "seconds": 0.8542580409848597,
+   "input_tokens": 380,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.25e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T09:51:18.163109+00:00",
+   "seconds": 2.912679000000935,
+   "input_tokens": 1760,
+   "cached_input_tokens": 0,
+   "output_tokens": 311,
+   "cost_usd": 0.0003315
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T09:51:21.082628+00:00",
+   "seconds": 2.165276832995005,
+   "input_tokens": 2348,
+   "cached_input_tokens": 1757,
+   "output_tokens": 254,
+   "cost_usd": 0.00020367
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T09:51:23.254394+00:00",
+   "seconds": 0.9186502920056228,
+   "input_tokens": 375,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 5.4e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T09:51:24.175980+00:00",
+   "seconds": 2.91804858398973,
+   "input_tokens": 1758,
+   "cached_input_tokens": 0,
+   "output_tokens": 356,
+   "cost_usd": 0.00035380000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T09:51:27.097676+00:00",
+   "seconds": 4.275040792010259,
+   "input_tokens": 2335,
+   "cached_input_tokens": 1755,
+   "output_tokens": 521,
+   "cost_usd": 0.00033605
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 48,
+   "started_at": "2026-12-18T09:51:31.386957+00:00",
+   "seconds": 0.934682207996957,
+   "input_tokens": 379,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.24e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 48,
+   "started_at": "2026-12-18T09:51:32.325479+00:00",
+   "seconds": 2.1366504580073524,
+   "input_tokens": 1759,
+   "cached_input_tokens": 0,
+   "output_tokens": 188,
+   "cost_usd": 0.0002699
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T09:51:34.473523+00:00",
+   "seconds": 0.9580897499981802,
+   "input_tokens": 390,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.35e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T09:51:35.433732+00:00",
+   "seconds": 4.361343875003513,
+   "input_tokens": 1770,
+   "cached_input_tokens": 0,
+   "output_tokens": 557,
+   "cost_usd": 0.0004555
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T09:51:39.896653+00:00",
+   "seconds": 5.655778875021497,
+   "input_tokens": 2034,
+   "cached_input_tokens": 1767,
+   "output_tokens": 752,
+   "cost_usd": 0.00042037
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T09:51:45.592606+00:00",
+   "seconds": 1.0549604580155574,
+   "input_tokens": 380,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.25e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T09:51:46.649983+00:00",
+   "seconds": 2.485357165976893,
+   "input_tokens": 1760,
+   "cached_input_tokens": 0,
+   "output_tokens": 242,
+   "cost_usd": 0.000297
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T09:51:49.246842+00:00",
+   "seconds": 1.5169604999828152,
+   "input_tokens": 373,
+   "cached_input_tokens": 0,
+   "output_tokens": 48,
+   "cost_usd": 6.13e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T09:51:50.766810+00:00",
+   "seconds": 1.3733264159818646,
+   "input_tokens": 1753,
+   "cached_input_tokens": 0,
+   "output_tokens": 70,
+   "cost_usd": 0.00021030000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 52,
+   "started_at": "2026-12-18T09:51:52.142623+00:00",
+   "seconds": 1.098545374989044,
+   "input_tokens": 381,
+   "cached_input_tokens": 0,
+   "output_tokens": 44,
+   "cost_usd": 6.0100000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 52,
+   "started_at": "2026-12-18T09:51:53.241857+00:00",
+   "seconds": 1.912507208995521,
+   "input_tokens": 1761,
+   "cached_input_tokens": 0,
+   "output_tokens": 187,
+   "cost_usd": 0.00026960000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 52,
+   "started_at": "2026-12-18T09:51:55.158011+00:00",
+   "seconds": 2.627765040990198,
+   "input_tokens": 1910,
+   "cached_input_tokens": 1758,
+   "output_tokens": 334,
+   "cost_usd": 0.00019978
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 53,
+   "started_at": "2026-12-18T09:51:57.788119+00:00",
+   "seconds": 0.8498711249849293,
+   "input_tokens": 372,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.17e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 53,
+   "started_at": "2026-12-18T09:51:58.640853+00:00",
+   "seconds": 1.552162000007229,
+   "input_tokens": 1752,
+   "cached_input_tokens": 0,
+   "output_tokens": 114,
+   "cost_usd": 0.0002322
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 53,
+   "started_at": "2026-12-18T09:52:00.196877+00:00",
+   "seconds": 1.302611084014643,
+   "input_tokens": 2055,
+   "cached_input_tokens": 1749,
+   "output_tokens": 112,
+   "cost_usd": 0.00010409
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 54,
+   "started_at": "2026-12-18T09:52:01.502399+00:00",
+   "seconds": 1.1451596670085564,
+   "input_tokens": 388,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.33e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 54,
+   "started_at": "2026-12-18T09:52:02.649901+00:00",
+   "seconds": 2.6254891249991488,
+   "input_tokens": 1768,
+   "cached_input_tokens": 0,
+   "output_tokens": 303,
+   "cost_usd": 0.0003283
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 54,
+   "started_at": "2026-12-18T09:52:05.279758+00:00",
+   "seconds": 1.9868432499933988,
+   "input_tokens": 1917,
+   "cached_input_tokens": 1765,
+   "output_tokens": 207,
+   "cost_usd": 0.00013635
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 55,
+   "started_at": "2026-12-18T09:52:07.280453+00:00",
+   "seconds": 1.0015899580030236,
+   "input_tokens": 380,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.25e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 55,
+   "started_at": "2026-12-18T09:52:08.284926+00:00",
+   "seconds": 1.90319404201,
+   "input_tokens": 1760,
+   "cached_input_tokens": 0,
+   "output_tokens": 195,
+   "cost_usd": 0.0002735
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 55,
+   "started_at": "2026-12-18T09:52:10.195388+00:00",
+   "seconds": 1.8756636659963988,
+   "input_tokens": 2664,
+   "cached_input_tokens": 1757,
+   "output_tokens": 189,
+   "cost_usd": 0.00020277
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 56,
+   "started_at": "2026-12-18T09:52:12.080699+00:00",
+   "seconds": 1.2192829999839887,
+   "input_tokens": 378,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2300000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 56,
+   "started_at": "2026-12-18T09:52:13.302870+00:00",
+   "seconds": 1.5438300000096206,
+   "input_tokens": 1758,
+   "cached_input_tokens": 0,
+   "output_tokens": 157,
+   "cost_usd": 0.0002543
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 56,
+   "started_at": "2026-12-18T09:52:14.850151+00:00",
+   "seconds": 2.1463267499930225,
+   "input_tokens": 1957,
+   "cached_input_tokens": 1755,
+   "output_tokens": 228,
+   "cost_usd": 0.00015175
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 57,
+   "started_at": "2026-12-18T09:52:17.000461+00:00",
+   "seconds": 1.0085131250089034,
+   "input_tokens": 386,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.31e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 57,
+   "started_at": "2026-12-18T09:52:18.012123+00:00",
+   "seconds": 1.6288131669862196,
+   "input_tokens": 1766,
+   "cached_input_tokens": 0,
+   "output_tokens": 147,
+   "cost_usd": 0.0002501
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 57,
+   "started_at": "2026-12-18T09:52:19.644318+00:00",
+   "seconds": 1.3337049999972805,
+   "input_tokens": 1864,
+   "cached_input_tokens": 1763,
+   "output_tokens": 103,
+   "cost_usd": 7.923e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 57,
+   "started_at": "2026-12-18T09:52:20.983749+00:00",
+   "seconds": 1.7991891670098994,
+   "input_tokens": 1986,
+   "cached_input_tokens": 1861,
+   "output_tokens": 213,
+   "cost_usd": 0.00013761
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 58,
+   "started_at": "2026-12-18T09:52:22.799315+00:00",
+   "seconds": 1.1490537920035422,
+   "input_tokens": 387,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.3200000000000006e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 58,
+   "started_at": "2026-12-18T09:52:23.950763+00:00",
+   "seconds": 1.7367732499842532,
+   "input_tokens": 1767,
+   "cached_input_tokens": 0,
+   "output_tokens": 177,
+   "cost_usd": 0.00026520000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 58,
+   "started_at": "2026-12-18T09:52:25.690380+00:00",
+   "seconds": 1.846467750001466,
+   "input_tokens": 2031,
+   "cached_input_tokens": 1764,
+   "output_tokens": 186,
+   "cost_usd": 0.00013734
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 59,
+   "started_at": "2026-12-18T09:52:27.544468+00:00",
+   "seconds": 1.0471388330042828,
+   "input_tokens": 381,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2600000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 59,
+   "started_at": "2026-12-18T09:52:28.594605+00:00",
+   "seconds": 1.0894599170133006,
+   "input_tokens": 1761,
+   "cached_input_tokens": 0,
+   "output_tokens": 72,
+   "cost_usd": 0.00021210000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 59,
+   "started_at": "2026-12-18T09:52:29.689235+00:00",
+   "seconds": 1.3040866249939427,
+   "input_tokens": 1920,
+   "cached_input_tokens": 1758,
+   "output_tokens": 122,
+   "cost_usd": 9.478e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 60,
+   "started_at": "2026-12-18T09:52:31.003104+00:00",
+   "seconds": 0.8648254170257133,
+   "input_tokens": 384,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.2900000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 60,
+   "started_at": "2026-12-18T09:52:31.871080+00:00",
+   "seconds": 1.7998670840170234,
+   "input_tokens": 1764,
+   "cached_input_tokens": 0,
+   "output_tokens": 159,
+   "cost_usd": 0.0002559
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 61,
+   "started_at": "2026-12-18T09:52:33.681332+00:00",
+   "seconds": 0.8155805830028839,
+   "input_tokens": 390,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.35e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 61,
+   "started_at": "2026-12-18T09:52:34.499866+00:00",
+   "seconds": 1.8432133339811116,
+   "input_tokens": 1770,
+   "cached_input_tokens": 0,
+   "output_tokens": 177,
+   "cost_usd": 0.0002655
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 61,
+   "started_at": "2026-12-18T09:52:36.348704+00:00",
+   "seconds": 1.5290008750162087,
+   "input_tokens": 1902,
+   "cached_input_tokens": 1767,
+   "output_tokens": 120,
+   "cost_usd": 9.117e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 61,
+   "started_at": "2026-12-18T09:52:37.881347+00:00",
+   "seconds": 1.5295068330015056,
+   "input_tokens": 2122,
+   "cached_input_tokens": 1899,
+   "output_tokens": 124,
+   "cost_usd": 0.00010329000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 61,
+   "started_at": "2026-12-18T09:52:39.417556+00:00",
+   "seconds": 1.7174999580020085,
+   "input_tokens": 2362,
+   "cached_input_tokens": 2119,
+   "output_tokens": 173,
+   "cost_usd": 0.00013199000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 62,
+   "started_at": "2026-12-18T09:52:41.143610+00:00",
+   "seconds": 1.2053099170152564,
+   "input_tokens": 392,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.3700000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 62,
+   "started_at": "2026-12-18T09:52:42.351880+00:00",
+   "seconds": 2.777880916983122,
+   "input_tokens": 1772,
+   "cached_input_tokens": 0,
+   "output_tokens": 335,
+   "cost_usd": 0.00034470000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 62,
+   "started_at": "2026-12-18T09:52:45.131609+00:00",
+   "seconds": 2.9843487500038464,
+   "input_tokens": 1991,
+   "cached_input_tokens": 1769,
+   "output_tokens": 305,
+   "cost_usd": 0.00019239
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 63,
+   "started_at": "2026-12-18T09:52:48.121809+00:00",
+   "seconds": 0.8108647500048392,
+   "input_tokens": 393,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.380000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 63,
+   "started_at": "2026-12-18T09:52:48.934703+00:00",
+   "seconds": 2.048636916006217,
+   "input_tokens": 1773,
+   "cached_input_tokens": 0,
+   "output_tokens": 212,
+   "cost_usd": 0.0002833
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 63,
+   "started_at": "2026-12-18T09:52:51.011586+00:00",
+   "seconds": 2.45223154098494,
+   "input_tokens": 2209,
+   "cached_input_tokens": 1770,
+   "output_tokens": 263,
+   "cost_usd": 0.00019310000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 64,
+   "started_at": "2026-12-18T09:52:53.503609+00:00",
+   "seconds": 0.8583484170085285,
+   "input_tokens": 380,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.25e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 64,
+   "started_at": "2026-12-18T09:52:54.364913+00:00",
+   "seconds": 1.8414616250083782,
+   "input_tokens": 1760,
+   "cached_input_tokens": 0,
+   "output_tokens": 170,
+   "cost_usd": 0.000261
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 64,
+   "started_at": "2026-12-18T09:52:56.215998+00:00",
+   "seconds": 1.9840437090024352,
+   "input_tokens": 2230,
+   "cached_input_tokens": 1757,
+   "output_tokens": 192,
+   "cost_usd": 0.00016087
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 64,
+   "started_at": "2026-12-18T09:52:58.209694+00:00",
+   "seconds": 1.4350689589919057,
+   "input_tokens": 2472,
+   "cached_input_tokens": 2227,
+   "output_tokens": 148,
+   "cost_usd": 0.00012077
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 65,
+   "started_at": "2026-12-18T09:52:59.651793+00:00",
+   "seconds": 0.8195338330115192,
+   "input_tokens": 386,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 5.5100000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 65,
+   "started_at": "2026-12-18T09:53:00.474185+00:00",
+   "seconds": 3.288928207999561,
+   "input_tokens": 1769,
+   "cached_input_tokens": 0,
+   "output_tokens": 447,
+   "cost_usd": 0.0004004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 65,
+   "started_at": "2026-12-18T09:53:03.817921+00:00",
+   "seconds": 2.219221915991511,
+   "input_tokens": 2424,
+   "cached_input_tokens": 1766,
+   "output_tokens": 209,
+   "cost_usd": 0.00018795999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 66,
+   "started_at": "2026-12-18T09:53:06.281297+00:00",
+   "seconds": 0.975881250022212,
+   "input_tokens": 372,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 5.17e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 66,
+   "started_at": "2026-12-18T09:53:07.260177+00:00",
+   "seconds": 2.358916249999311,
+   "input_tokens": 1752,
+   "cached_input_tokens": 0,
+   "output_tokens": 231,
+   "cost_usd": 0.0002907
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 66,
+   "started_at": "2026-12-18T09:53:09.635508+00:00",
+   "seconds": 3.1586379170184955,
+   "input_tokens": 1945,
+   "cached_input_tokens": 1749,
+   "output_tokens": 352,
+   "cost_usd": 0.00021309
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 66,
+   "started_at": "2026-12-18T09:53:12.801703+00:00",
+   "seconds": 4.4928361249913,
+   "input_tokens": 2863,
+   "cached_input_tokens": 1942,
+   "output_tokens": 520,
+   "cost_usd": 0.00037151999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 66,
+   "started_at": "2026-12-18T09:53:17.302238+00:00",
+   "seconds": 2.2508448750013486,
+   "input_tokens": 3814,
+   "cached_input_tokens": 2860,
+   "output_tokens": 217,
+   "cost_usd": 0.0002325
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 66,
+   "started_at": "2026-12-18T09:53:19.569202+00:00",
+   "seconds": 2.1342484999913722,
+   "input_tokens": 3977,
+   "cached_input_tokens": 3811,
+   "output_tokens": 194,
+   "cost_usd": 0.00015171
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 66,
+   "started_at": "2026-12-18T09:53:21.768359+00:00",
+   "seconds": 4.339295542013133,
+   "input_tokens": 4124,
+   "cached_input_tokens": 3974,
+   "output_tokens": 462,
+   "cost_usd": 0.00028574
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 66,
+   "started_at": "2026-12-18T09:53:26.118755+00:00",
+   "seconds": 6.746659334021388,
+   "input_tokens": 4906,
+   "cached_input_tokens": 4121,
+   "output_tokens": 648,
+   "cost_usd": 0.00044371000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 66,
+   "started_at": "2026-12-18T09:53:42.868212+00:00",
+   "seconds": 4.232297332986491,
+   "input_tokens": 5082,
+   "cached_input_tokens": 4903,
+   "output_tokens": 451,
+   "cost_usd": 0.00029243
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 66,
+   "started_at": "2026-12-18T09:53:47.115098+00:00",
+   "seconds": 8.319224167003995,
+   "input_tokens": 5364,
+   "cached_input_tokens": 5079,
+   "output_tokens": 1049,
+   "cost_usd": 0.00060379
+  }
+ ],
+ "cost_usd": {
+  "session": 0.040564670000000004,
+  "background": 0
+ },
+ "benchmark": "bird_exploration/formula_1",
+ "model_alias": "luna",
+ "seed": 2,
+ "status": "complete",
+ "score": 0.2798,
+ "accuracy": 0.3181818181818182
+}

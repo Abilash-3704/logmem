@@ -1,0 +1,8580 @@
+{
+ "fact_diagnostics": {
+  "final_facts": [
+   {
+    "id": 12,
+    "claim": "Gabriel Tamas has overall_rating 75 in Player_Attributes on 2011-08-30 00:00:00 (year 2011); Player joins to Player_Attributes via player_api_id.",
+    "tables": [
+     "Player",
+     "Player_Attributes"
+    ],
+    "columns": [
+     "player_name",
+     "player_api_id",
+     "date",
+     "overall_rating"
+    ]
+   },
+   {
+    "id": 16,
+    "claim": "Player contains player_name and birthday; birthday values shown use the format YYYY-MM-DD HH:MM:SS. For Aaron Lennon (1987-04-16 00:00:00) and Abdelaziz Barrada (1989-06-19 00:00:00), the earlier birthday indicates Aaron Lennon is older.",
+    "tables": [
+     "Player"
+    ],
+    "columns": [
+     "player_name",
+     "birthday"
+    ]
+   },
+   {
+    "id": 17,
+    "claim": "Player contains height; the maximum height is 208, held by Kristof van Hout.",
+    "tables": [
+     "Player"
+    ],
+    "columns": [
+     "player_name",
+     "height"
+    ]
+   },
+   {
+    "id": 18,
+    "claim": "Player_Attributes contains preferred_foot and attacking_work_rate; a successful filter used preferred_foot = 'left' and attacking_work_rate = 'low'.",
+    "tables": [
+     "Player_Attributes"
+    ],
+    "columns": [
+     "preferred_foot",
+     "attacking_work_rate"
+    ]
+   },
+   {
+    "id": 19,
+    "claim": "Player_Attributes contains defensive_work_rate; a successful filter used defensive_work_rate = 'high'.",
+    "tables": [
+     "Player_Attributes"
+    ],
+    "columns": [
+     "defensive_work_rate"
+    ]
+   },
+   {
+    "id": 22,
+    "claim": "Pietro Marino's average overall_rating across matching Player_Attributes rows is 61.666666666666664.",
+    "tables": [
+     "Player",
+     "Player_Attributes"
+    ],
+    "columns": [
+     "player_name",
+     "player_api_id",
+     "overall_rating"
+    ]
+   },
+   {
+    "id": 23,
+    "claim": "Team joins to Team_Attributes via team_api_id. For Ajax, the highest chanceCreationPassing value is 67, classified as 'Risky' (the query also returned a class-specific maximum of 58 for 'Normal').",
+    "tables": [
+     "Team",
+     "Team_Attributes"
+    ],
+    "columns": [
+     "team_long_name",
+     "team_api_id",
+     "chanceCreationPassing",
+     "chanceCreationPassingClass"
+    ]
+   },
+   {
+    "id": 25,
+    "claim": "For Hannover 96, Team_Attributes has defenceAggressionClass 'Press' on a date matching '2015-09-10%'.",
+    "tables": [
+     "Team",
+     "Team_Attributes"
+    ],
+    "columns": [
+     "team_long_name",
+     "team_api_id",
+     "defenceAggressionClass",
+     "date"
+    ]
+   },
+   {
+    "id": 26,
+    "claim": "On 2013-07-12, Landon Donovan's overall_rating was 79 and Jordan Bowery's was 59; Donovan's rating was 25.31645569620253% higher than Bowery's.",
+    "tables": [
+     "Player",
+     "Player_Attributes"
+    ],
+    "columns": [
+     "player_name",
+     "player_api_id",
+     "date",
+     "overall_rating"
+    ]
+   },
+   {
+    "id": 30,
+    "claim": "Player_Attributes contains potential; the minimum potential value across its rows is 39.",
+    "tables": [
+     "Player_Attributes"
+    ],
+    "columns": [
+     "potential"
+    ]
+   },
+   {
+    "id": 33,
+    "claim": "For KSV Cercle Brugge, Team_Attributes has buildUpPlaySpeedClass 'Balanced' on 2010-02-22, 2011-02-22, 2013-09-20, 2014-09-19, and 2015-09-10, and 'Fast' on 2012-02-22.",
+    "tables": [
+     "Team",
+     "Team_Attributes"
+    ],
+    "columns": [
+     "team_long_name",
+     "team_api_id",
+     "date",
+     "buildUpPlaySpeedClass"
+    ]
+   },
+   {
+    "id": 34,
+    "claim": "Paris Saint-Germain has the highest observed away_team_goal in Match, with a maximum of 9; Match.away_team_api_id joins to Team.team_api_id to identify its team_long_name.",
+    "tables": [
+     "Match",
+     "Team"
+    ],
+    "columns": [
+     "away_team_goal",
+     "away_team_api_id",
+     "team_api_id",
+     "team_long_name"
+    ]
+   }
+  ],
+  "rejections": [
+   {
+    "session": 1,
+    "proposal": {
+     "id": 0,
+     "claim": "`Match` contains `league_id`, `season`, `home_team_goal`, and `away_team_goal`; `League` contains `id` and `name`. `Match.league_id` joins to `League.id`; match goal totals can be aggregated as `home_team_goal + away_team_goal`.",
+     "tables": [
+      "Match",
+      "League"
+     ],
+     "columns": [
+      "league_id",
+      "season",
+      "home_team_goal",
+      "away_team_goal",
+      "id",
+      "name"
+     ],
+     "first_turn": 4,
+     "last_turn": 7,
+     "status": "active"
+    },
+    "reason": "table 'Match' never appeared in a successful query of session 1"
+   },
+   {
+    "session": 4,
+    "proposal": {
+     "id": 0,
+     "claim": "The \"Match\" table has season, league_id, home_team_goal, and away_team_goal columns. season contains season strings such as '2015/2016'; league_id identifies the league; home_team_goal and away_team_goal are goals scored by the home and away sides.",
+     "tables": [
+      "Match"
+     ],
+     "columns": [
+      "season",
+      "league_id",
+      "home_team_goal",
+      "away_team_goal"
+     ],
+     "first_turn": 8,
+     "last_turn": 8,
+     "status": "active"
+    },
+    "reason": "table 'Match' never appeared in a successful query of session 4"
+   },
+   {
+    "session": 4,
+    "proposal": {
+     "id": 0,
+     "claim": "The \"League\" table has id and name columns; Match.league_id joins to League.id, and League.name stores the league name.",
+     "tables": [
+      "Match",
+      "League"
+     ],
+     "columns": [
+      "league_id",
+      "id",
+      "name"
+     ],
+     "first_turn": 8,
+     "last_turn": 8,
+     "status": "active"
+    },
+    "reason": "table 'Match' never appeared in a successful query of session 4"
+   },
+   {
+    "session": 5,
+    "proposal": {
+     "id": 0,
+     "claim": "Player.player_api_id joins Player_Attributes.player_api_id; the submitted query references Player.player_name and Player.birthday, and Player_Attributes.sprint_speed and Player_Attributes.date.",
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_api_id",
+      "player_name",
+      "birthday",
+      "sprint_speed",
+      "date"
+     ],
+     "first_turn": 6,
+     "last_turn": 6,
+     "status": "active"
+    },
+    "reason": "table 'Player' never appeared in a successful query of session 5"
+   },
+   {
+    "session": 7,
+    "proposal": {
+     "id": 0,
+     "claim": "Team_Attributes.buildUpPlaySpeed stores a team's build-up play speed; teams with values >50 and <60 are selected by that range condition.",
+     "tables": [
+      "Team_Attributes"
+     ],
+     "columns": [
+      "buildUpPlaySpeed"
+     ],
+     "first_turn": 6,
+     "last_turn": 6,
+     "status": "active"
+    },
+    "reason": "table 'Team_Attributes' never appeared in a successful query of session 7"
+   },
+   {
+    "session": 7,
+    "proposal": {
+     "id": 0,
+     "claim": "Team_Attributes.team_fifa_api_id identifies teams by FIFA API ID and can be selected from Team_Attributes for teams matching a buildUpPlaySpeed filter.",
+     "tables": [
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_fifa_api_id",
+      "buildUpPlaySpeed"
+     ],
+     "first_turn": 6,
+     "last_turn": 6,
+     "status": "active"
+    },
+    "reason": "table 'Team_Attributes' never appeared in a successful query of session 7"
+   },
+   {
+    "session": 8,
+    "proposal": {
+     "id": 0,
+     "claim": "Team_Attributes has team_api_id, date, and buildUpPlayPassing; it joins Team on team_api_id, and Team.team_long_name provides the team long name. Filtering Team_Attributes.date with strftime('%Y', date) = '2012' was used successfully.",
+     "tables": [
+      "Team_Attributes",
+      "Team"
+     ],
+     "columns": [
+      "team_api_id",
+      "date",
+      "buildUpPlayPassing",
+      "team_long_name"
+     ],
+     "first_turn": 6,
+     "last_turn": 6,
+     "status": "active"
+    },
+    "reason": "table 'Team_Attributes' never appeared in a successful query of session 8"
+   },
+   {
+    "session": 10,
+    "proposal": {
+     "id": 0,
+     "claim": "Player_Attributes.long_shots is averaged across attribute records for a player; join Player_Attributes to Player on player_fifa_api_id and filter Player.player_name to identify the player.",
+     "tables": [
+      "Player_Attributes",
+      "Player"
+     ],
+     "columns": [
+      "long_shots",
+      "player_fifa_api_id",
+      "player_name"
+     ],
+     "first_turn": 6,
+     "last_turn": 7,
+     "status": "active"
+    },
+    "reason": "table 'Player_Attributes' never appeared in a successful query of session 10"
+   },
+   {
+    "session": 11,
+    "proposal": {
+     "id": 0,
+     "claim": "Player stores player names in Player.player_name and heights in Player.height; player_fifa_api_id identifies players and joins to Player_Attributes.player_fifa_api_id, where heading_accuracy is stored.",
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "height",
+      "player_fifa_api_id",
+      "heading_accuracy"
+     ],
+     "first_turn": 6,
+     "last_turn": 7,
+     "status": "active"
+    },
+    "reason": "table 'Player' never appeared in a successful query of session 11"
+   },
+   {
+    "session": 12,
+    "proposal": {
+     "id": 0,
+     "claim": "League has id and name; Match has league_id, season, home_team_goal, and away_team_goal. Match.league_id joins to League.id. In the 2009/2010 season, leagues were grouped by League.id/name and compared by AVG(home_team_goal) > AVG(away_team_goal).",
+     "tables": [
+      "League",
+      "Match"
+     ],
+     "columns": [
+      "id",
+      "name",
+      "league_id",
+      "season",
+      "home_team_goal",
+      "away_team_goal"
+     ],
+     "first_turn": 8,
+     "last_turn": 10,
+     "status": "active"
+    },
+    "reason": "column 'id' never appeared in a successful query of session 12"
+   },
+   {
+    "session": 13,
+    "proposal": {
+     "id": 0,
+     "claim": "Player.birthday is a string/date-like value whose first seven characters can be filtered as YYYY-MM (e.g. '1970-10') to select players born in that year and month; Player.player_name identifies the returned players.",
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "birthday",
+      "player_name"
+     ],
+     "first_turn": 4,
+     "last_turn": 5,
+     "status": "active"
+    },
+    "reason": "table 'Player' never appeared in a successful query of session 13"
+   },
+   {
+    "session": 15,
+    "proposal": {
+     "id": 0,
+     "claim": "Country joins to Match via Country.id = Match.country_id; home-goal averages can be calculated as SUM(Match.home_team_goal) / COUNT(DISTINCT Match.id), filtered by Country.name and Match.season.",
+     "tables": [
+      "Country",
+      "Match"
+     ],
+     "columns": [
+      "id",
+      "country_id",
+      "home_team_goal",
+      "name",
+      "season"
+     ],
+     "first_turn": 6,
+     "last_turn": 6,
+     "status": "active"
+    },
+    "reason": "column 'id' never appeared in a successful query of session 15"
+   },
+   {
+    "session": 17,
+    "proposal": {
+     "id": 0,
+     "claim": "Player.height is used as a numeric player-height field; filtering Player.height > 170 with Player_Attributes rows dated 2010\u20132015 produced the correct average overall_rating query.",
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "height",
+      "player_api_id",
+      "date",
+      "overall_rating",
+      "id"
+     ],
+     "first_turn": 4,
+     "last_turn": 5,
+     "status": "active"
+    },
+    "reason": "table 'Player' never appeared in a successful query of session 17"
+   },
+   {
+    "session": 18,
+    "proposal": {
+     "id": 0,
+     "claim": "Player_Attributes contains ball_control scores; player-specific averages can be calculated by joining Player to Player_Attributes on player_api_id and filtering Player.player_name.",
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "ball_control",
+      "player_api_id",
+      "player_name"
+     ],
+     "first_turn": 6,
+     "last_turn": 7,
+     "status": "active"
+    },
+    "reason": "column 'ball_control' never appeared in a successful query of session 18"
+   },
+   {
+    "session": 23,
+    "proposal": {
+     "id": 0,
+     "claim": "Player_Attributes contains volleys and dribbling; players with both scores greater than 70 can be listed by joining Player to Player_Attributes on player_api_id.",
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "volleys",
+      "dribbling"
+     ],
+     "first_turn": 4,
+     "last_turn": 4,
+     "status": "active"
+    },
+    "reason": "table 'Player' never appeared in a successful query of session 23"
+   },
+   {
+    "session": 24,
+    "proposal": {
+     "id": 0,
+     "claim": "Match joins to League through Match.league_id = League.id; League.name identifies the league, and Match.date supports month filtering with SUBSTR(date, 1, 7).",
+     "tables": [
+      "Match",
+      "League"
+     ],
+     "columns": [
+      "league_id",
+      "id",
+      "name",
+      "date"
+     ],
+     "first_turn": 4,
+     "last_turn": 4,
+     "status": "active"
+    },
+    "reason": "table 'Match' never appeared in a successful query of session 24"
+   },
+   {
+    "session": 33,
+    "proposal": {
+     "id": 0,
+     "claim": "Team_Attributes contains buildUpPlayPassingClass; it can be queried for a team/date by joining Team on team_api_id and filtering Team_Attributes.date.",
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "buildUpPlayPassingClass",
+      "team_api_id",
+      "team_long_name",
+      "date"
+     ],
+     "first_turn": 4,
+     "last_turn": 5,
+     "status": "active"
+    },
+    "reason": "table 'Team' never appeared in a successful query of session 33"
+   },
+   {
+    "session": 39,
+    "proposal": {
+     "id": 0,
+     "claim": "Players with attacking_work_rate = 'high' can be identified by joining Player_Attributes to Player on player_api_id and selecting Player.player_name.",
+     "tables": [
+      "Player_Attributes",
+      "Player"
+     ],
+     "columns": [
+      "attacking_work_rate",
+      "player_api_id",
+      "player_name"
+     ],
+     "first_turn": 4,
+     "last_turn": 4,
+     "status": "active"
+    },
+    "reason": "table 'Player_Attributes' never appeared in a successful query of session 39"
+   },
+   {
+    "session": 40,
+    "proposal": {
+     "id": 0,
+     "claim": "Team contains team_short_name; it can be selected for teams whose joined Team_Attributes row has chanceCreationPassingClass = 'Safe'.",
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_short_name",
+      "team_api_id",
+      "chanceCreationPassingClass"
+     ],
+     "first_turn": 4,
+     "last_turn": 5,
+     "status": "active"
+    },
+    "reason": "table 'Team' never appeared in a successful query of session 40"
+   },
+   {
+    "session": 42,
+    "proposal": {
+     "id": 0,
+     "claim": "Player_Attributes contains jumping scores and an id column; jumping can be selected for rows identified by id (the query used ids 6 and 23).",
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "jumping",
+      "id"
+     ],
+     "first_turn": 4,
+     "last_turn": 7,
+     "status": "active"
+    },
+    "reason": "column 'jumping' never appeared in a successful query of session 42"
+   },
+   {
+    "session": 44,
+    "proposal": {
+     "id": 0,
+     "claim": "Player_Attributes contains the crossing column; a submitted query used it with MAX(crossing).",
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "crossing"
+     ],
+     "first_turn": 6,
+     "last_turn": 6,
+     "status": "active"
+    },
+    "reason": "table 'Player_Attributes' never appeared in a successful query of session 44"
+   },
+   {
+    "session": 45,
+    "proposal": {
+     "id": 0,
+     "claim": "Match joins to League via Match.league_id = League.id. Match.date can be filtered by a date prefix, and Match.home_team_goal and Match.away_team_goal are the home and away final-score fields; League.name identifies the league.",
+     "tables": [
+      "Match",
+      "League"
+     ],
+     "columns": [
+      "league_id",
+      "id",
+      "date",
+      "home_team_goal",
+      "away_team_goal",
+      "name"
+     ],
+     "first_turn": 4,
+     "last_turn": 5,
+     "status": "active"
+    },
+    "reason": "table 'Match' never appeared in a successful query of session 45"
+   },
+   {
+    "session": 47,
+    "proposal": {
+     "id": 0,
+     "claim": "The maximum Player.weight is 243, shared by Kristof van Hout and Tim Wiese. Player_Attributes has finishing and curve values for these players that vary by date; among the returned records, Kristof van Hout had finishing 13 and curve 13 on 2015-10-30, and Tim Wiese had finishing 12 and curve 15 on 2015-09-25.",
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "weight",
+      "player_api_id",
+      "date",
+      "finishing",
+      "curve"
+     ],
+     "first_turn": 4,
+     "last_turn": 5,
+     "status": "active"
+    },
+    "reason": "claim is empty or longer than 300 characters"
+   },
+   {
+    "session": 51,
+    "proposal": {
+     "id": 0,
+     "claim": "A successful percentage calculation joined Player_Attributes to Player on player_api_id, counting records where Player.height < 180 and Player_Attributes.overall_rating > 70 in the numerator and dividing by COUNT(Player_Attributes.id) for the denominator.",
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "height",
+      "overall_rating",
+      "player_api_id",
+      "id"
+     ],
+     "first_turn": 4,
+     "last_turn": 6,
+     "status": "active"
+    },
+    "reason": "column 'height' never appeared in a successful query of session 51"
+   }
+  ],
+  "evictions": [],
+  "drops": []
+ },
+ "artifact_type": "logmem_run",
+ "format_version": 1,
+ "memory_setup": "logmem",
+ "model": "gpt-6-luna",
+ "code_commit": "75f19f0a4bb1acc9d28d30214a81a34f129d5f89",
+ "result_cap_chars": 50000,
+ "questions": [
+  {
+   "number": 1,
+   "first_step_seconds": 1.731565916998079,
+   "first_step_memory_seconds": 0.0006478750146925449,
+   "memory_seconds": 0.0006478750146925449,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0005484000000000001,
+    "background": 0.0002918
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.731565916998079,
+     "memory_seconds": 0.0006478750146925449,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9203800830000546
+      },
+      {
+       "kind": "action",
+       "seconds": 0.8075847500003874
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.7180986249877606,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7165904579742346
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 2,
+   "first_step_seconds": 1.9170374580135103,
+   "first_step_memory_seconds": 0.0007429159886669368,
+   "memory_seconds": 0.0007429159886669368,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0006450000000000001,
+    "background": 0.0002105
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9170374580135103,
+     "memory_seconds": 0.0007429159886669368,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9047829580085818
+      },
+      {
+       "kind": "action",
+       "seconds": 1.0085029999900144
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.844503000000259,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.8427729170070961
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 3,
+   "first_step_seconds": 1.8159077080199495,
+   "first_step_memory_seconds": 5.3041992941871285e-05,
+   "memory_seconds": 5.3041992941871285e-05,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0006268000000000001,
+    "background": 0.00019669999999999998
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8159077080199495,
+     "memory_seconds": 5.3041992941871285e-05,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.7076326250098646
+      },
+      {
+       "kind": "action",
+       "seconds": 1.105371167010162
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.724865875003161,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7234736669925041
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 4,
+   "first_step_seconds": 5.581975750013953,
+   "first_step_memory_seconds": 0.0054467510199174285,
+   "memory_seconds": 0.0054467510199174285,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0005543000000000001,
+    "background": 0.00032170000000000007
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.581975750013953,
+     "memory_seconds": 0.0054467510199174285,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0507048750005197
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9421473330003209
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9091799999878276
+      },
+      {
+       "kind": "action",
+       "seconds": 2.6674999160168227
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 5,
+   "first_step_seconds": 1.7981727920123376,
+   "first_step_memory_seconds": 0.0012599579931702465,
+   "memory_seconds": 0.0012599579931702465,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0008387000000000001,
+    "background": 0.00040839999999999995
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.7981727920123376,
+     "memory_seconds": 0.0012599579931702465,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.8924270419811364
+      },
+      {
+       "kind": "action",
+       "seconds": 0.9004710419976618
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.638455416978104,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.636177625012351
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 6,
+   "first_step_seconds": 6.699645082990173,
+   "first_step_memory_seconds": 0.003659750014776364,
+   "memory_seconds": 0.003659750014776364,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0007283200000000001,
+    "background": 0.00044530000000000004
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 6.699645082990173,
+     "memory_seconds": 0.003659750014776364,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.7568324160238262
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9630431669938844
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.722143250022782
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.065322542010108
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9733493750100024
+      },
+      {
+       "kind": "action",
+       "seconds": 2.201715500006685
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 7,
+   "first_step_seconds": 2.285096874984447,
+   "first_step_memory_seconds": 0.0010013330029323697,
+   "memory_seconds": 0.0010013330029323697,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0005706,
+    "background": 0.00027689999999999995
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.285096874984447,
+     "memory_seconds": 0.0010013330029323697,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9174222080036998
+      },
+      {
+       "kind": "action",
+       "seconds": 1.362995041999966
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.7490851249895059,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.7473655419889838
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 8,
+   "first_step_seconds": 2.0037339580012485,
+   "first_step_memory_seconds": 0.0012868339836131781,
+   "memory_seconds": 0.0012868339836131781,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00059288,
+    "background": 0.0003145
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.0037339580012485,
+     "memory_seconds": 0.0012868339836131781,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0154307909833733
+      },
+      {
+       "kind": "action",
+       "seconds": 0.9836194999807049
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.9837352500180714,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9820931660069618
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 9,
+   "first_step_seconds": 1.7081689589831512,
+   "first_step_memory_seconds": 0.0008175419934559613,
+   "memory_seconds": 0.0008175419934559613,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0005766,
+    "background": 0.0002963
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.7081689589831512,
+     "memory_seconds": 0.0008175419934559613,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.803898666985333
+      },
+      {
+       "kind": "action",
+       "seconds": 0.8991566660115495
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.1424399579991587,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1413461670163088
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 10,
+   "first_step_seconds": 1.7205407079891302,
+   "first_step_memory_seconds": 0.0013030409754719585,
+   "memory_seconds": 0.0013030409754719585,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00048650999999999995,
+    "background": 0.0002972
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.7205407079891302,
+     "memory_seconds": 0.0013030409754719585,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.7846256670018192
+      },
+      {
+       "kind": "action",
+       "seconds": 0.9312815830053296
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 0.9234459160070401,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9210852910182439
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 11,
+   "first_step_seconds": 1.9455037089937832,
+   "first_step_memory_seconds": 0.0013256249949336052,
+   "memory_seconds": 0.0013256249949336052,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0006304,
+    "background": 0.00031739999999999996
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9455037089937832,
+     "memory_seconds": 0.0013256249949336052,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0051730410195887
+      },
+      {
+       "kind": "action",
+       "seconds": 0.9327586669824086
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.9183362910116557,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9168183750007302
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 12,
+   "first_step_seconds": 4.226400749990717,
+   "first_step_memory_seconds": 0.002600250008981675,
+   "memory_seconds": 0.002600250008981675,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0006332200000000001,
+    "background": 0.00047860000000000003
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.226400749990717,
+     "memory_seconds": 0.002600250008981675,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9770022910088301
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0037828749918845
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9406330420169979
+      },
+      {
+       "kind": "action",
+       "seconds": 1.2948260840203147
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' AND name LIKE '%League%' OR name LIKE '%Match%'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.4343136670067906,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4321913750027306
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 13,
+   "first_step_seconds": 2.8695682500256225,
+   "first_step_memory_seconds": 0.0009093339904211462,
+   "memory_seconds": 0.0009093339904211462,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0003232,
+    "background": 0.00027089999999999997
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.8695682500256225,
+     "memory_seconds": 0.0009093339904211462,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9467650419974234
+      },
+      {
+       "kind": "action",
+       "seconds": 1.9166847500018775
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 14,
+   "first_step_seconds": 4.525070207979297,
+   "first_step_memory_seconds": 0.0017715419817250222,
+   "memory_seconds": 0.0017715419817250222,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.0006994600000000001,
+    "background": 0.00034260000000000003
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.525070207979297,
+     "memory_seconds": 0.0017715419817250222,
+     "memory_calls": 2,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.8230983749963343
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.8588704580033664
+      },
+      {
+       "kind": "action",
+       "seconds": 0.8357160000014119
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.2065863340103533,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2046341249952093
+      }
+     ],
+     "sql": "SELECT p.player_name, a.date, a.overall_rating FROM Player p JOIN Player_Attributes a ON a.player_api_id=p.player_api_id WHERE p.player_name LIKE '%Gabriel Tamas%' AND strftime('%Y', a.date)='2011'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.0465617079753429,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.044430583016947
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 15,
+   "first_step_seconds": 6.0033929589844774,
+   "first_step_memory_seconds": 0.0006357499805744737,
+   "memory_seconds": 0.0006357499805744737,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00075378,
+    "background": 0.0003433
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 6.0033929589844774,
+     "memory_seconds": 0.0006357499805744737,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.8786805419949815
+      },
+      {
+       "kind": "action",
+       "seconds": 5.120193957991432
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' AND name IN ('Country','League','Match')"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.0341553750040475,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.032609791989671
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 16,
+   "first_step_seconds": 1.8661461660230998,
+   "first_step_memory_seconds": 0.0013125419791322201,
+   "memory_seconds": 0.0013125419791322201,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00062902,
+    "background": 0.00026710000000000004
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.8661461660230998,
+     "memory_seconds": 0.0013125419791322201,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9510036669962574
+      },
+      {
+       "kind": "action",
+       "seconds": 0.9096180410124362
+      }
+     ],
+     "sql": "SELECT sql FROM sqlite_master WHERE type='table' AND name IN ('Player','Player_Attributes')"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.406374125013826,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 4.404043749993434
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 17,
+   "first_step_seconds": 2.2226803340017796,
+   "first_step_memory_seconds": 0.0010779999720398337,
+   "memory_seconds": 0.0010779999720398337,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00033430000000000005,
+    "background": 0.000342
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.2226803340017796,
+     "memory_seconds": 0.0010779999720398337,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.056809958012309
+      },
+      {
+       "kind": "action",
+       "seconds": 1.1608701669902075
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 18,
+   "first_step_seconds": 1.763013833988225,
+   "first_step_memory_seconds": 0.0009390000195708126,
+   "memory_seconds": 0.0009390000195708126,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00049103,
+    "background": 0.00032930000000000004
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.763013833988225,
+     "memory_seconds": 0.0009390000195708126,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.7358426249993499
+      },
+      {
+       "kind": "action",
+       "seconds": 1.0233394590031821
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' AND name IN ('Player','Player_Attributes')"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.7253779579768889,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.723260750004556
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 19,
+   "first_step_seconds": 1.9462765420030337,
+   "first_step_memory_seconds": 0.0015659580240026116,
+   "memory_seconds": 0.0015659580240026116,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00033574,
+    "background": 0.00021920000000000002
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9462765420030337,
+     "memory_seconds": 0.0015659580240026116,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9600999169924762
+      },
+      {
+       "kind": "action",
+       "seconds": 0.9808376249857247
+      }
+     ],
+     "sql": "SELECT player_name, birthday FROM Player WHERE player_name IN ('Aaron Lennon','Abdelaziz Barrada')"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.4327909169951454,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4305335000099149
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 20,
+   "first_step_seconds": 1.953575291991001,
+   "first_step_memory_seconds": 0.0014436249912250787,
+   "memory_seconds": 0.0014436249912250787,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00038102000000000003,
+    "background": 0.00023870000000000003
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.953575291991001,
+     "memory_seconds": 0.0014436249912250787,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9147896250069607
+      },
+      {
+       "kind": "action",
+       "seconds": 1.0330853750056121
+      }
+     ],
+     "sql": "SELECT player_name, height FROM Player WHERE height = (SELECT MAX(height) FROM Player)"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.0081862910010386,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.006666542001767
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 21,
+   "first_step_seconds": 1.924311167007545,
+   "first_step_memory_seconds": 0.001041042007273063,
+   "memory_seconds": 0.001041042007273063,
+   "exploratory_queries": 4,
+   "cost_usd": {
+    "session": 0.00086494,
+    "background": 0.000559
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.924311167007545,
+     "memory_seconds": 0.001041042007273063,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.8787806250038557
+      },
+      {
+       "kind": "action",
+       "seconds": 1.0406946250004694
+      }
+     ],
+     "sql": "SELECT COUNT(*) FROM Player WHERE preferred_foot = 'left' AND attacking_work_rate = 'low'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.1348368749895599,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1333105829835404
+      }
+     ],
+     "sql": "PRAGMA table_info(Player)"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 0.9282399580115452,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 0.9262593339954037
+      }
+     ],
+     "sql": "PRAGMA table_info(Player_Attributes)"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.6141112920013256,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6118035000108648
+      }
+     ],
+     "sql": "SELECT COUNT(DISTINCT player_api_id) FROM Player_Attributes WHERE preferred_foot = 'left' AND attacking_work_rate = 'low'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.6580163330072537,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.65565820800839
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 22,
+   "first_step_seconds": 2.427437042002566,
+   "first_step_memory_seconds": 0.0021276670158840716,
+   "memory_seconds": 0.0021276670158840716,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00042538000000000005,
+    "background": 0.00030370000000000006
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.427437042002566,
+     "memory_seconds": 0.0021276670158840716,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.2719751249824185
+      },
+      {
+       "kind": "action",
+       "seconds": 1.1494862500112504
+      }
+     ],
+     "sql": "SELECT p.player_name, COUNT(DISTINCT a.player_api_id) FROM Player p JOIN Player_Attributes a ON a.player_api_id=p.player_api_id WHERE strftime('%Y',p.birthday)<'1986' AND a.defensive_work_rate='high' GROUP BY p.player_name LIMIT 5"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.7500955830037128,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7483600419946015
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 23,
+   "first_step_seconds": 2.9187432920152787,
+   "first_step_memory_seconds": 0.001032625004881993,
+   "memory_seconds": 0.001032625004881993,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00035501,
+    "background": 0.0002985
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.9187432920152787,
+     "memory_seconds": 0.001032625004881993,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9354743339936249
+      },
+      {
+       "kind": "action",
+       "seconds": 1.9797392500040587
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 24,
+   "first_step_seconds": 2.8461455419892445,
+   "first_step_memory_seconds": 0.0008535420056432486,
+   "memory_seconds": 0.0008535420056432486,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00029201,
+    "background": 0.0002883
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.8461455419892445,
+     "memory_seconds": 0.0008535420056432486,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.3315750829933677
+      },
+      {
+       "kind": "action",
+       "seconds": 1.5093967909924686
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 25,
+   "first_step_seconds": 3.777600832981989,
+   "first_step_memory_seconds": 0.0007612500048708171,
+   "memory_seconds": 0.0007612500048708171,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00030256,
+    "background": 0.00026339999999999995
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.777600832981989,
+     "memory_seconds": 0.0007612500048708171,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0650620000087656
+      },
+      {
+       "kind": "action",
+       "seconds": 2.708158082998125
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 26,
+   "first_step_seconds": 3.4025434169743676,
+   "first_step_memory_seconds": 0.0009486669732723385,
+   "memory_seconds": 0.0009486669732723385,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00080787,
+    "background": 0.0004914
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.4025434169743676,
+     "memory_seconds": 0.0009486669732723385,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0080334579979535
+      },
+      {
+       "kind": "action",
+       "seconds": 2.390413083980093
+      }
+     ],
+     "sql": "SELECT p.player_name, a.date, a.overall_rating FROM Player p JOIN Player_Attributes a ON a.player_api_id = p.player_api_id WHERE p.player_name IN ('Ariel Borysiuk','Paulin Puel') ORDER BY p.player_name, a.date DESC LIMIT 20"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.165010208991589,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.163136832998134
+      }
+     ],
+     "sql": "SELECT p.player_name, a.date, a.overall_rating FROM Player p JOIN Player_Attributes a ON a.player_api_id = p.player_api_id WHERE p.player_name IN ('Ariel Borysiuk','Paulin Puel') ORDER BY p.player_name, a.date DESC"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.7016031660023145,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.7004278330132365
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 27,
+   "first_step_seconds": 1.9707984580018092,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00024837000000000004,
+    "background": 0.00026060000000000005
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9707984580018092,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9684883340087254
+      }
+     ],
+     "sql": "SELECT AVG(pa.overall_rating) AS average_overall_rating FROM Player p JOIN Player_Attributes pa ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Pietro Marino';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.0925600419868715,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0911614999931771
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 28,
+   "first_step_seconds": 2.675328500015894,
+   "first_step_memory_seconds": 0.0007045409874990582,
+   "memory_seconds": 0.0007045409874990582,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00036031,
+    "background": 0.00031489999999999996
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.675328500015894,
+     "memory_seconds": 0.0007045409874990582,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9078271670150571
+      },
+      {
+       "kind": "action",
+       "seconds": 1.7640343339880928
+      }
+     ],
+     "sql": "SELECT t.team_long_name, MAX(ta.chanceCreationPassing) AS max_passing, ta.chanceCreationPassingClass FROM Team t JOIN Team_Attributes ta ON ta.team_api_id = t.team_api_id WHERE t.team_long_name = 'Ajax' GROUP BY ta.chanceCreationPassingClass ORDER BY max_passing DESC LIMIT 10;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.6817297500092536,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.6795824579894543
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 29,
+   "first_step_seconds": 3.560160082997754,
+   "first_step_memory_seconds": 0.001654541993048042,
+   "memory_seconds": 0.001654541993048042,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00041144,
+    "background": 0.0002831
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.560160082997754,
+     "memory_seconds": 0.001654541993048042,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.8858294999809004
+      },
+      {
+       "kind": "action",
+       "seconds": 2.6683485840039793
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 30,
+   "first_step_seconds": 1.7954490840202197,
+   "first_step_memory_seconds": 0.0017663750040810555,
+   "memory_seconds": 0.0017663750040810555,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.000246,
+    "background": 0.000294
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.7954490840202197,
+     "memory_seconds": 0.0017663750040810555,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.8066937919938937
+      },
+      {
+       "kind": "action",
+       "seconds": 0.9824765420053154
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 31,
+   "first_step_seconds": 3.196562917000847,
+   "first_step_memory_seconds": 0.0006626249814871699,
+   "memory_seconds": 0.0006626249814871699,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00022915,
+    "background": 0.00026839999999999996
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.196562917000847,
+     "memory_seconds": 0.0006626249814871699,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1438257909903768
+      },
+      {
+       "kind": "action",
+       "seconds": 2.0494267500180285
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 32,
+   "first_step_seconds": 2.264253875007853,
+   "first_step_memory_seconds": 0.0013194999773986638,
+   "memory_seconds": 0.0013194999773986638,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00023637,
+    "background": 0.00031270000000000007
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.264253875007853,
+     "memory_seconds": 0.0013194999773986638,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9587123329984024
+      },
+      {
+       "kind": "action",
+       "seconds": 1.3013148329919204
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 33,
+   "first_step_seconds": 2.095185832993593,
+   "first_step_memory_seconds": 0.0012392500066198409,
+   "memory_seconds": 0.0012392500066198409,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00021067000000000001,
+    "background": 0.0003505
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.095185832993593,
+     "memory_seconds": 0.0012392500066198409,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0359440830070525
+      },
+      {
+       "kind": "action",
+       "seconds": 1.0536653330200352
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 34,
+   "first_step_seconds": 2.3270321249729022,
+   "first_step_memory_seconds": 0.0015640830097254366,
+   "memory_seconds": 0.0015640830097254366,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00027334,
+    "background": 0.0003335
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.3270321249729022,
+     "memory_seconds": 0.0015640830097254366,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.057705333980266
+      },
+      {
+       "kind": "action",
+       "seconds": 1.2630155840015505
+      }
+     ],
+     "sql": "SELECT ta.defenceAggressionClass FROM Team t JOIN Team_Attributes ta ON ta.team_api_id=t.team_api_id WHERE t.team_long_name='Hannover 96' AND ta.date LIKE '2015-09-10%'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.0861058340233285,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0842338749789633
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 35,
+   "first_step_seconds": 2.0088939589913934,
+   "first_step_memory_seconds": 0.001696833991445601,
+   "memory_seconds": 0.001696833991445601,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00038999000000000005,
+    "background": 0.0002938
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.0088939589913934,
+     "memory_seconds": 0.001696833991445601,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.7546353749930859
+      },
+      {
+       "kind": "action",
+       "seconds": 1.2486275419942103
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 36,
+   "first_step_seconds": 2.2280158330104314,
+   "first_step_memory_seconds": 0.001807207998353988,
+   "memory_seconds": 0.001807207998353988,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00037267,
+    "background": 0.000354
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.2280158330104314,
+     "memory_seconds": 0.001807207998353988,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.8052301249990705
+      },
+      {
+       "kind": "action",
+       "seconds": 1.4170255409844685
+      }
+     ],
+     "sql": "SELECT p.player_name, a.date, a.overall_rating FROM Player p JOIN Player_Attributes a ON a.player_api_id=p.player_api_id WHERE p.player_name IN ('Landon Donovan','Jordan Bowery') AND date(a.date)='2013-07-12'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.7921613340149634,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7910496250260621
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 37,
+   "first_step_seconds": 3.051510666991817,
+   "first_step_memory_seconds": 0.0007805839995853603,
+   "memory_seconds": 0.0007805839995853603,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00037676,
+    "background": 0.0002573
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.051510666991817,
+     "memory_seconds": 0.0007805839995853603,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0171837079979014
+      },
+      {
+       "kind": "action",
+       "seconds": 2.030410834006034
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 38,
+   "first_step_seconds": 1.9892368750006426,
+   "first_step_memory_seconds": 0.0018343749979976565,
+   "memory_seconds": 0.0018343749979976565,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00023586,
+    "background": 0.00030910000000000003
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.9892368750006426,
+     "memory_seconds": 0.0018343749979976565,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9276940829877276
+      },
+      {
+       "kind": "action",
+       "seconds": 1.0552830419910606
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 39,
+   "first_step_seconds": 3.566040542005794,
+   "first_step_memory_seconds": 0.0008370839932467788,
+   "memory_seconds": 0.0008370839932467788,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00032167999999999997,
+    "background": 0.0003701
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.566040542005794,
+     "memory_seconds": 0.0008370839932467788,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1633332920027897
+      },
+      {
+       "kind": "action",
+       "seconds": 2.398884915979579
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 40,
+   "first_step_seconds": 2.993358415988041,
+   "first_step_memory_seconds": 0.0006850420031696558,
+   "memory_seconds": 0.0006850420031696558,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00017999000000000002,
+    "background": 0.0003434
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.993358415988041,
+     "memory_seconds": 0.0006850420031696558,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.8908451249881182
+      },
+      {
+       "kind": "action",
+       "seconds": 2.097564959025476
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 41,
+   "first_step_seconds": 3.643983916990692,
+   "first_step_memory_seconds": 0.0013919170014560223,
+   "memory_seconds": 0.0013919170014560223,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00022044000000000002,
+    "background": 0.0002975
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.643983916990692,
+     "memory_seconds": 0.0013919170014560223,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9384813329961617
+      },
+      {
+       "kind": "action",
+       "seconds": 2.6999729170056526
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 42,
+   "first_step_seconds": 1.9853382910077926,
+   "first_step_memory_seconds": 0.001908999984152615,
+   "memory_seconds": 0.001908999984152615,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00044131000000000004,
+    "background": 0.0004046
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9853382910077926,
+     "memory_seconds": 0.001908999984152615,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9713777499855496
+      },
+      {
+       "kind": "action",
+       "seconds": 1.0069250829983503
+      }
+     ],
+     "sql": "PRAGMA table_info(Player_Attributes)"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.4581262500141747,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.4558301249926444
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 43,
+   "first_step_seconds": 4.124496000004001,
+   "first_step_memory_seconds": 0.0016980000073090196,
+   "memory_seconds": 0.0016980000073090196,
+   "exploratory_queries": 3,
+   "cost_usd": {
+    "session": 0.00105963,
+    "background": 0.00046560000000000004
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 4.124496000004001,
+     "memory_seconds": 0.0016980000073090196,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9204584159888327
+      },
+      {
+       "kind": "action",
+       "seconds": 3.197934374999022
+      }
+     ],
+     "sql": "SELECT MIN(potential) AS min_potential FROM Player_Attributes;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.0557252090075053,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.0537969160068315
+      }
+     ],
+     "sql": "SELECT player_api_id, potential, preferred_foot FROM Player_Attributes WHERE potential = (SELECT MIN(potential) FROM Player_Attributes) AND preferred_foot = 'right' LIMIT 50;"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.3204251249844674,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.318562041997211
+      }
+     ],
+     "sql": "SELECT player_api_id, MIN(potential) AS potential FROM Player_Attributes WHERE preferred_foot='right' GROUP BY player_api_id ORDER BY potential ASC, player_api_id ASC LIMIT 4;"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.0352645829843823,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.0333919580152724
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 44,
+   "first_step_seconds": 5.605266665981617,
+   "first_step_memory_seconds": 0.0028042499907314777,
+   "memory_seconds": 0.0028042499907314777,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0007037300000000001,
+    "background": 0.0004128
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.605266665981617,
+     "memory_seconds": 0.0028042499907314777,
+     "memory_calls": 2,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.5106097499956377
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.5324622920015827
+      },
+      {
+       "kind": "action",
+       "seconds": 2.5534015420125797
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 30,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "potential"
+     ]
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 45,
+   "first_step_seconds": 2.6823776249948423,
+   "first_step_memory_seconds": 0.0011329999833833426,
+   "memory_seconds": 0.0011329999833833426,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00025927000000000003,
+    "background": 0.00038570000000000005
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.6823776249948423,
+     "memory_seconds": 0.0011329999833833426,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1351288750011008
+      },
+      {
+       "kind": "action",
+       "seconds": 1.5412780420156196
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 30,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "potential"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 46,
+   "first_step_seconds": 3.0242714999767486,
+   "first_step_memory_seconds": 0.0007643749995622784,
+   "memory_seconds": 0.0007643749995622784,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00052508,
+    "background": 0.0004458
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.0242714999767486,
+     "memory_seconds": 0.0007643749995622784,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0078295829880517
+      },
+      {
+       "kind": "action",
+       "seconds": 2.013610082998639
+      }
+     ],
+     "sql": "SELECT DISTINCT ta.buildUpPlaySpeedClass FROM Team t JOIN Team_Attributes ta ON ta.team_api_id=t.team_api_id WHERE t.team_long_name='KSV Cercle Brugge'"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.467940374976024,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.4661562500114087
+      }
+     ],
+     "sql": "SELECT ta.date, ta.buildUpPlaySpeedClass FROM Team t JOIN Team_Attributes ta ON ta.team_api_id=t.team_api_id WHERE t.team_long_name='KSV Cercle Brugge' ORDER BY ta.date"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.5266356250212993,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 2.5243819579773117
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 30,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "potential"
+     ]
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 47,
+   "first_step_seconds": 3.614211583015276,
+   "first_step_memory_seconds": 0.0019040830084122717,
+   "memory_seconds": 0.0019040830084122717,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0009705200000000001,
+    "background": 0.0006764000000000001
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 3.614211583015276,
+     "memory_seconds": 0.0019040830084122717,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9341826659801882
+      },
+      {
+       "kind": "action",
+       "seconds": 2.6736109160119668
+      }
+     ],
+     "sql": "SELECT p.player_name, p.weight, p.player_api_id, a.date, a.finishing, a.curve FROM Player p JOIN Player_Attributes a ON a.player_api_id=p.player_api_id WHERE p.weight=(SELECT MAX(weight) FROM Player) ORDER BY a.date DESC LIMIT 50"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.9003656250133645,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 5.898364000022411
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 30,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "potential"
+     ]
+    },
+    {
+     "id": 33,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "date",
+      "buildUpPlaySpeedClass"
+     ]
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 48,
+   "first_step_seconds": 2.993223958008457,
+   "first_step_memory_seconds": 0.001657749991863966,
+   "memory_seconds": 0.001657749991863966,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00064742,
+    "background": 0.0004247
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 2.993223958008457,
+     "memory_seconds": 0.001657749991863966,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0208218329935335
+      },
+      {
+       "kind": "action",
+       "seconds": 1.9660358749970328
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' AND name IN ('League','Match')"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.9194292500033043,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.9179571669956204
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 30,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "potential"
+     ]
+    },
+    {
+     "id": 33,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "date",
+      "buildUpPlaySpeedClass"
+     ]
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 49,
+   "first_step_seconds": 1.9039699579880107,
+   "first_step_memory_seconds": 0.0009246669942513108,
+   "memory_seconds": 0.0009246669942513108,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00041435,
+    "background": 0.0004233
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.9039699579880107,
+     "memory_seconds": 0.0009246669942513108,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.8945149580249563
+      },
+      {
+       "kind": "action",
+       "seconds": 1.0041957499925047
+      }
+     ],
+     "sql": "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('Match','Team')"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 1.448905166995246,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.447602750005899
+      }
+     ],
+     "sql": "SELECT t.team_long_name,m.away_team_api_id,MAX(m.away_team_goal) AS max_goals FROM Match m JOIN Team t ON t.team_api_id=m.away_team_api_id GROUP BY m.away_team_api_id,t.team_long_name ORDER BY max_goals DESC LIMIT 10"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.573647583980346,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.57240833400283
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 30,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "potential"
+     ]
+    },
+    {
+     "id": 33,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "date",
+      "buildUpPlaySpeedClass"
+     ]
+    }
+   ],
+   "reward": 0.8667,
+   "correct": true
+  },
+  {
+   "number": 50,
+   "first_step_seconds": 1.7877175839967094,
+   "first_step_memory_seconds": 0.0,
+   "memory_seconds": 0.0,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00026520000000000005,
+    "background": 0.000262
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.7877175839967094,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.7858173749991693
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 30,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "potential"
+     ]
+    },
+    {
+     "id": 33,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "date",
+      "buildUpPlaySpeedClass"
+     ]
+    },
+    {
+     "id": 34,
+     "tables": [
+      "Match",
+      "Team"
+     ],
+     "columns": [
+      "away_team_goal",
+      "away_team_api_id",
+      "team_api_id",
+      "team_long_name"
+     ]
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 51,
+   "first_step_seconds": 5.170875375013566,
+   "first_step_memory_seconds": 0.001051541999913752,
+   "memory_seconds": 0.001051541999913752,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00100626,
+    "background": 0.0004991
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 5.170875375013566,
+     "memory_seconds": 0.001051541999913752,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 2.652259624999715
+      },
+      {
+       "kind": "action",
+       "seconds": 2.5135996250028256
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' AND name IN ('Player','Player_Attributes')"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 7.268448999995599,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 7.2671692080039065
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "stale_facts": {
+    "suspect": [],
+    "dropped": [],
+    "served_stale": []
+   },
+   "facts_loaded": [
+    {
+     "id": 12,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 16,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "birthday"
+     ]
+    },
+    {
+     "id": 17,
+     "tables": [
+      "Player"
+     ],
+     "columns": [
+      "player_name",
+      "height"
+     ]
+    },
+    {
+     "id": 18,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "preferred_foot",
+      "attacking_work_rate"
+     ]
+    },
+    {
+     "id": 19,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "defensive_work_rate"
+     ]
+    },
+    {
+     "id": 22,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 23,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "chanceCreationPassing",
+      "chanceCreationPassingClass"
+     ]
+    },
+    {
+     "id": 25,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "defenceAggressionClass",
+      "date"
+     ]
+    },
+    {
+     "id": 26,
+     "tables": [
+      "Player",
+      "Player_Attributes"
+     ],
+     "columns": [
+      "player_name",
+      "player_api_id",
+      "date",
+      "overall_rating"
+     ]
+    },
+    {
+     "id": 30,
+     "tables": [
+      "Player_Attributes"
+     ],
+     "columns": [
+      "potential"
+     ]
+    },
+    {
+     "id": 33,
+     "tables": [
+      "Team",
+      "Team_Attributes"
+     ],
+     "columns": [
+      "team_long_name",
+      "team_api_id",
+      "date",
+      "buildUpPlaySpeedClass"
+     ]
+    },
+    {
+     "id": 34,
+     "tables": [
+      "Match",
+      "Team"
+     ],
+     "columns": [
+      "away_team_goal",
+      "away_team_api_id",
+      "team_api_id",
+      "team_long_name"
+     ]
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  }
+ ],
+ "memory_calls": [
+  {
+   "question": 1,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0006478750146925449
+  },
+  {
+   "question": 2,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0007429159886669368
+  },
+  {
+   "question": 3,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 5.3041992941871285e-05
+  },
+  {
+   "question": 4,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0007629170140717179
+  },
+  {
+   "question": 4,
+   "step": 1,
+   "tool": "search",
+   "seconds": 0.0027001250127796084
+  },
+  {
+   "question": 4,
+   "step": 1,
+   "tool": "search",
+   "seconds": 0.0019837089930661023
+  },
+  {
+   "question": 5,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0012599579931702465
+  },
+  {
+   "question": 6,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0012630420096684247
+  },
+  {
+   "question": 6,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.001521375001175329
+  },
+  {
+   "question": 6,
+   "step": 1,
+   "tool": "query",
+   "seconds": 0.00022799998987466097
+  },
+  {
+   "question": 6,
+   "step": 1,
+   "tool": "query",
+   "seconds": 0.0003962079936172813
+  },
+  {
+   "question": 6,
+   "step": 1,
+   "tool": "query",
+   "seconds": 0.00025112502044066787
+  },
+  {
+   "question": 7,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0010013330029323697
+  },
+  {
+   "question": 8,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0012868339836131781
+  },
+  {
+   "question": 9,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0008175419934559613
+  },
+  {
+   "question": 10,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0013030409754719585
+  },
+  {
+   "question": 11,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0013256249949336052
+  },
+  {
+   "question": 12,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0014470000169239938
+  },
+  {
+   "question": 12,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0009248749993275851
+  },
+  {
+   "question": 12,
+   "step": 1,
+   "tool": "query",
+   "seconds": 0.00022837499273009598
+  },
+  {
+   "question": 13,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0009093339904211462
+  },
+  {
+   "question": 14,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0006192500004544854
+  },
+  {
+   "question": 14,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0011522919812705368
+  },
+  {
+   "question": 15,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0006357499805744737
+  },
+  {
+   "question": 16,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0013125419791322201
+  },
+  {
+   "question": 17,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0010779999720398337
+  },
+  {
+   "question": 18,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0009390000195708126
+  },
+  {
+   "question": 19,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0015659580240026116
+  },
+  {
+   "question": 20,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0014436249912250787
+  },
+  {
+   "question": 21,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.001041042007273063
+  },
+  {
+   "question": 22,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0021276670158840716
+  },
+  {
+   "question": 23,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.001032625004881993
+  },
+  {
+   "question": 24,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0008535420056432486
+  },
+  {
+   "question": 25,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0007612500048708171
+  },
+  {
+   "question": 26,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0009486669732723385
+  },
+  {
+   "question": 28,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0007045409874990582
+  },
+  {
+   "question": 29,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.001654541993048042
+  },
+  {
+   "question": 30,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0017663750040810555
+  },
+  {
+   "question": 31,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0006626249814871699
+  },
+  {
+   "question": 32,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0013194999773986638
+  },
+  {
+   "question": 33,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0012392500066198409
+  },
+  {
+   "question": 34,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0015640830097254366
+  },
+  {
+   "question": 35,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.001696833991445601
+  },
+  {
+   "question": 36,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.001807207998353988
+  },
+  {
+   "question": 37,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0007805839995853603
+  },
+  {
+   "question": 38,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0018343749979976565
+  },
+  {
+   "question": 39,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0008370839932467788
+  },
+  {
+   "question": 40,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0006850420031696558
+  },
+  {
+   "question": 41,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0013919170014560223
+  },
+  {
+   "question": 42,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.001908999984152615
+  },
+  {
+   "question": 43,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0016980000073090196
+  },
+  {
+   "question": 44,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0015112079854588956
+  },
+  {
+   "question": 44,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0012930420052725822
+  },
+  {
+   "question": 45,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0011329999833833426
+  },
+  {
+   "question": 46,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0007643749995622784
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0019040830084122717
+  },
+  {
+   "question": 48,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.001657749991863966
+  },
+  {
+   "question": 49,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.0009246669942513108
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "recall",
+   "seconds": 0.001051541999913752
+  }
+ ],
+ "model_calls": [
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T13:59:54.471052+00:00",
+   "seconds": 0.9203800830000546,
+   "input_tokens": 727,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 8.92e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T13:59:55.393381+00:00",
+   "seconds": 0.8075847500003874,
+   "input_tokens": 793,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 9.380000000000002e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T13:59:56.205049+00:00",
+   "seconds": 1.7165904579742346,
+   "input_tokens": 3074,
+   "cached_input_tokens": 0,
+   "output_tokens": 116,
+   "cost_usd": 0.00036540000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T14:00:02.580873+00:00",
+   "seconds": 0.9047829580085818,
+   "input_tokens": 777,
+   "cached_input_tokens": 0,
+   "output_tokens": 36,
+   "cost_usd": 9.570000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T14:00:03.487665+00:00",
+   "seconds": 1.0085029999900144,
+   "input_tokens": 911,
+   "cached_input_tokens": 0,
+   "output_tokens": 64,
+   "cost_usd": 0.0001231
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T14:00:04.498708+00:00",
+   "seconds": 1.8427729170070961,
+   "input_tokens": 3192,
+   "cached_input_tokens": 0,
+   "output_tokens": 214,
+   "cost_usd": 0.00042620000000000006
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T14:00:09.140842+00:00",
+   "seconds": 0.7076326250098646,
+   "input_tokens": 727,
+   "cached_input_tokens": 0,
+   "output_tokens": 17,
+   "cost_usd": 8.120000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T14:00:09.850137+00:00",
+   "seconds": 1.105371167010162,
+   "input_tokens": 925,
+   "cached_input_tokens": 0,
+   "output_tokens": 69,
+   "cost_usd": 0.000127
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T14:00:10.957139+00:00",
+   "seconds": 1.7234736669925041,
+   "input_tokens": 3206,
+   "cached_input_tokens": 0,
+   "output_tokens": 196,
+   "cost_usd": 0.00041860000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T14:00:15.026717+00:00",
+   "seconds": 1.0507048750005197,
+   "input_tokens": 729,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 8.690000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T14:00:16.079652+00:00",
+   "seconds": 0.9421473330003209,
+   "input_tokens": 937,
+   "cached_input_tokens": 0,
+   "output_tokens": 25,
+   "cost_usd": 0.0001062
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T14:00:17.026344+00:00",
+   "seconds": 0.9091799999878276,
+   "input_tokens": 1493,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 0.0001633
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T14:00:17.939465+00:00",
+   "seconds": 2.6674999160168227,
+   "input_tokens": 2015,
+   "cached_input_tokens": 1490,
+   "output_tokens": 261,
+   "cost_usd": 0.0001979
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T14:00:23.145854+00:00",
+   "seconds": 0.8924270419811364,
+   "input_tokens": 764,
+   "cached_input_tokens": 0,
+   "output_tokens": 42,
+   "cost_usd": 9.740000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T14:00:24.041466+00:00",
+   "seconds": 0.9004710419976618,
+   "input_tokens": 821,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 9.66e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T14:00:24.944524+00:00",
+   "seconds": 4.636177625012351,
+   "input_tokens": 3102,
+   "cached_input_tokens": 0,
+   "output_tokens": 669,
+   "cost_usd": 0.0006447
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T14:00:35.447878+00:00",
+   "seconds": 0.7568324160238262,
+   "input_tokens": 717,
+   "cached_input_tokens": 0,
+   "output_tokens": 23,
+   "cost_usd": 8.32e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T14:00:36.208689+00:00",
+   "seconds": 0.9630431669938844,
+   "input_tokens": 971,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 0.0001116
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T14:00:37.175814+00:00",
+   "seconds": 0.722143250022782,
+   "input_tokens": 1373,
+   "cached_input_tokens": 0,
+   "output_tokens": 24,
+   "cost_usd": 0.00014930000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T14:00:37.900504+00:00",
+   "seconds": 1.065322542010108,
+   "input_tokens": 1470,
+   "cached_input_tokens": 1370,
+   "output_tokens": 25,
+   "cost_usd": 3.6200000000000006e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T14:00:38.968661+00:00",
+   "seconds": 0.9733493750100024,
+   "input_tokens": 2498,
+   "cached_input_tokens": 1467,
+   "output_tokens": 37,
+   "cost_usd": 0.00013627000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T14:00:39.944272+00:00",
+   "seconds": 2.201715500006685,
+   "input_tokens": 3068,
+   "cached_input_tokens": 2495,
+   "output_tokens": 259,
+   "cost_usd": 0.00021175
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T14:00:46.085143+00:00",
+   "seconds": 0.9174222080036998,
+   "input_tokens": 732,
+   "cached_input_tokens": 0,
+   "output_tokens": 27,
+   "cost_usd": 8.67e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T14:00:47.005195+00:00",
+   "seconds": 1.362995041999966,
+   "input_tokens": 944,
+   "cached_input_tokens": 0,
+   "output_tokens": 91,
+   "cost_usd": 0.0001399
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T14:00:48.370883+00:00",
+   "seconds": 0.7473655419889838,
+   "input_tokens": 3225,
+   "cached_input_tokens": 0,
+   "output_tokens": 43,
+   "cost_usd": 0.000344
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T14:00:52.315768+00:00",
+   "seconds": 1.0154307909833733,
+   "input_tokens": 769,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 9.09e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T14:00:53.334906+00:00",
+   "seconds": 0.9836194999807049,
+   "input_tokens": 1051,
+   "cached_input_tokens": 0,
+   "output_tokens": 56,
+   "cost_usd": 0.0001331
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T14:00:54.319867+00:00",
+   "seconds": 1.9820931660069618,
+   "input_tokens": 3332,
+   "cached_input_tokens": 1048,
+   "output_tokens": 260,
+   "cost_usd": 0.00036888
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T14:00:59.943710+00:00",
+   "seconds": 0.803898666985333,
+   "input_tokens": 771,
+   "cached_input_tokens": 0,
+   "output_tokens": 30,
+   "cost_usd": 9.21e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T14:01:00.750526+00:00",
+   "seconds": 0.8991566660115495,
+   "input_tokens": 902,
+   "cached_input_tokens": 0,
+   "output_tokens": 53,
+   "cost_usd": 0.0001167
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T14:01:01.652243+00:00",
+   "seconds": 1.1413461670163088,
+   "input_tokens": 3183,
+   "cached_input_tokens": 0,
+   "output_tokens": 99,
+   "cost_usd": 0.0003678
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T14:01:07.208338+00:00",
+   "seconds": 0.7846256670018192,
+   "input_tokens": 712,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 8.67e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T14:01:07.995811+00:00",
+   "seconds": 0.9312815830053296,
+   "input_tokens": 1054,
+   "cached_input_tokens": 0,
+   "output_tokens": 49,
+   "cost_usd": 0.0001299
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T14:01:08.929764+00:00",
+   "seconds": 0.9210852910182439,
+   "input_tokens": 3335,
+   "cached_input_tokens": 1051,
+   "output_tokens": 62,
+   "cost_usd": 0.00026990999999999994
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-18T14:01:13.605249+00:00",
+   "seconds": 1.0051730410195887,
+   "input_tokens": 730,
+   "cached_input_tokens": 0,
+   "output_tokens": 26,
+   "cost_usd": 8.6e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-18T14:01:14.614636+00:00",
+   "seconds": 0.9327586669824086,
+   "input_tokens": 934,
+   "cached_input_tokens": 0,
+   "output_tokens": 45,
+   "cost_usd": 0.00011590000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-18T14:01:15.551470+00:00",
+   "seconds": 1.9168183750007302,
+   "input_tokens": 3215,
+   "cached_input_tokens": 0,
+   "output_tokens": 214,
+   "cost_usd": 0.0004285
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T14:01:21.531781+00:00",
+   "seconds": 0.9770022910088301,
+   "input_tokens": 774,
+   "cached_input_tokens": 0,
+   "output_tokens": 34,
+   "cost_usd": 9.44e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T14:01:22.512571+00:00",
+   "seconds": 1.0037828749918845,
+   "input_tokens": 1276,
+   "cached_input_tokens": 0,
+   "output_tokens": 56,
+   "cost_usd": 0.00015560000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T14:01:23.519094+00:00",
+   "seconds": 0.9406330420169979,
+   "input_tokens": 1989,
+   "cached_input_tokens": 1273,
+   "output_tokens": 34,
+   "cost_usd": 0.00010133000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T14:01:24.462318+00:00",
+   "seconds": 1.2948260840203147,
+   "input_tokens": 2036,
+   "cached_input_tokens": 1986,
+   "output_tokens": 77,
+   "cost_usd": 6.336e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T14:01:25.758543+00:00",
+   "seconds": 1.4321913750027306,
+   "input_tokens": 3355,
+   "cached_input_tokens": 2033,
+   "output_tokens": 132,
+   "cost_usd": 0.00021853000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-18T14:01:34.004317+00:00",
+   "seconds": 0.9467650419974234,
+   "input_tokens": 738,
+   "cached_input_tokens": 0,
+   "output_tokens": 26,
+   "cost_usd": 8.68e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-18T14:01:34.954201+00:00",
+   "seconds": 1.9166847500018775,
+   "input_tokens": 1509,
+   "cached_input_tokens": 0,
+   "output_tokens": 171,
+   "cost_usd": 0.0002364
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T14:01:40.150259+00:00",
+   "seconds": 0.8230983749963343,
+   "input_tokens": 713,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 8.73e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T14:01:40.975198+00:00",
+   "seconds": 2.8588704580033664,
+   "input_tokens": 1054,
+   "cached_input_tokens": 0,
+   "output_tokens": 210,
+   "cost_usd": 0.00021040000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T14:01:43.837545+00:00",
+   "seconds": 0.8357160000014119,
+   "input_tokens": 1185,
+   "cached_input_tokens": 1051,
+   "output_tokens": 45,
+   "cost_usd": 4.641e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T14:01:44.676222+00:00",
+   "seconds": 1.2046341249952093,
+   "input_tokens": 3466,
+   "cached_input_tokens": 1182,
+   "output_tokens": 70,
+   "cost_usd": 0.00027522
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T14:01:45.963207+00:00",
+   "seconds": 1.044430583016947,
+   "input_tokens": 3598,
+   "cached_input_tokens": 3463,
+   "output_tokens": 64,
+   "cost_usd": 8.013e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T14:01:50.867002+00:00",
+   "seconds": 0.8786805419949815,
+   "input_tokens": 848,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 0.00010030000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T14:01:51.747938+00:00",
+   "seconds": 5.120193957991432,
+   "input_tokens": 1741,
+   "cached_input_tokens": 0,
+   "output_tokens": 500,
+   "cost_usd": 0.0004241
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T14:01:56.871171+00:00",
+   "seconds": 2.032609791989671,
+   "input_tokens": 3073,
+   "cached_input_tokens": 1738,
+   "output_tokens": 157,
+   "cost_usd": 0.00022938
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T14:02:02.633082+00:00",
+   "seconds": 0.9510036669962574,
+   "input_tokens": 835,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 9.75e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T14:02:03.587496+00:00",
+   "seconds": 0.9096180410124362,
+   "input_tokens": 1755,
+   "cached_input_tokens": 0,
+   "output_tokens": 37,
+   "cost_usd": 0.000194
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T14:02:04.499900+00:00",
+   "seconds": 4.404043749993434,
+   "input_tokens": 2287,
+   "cached_input_tokens": 1752,
+   "output_tokens": 533,
+   "cost_usd": 0.00033752
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T14:02:12.200499+00:00",
+   "seconds": 1.056809958012309,
+   "input_tokens": 867,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 0.0001022
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T14:02:13.260720+00:00",
+   "seconds": 1.1608701669902075,
+   "input_tokens": 1816,
+   "cached_input_tokens": 0,
+   "output_tokens": 101,
+   "cost_usd": 0.00023210000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T14:02:18.450163+00:00",
+   "seconds": 0.7358426249993499,
+   "input_tokens": 896,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 0.00010410000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T14:02:19.188591+00:00",
+   "seconds": 1.0233394590031821,
+   "input_tokens": 1586,
+   "cached_input_tokens": 0,
+   "output_tokens": 71,
+   "cost_usd": 0.00019410000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T14:02:20.213622+00:00",
+   "seconds": 1.723260750004556,
+   "input_tokens": 2133,
+   "cached_input_tokens": 1583,
+   "output_tokens": 244,
+   "cost_usd": 0.00019282999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T14:02:26.227216+00:00",
+   "seconds": 0.9600999169924762,
+   "input_tokens": 817,
+   "cached_input_tokens": 0,
+   "output_tokens": 26,
+   "cost_usd": 9.47e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T14:02:27.191250+00:00",
+   "seconds": 0.9808376249857247,
+   "input_tokens": 1587,
+   "cached_input_tokens": 0,
+   "output_tokens": 39,
+   "cost_usd": 0.00017820000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T14:02:28.176904+00:00",
+   "seconds": 1.4305335000099149,
+   "input_tokens": 1699,
+   "cached_input_tokens": 1584,
+   "output_tokens": 71,
+   "cost_usd": 6.284e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-18T14:02:31.762243+00:00",
+   "seconds": 0.9147896250069607,
+   "input_tokens": 900,
+   "cached_input_tokens": 0,
+   "output_tokens": 23,
+   "cost_usd": 0.0001015
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-18T14:02:32.680349+00:00",
+   "seconds": 1.0330853750056121,
+   "input_tokens": 1845,
+   "cached_input_tokens": 0,
+   "output_tokens": 84,
+   "cost_usd": 0.0002265
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-18T14:02:33.719205+00:00",
+   "seconds": 1.006666542001767,
+   "input_tokens": 1923,
+   "cached_input_tokens": 1842,
+   "output_tokens": 53,
+   "cost_usd": 5.3020000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T14:02:37.038268+00:00",
+   "seconds": 0.8787806250038557,
+   "input_tokens": 1001,
+   "cached_input_tokens": 0,
+   "output_tokens": 26,
+   "cost_usd": 0.00011310000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T14:02:37.919669+00:00",
+   "seconds": 1.0406946250004694,
+   "input_tokens": 2077,
+   "cached_input_tokens": 0,
+   "output_tokens": 62,
+   "cost_usd": 0.00023870000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T14:02:38.963606+00:00",
+   "seconds": 1.1333105829835404,
+   "input_tokens": 2148,
+   "cached_input_tokens": 2074,
+   "output_tokens": 44,
+   "cost_usd": 5.014e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T14:02:40.098852+00:00",
+   "seconds": 0.9262593339954037,
+   "input_tokens": 2358,
+   "cached_input_tokens": 2145,
+   "output_tokens": 38,
+   "cost_usd": 6.175e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T14:02:41.028191+00:00",
+   "seconds": 1.6118035000108648,
+   "input_tokens": 3243,
+   "cached_input_tokens": 2355,
+   "output_tokens": 158,
+   "cost_usd": 0.00019135000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T14:02:42.688517+00:00",
+   "seconds": 3.65565820800839,
+   "input_tokens": 3325,
+   "cached_input_tokens": 3240,
+   "output_tokens": 338,
+   "cost_usd": 0.0002099
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T14:02:52.560756+00:00",
+   "seconds": 1.2719751249824185,
+   "input_tokens": 1084,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 0.0001239
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T14:02:53.837036+00:00",
+   "seconds": 1.1494862500112504,
+   "input_tokens": 2320,
+   "cached_input_tokens": 1081,
+   "output_tokens": 79,
+   "cost_usd": 0.00017421
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T14:02:55.027091+00:00",
+   "seconds": 1.7483600419946015,
+   "input_tokens": 2488,
+   "cached_input_tokens": 2317,
+   "output_tokens": 174,
+   "cost_usd": 0.00012727000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T14:02:59.431347+00:00",
+   "seconds": 0.9354743339936249,
+   "input_tokens": 1114,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 0.0001254
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T14:03:00.369442+00:00",
+   "seconds": 1.9797392500040587,
+   "input_tokens": 2496,
+   "cached_input_tokens": 1111,
+   "output_tokens": 160,
+   "cost_usd": 0.00022961000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T14:03:05.019228+00:00",
+   "seconds": 1.3315750829933677,
+   "input_tokens": 1114,
+   "cached_input_tokens": 0,
+   "output_tokens": 49,
+   "cost_usd": 0.0001359
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T14:03:06.353139+00:00",
+   "seconds": 1.5093967909924686,
+   "input_tokens": 2096,
+   "cached_input_tokens": 1111,
+   "output_tokens": 93,
+   "cost_usd": 0.00015611000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T14:03:10.649986+00:00",
+   "seconds": 1.0650620000087656,
+   "input_tokens": 1109,
+   "cached_input_tokens": 0,
+   "output_tokens": 26,
+   "cost_usd": 0.0001239
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T14:03:11.717610+00:00",
+   "seconds": 2.708158082998125,
+   "input_tokens": 1627,
+   "cached_input_tokens": 1106,
+   "output_tokens": 231,
+   "cost_usd": 0.00017866
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T14:03:17.009218+00:00",
+   "seconds": 1.0080334579979535,
+   "input_tokens": 1137,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 0.0001302
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T14:03:18.019900+00:00",
+   "seconds": 2.390413083980093,
+   "input_tokens": 2466,
+   "cached_input_tokens": 1134,
+   "output_tokens": 218,
+   "cost_usd": 0.00025354
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T14:03:20.475059+00:00",
+   "seconds": 2.163136832998134,
+   "input_tokens": 3063,
+   "cached_input_tokens": 2463,
+   "output_tokens": 169,
+   "cost_usd": 0.00016913
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T14:03:22.713456+00:00",
+   "seconds": 2.7004278330132365,
+   "input_tokens": 4029,
+   "cached_input_tokens": 3060,
+   "output_tokens": 255,
+   "cost_usd": 0.000255
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T14:03:29.544314+00:00",
+   "seconds": 1.9684883340087254,
+   "input_tokens": 1090,
+   "cached_input_tokens": 0,
+   "output_tokens": 180,
+   "cost_usd": 0.000199
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T14:03:31.586731+00:00",
+   "seconds": 1.0911614999931771,
+   "input_tokens": 1187,
+   "cached_input_tokens": 1087,
+   "output_tokens": 57,
+   "cost_usd": 4.937e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-18T14:03:35.453064+00:00",
+   "seconds": 0.9078271670150571,
+   "input_tokens": 1168,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 0.0001308
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-18T14:03:36.363005+00:00",
+   "seconds": 1.7640343339880928,
+   "input_tokens": 1229,
+   "cached_input_tokens": 1165,
+   "output_tokens": 200,
+   "cost_usd": 0.00011805
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-18T14:03:38.131029+00:00",
+   "seconds": 1.6795824579894543,
+   "input_tokens": 1378,
+   "cached_input_tokens": 1226,
+   "output_tokens": 168,
+   "cost_usd": 0.00011146000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T14:03:43.258693+00:00",
+   "seconds": 0.8858294999809004,
+   "input_tokens": 1297,
+   "cached_input_tokens": 0,
+   "output_tokens": 30,
+   "cost_usd": 0.00014470000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T14:03:44.148521+00:00",
+   "seconds": 2.6683485840039793,
+   "input_tokens": 2847,
+   "cached_input_tokens": 1294,
+   "output_tokens": 197,
+   "cost_usd": 0.00026674
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T14:03:49.554987+00:00",
+   "seconds": 0.8066937919938937,
+   "input_tokens": 1267,
+   "cached_input_tokens": 1056,
+   "output_tokens": 27,
+   "cost_usd": 4.516e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T14:03:50.365682+00:00",
+   "seconds": 0.9824765420053154,
+   "input_tokens": 2836,
+   "cached_input_tokens": 1264,
+   "output_tokens": 62,
+   "cost_usd": 0.00020084000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-18T14:03:54.273040+00:00",
+   "seconds": 1.1438257909903768,
+   "input_tokens": 1272,
+   "cached_input_tokens": 1056,
+   "output_tokens": 36,
+   "cost_usd": 5.016e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-18T14:03:55.418488+00:00",
+   "seconds": 2.0494267500180285,
+   "input_tokens": 2607,
+   "cached_input_tokens": 1269,
+   "output_tokens": 65,
+   "cost_usd": 0.00017899000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-18T14:04:00.026525+00:00",
+   "seconds": 0.9587123329984024,
+   "input_tokens": 1254,
+   "cached_input_tokens": 1056,
+   "output_tokens": 24,
+   "cost_usd": 4.236e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-18T14:04:00.988200+00:00",
+   "seconds": 1.3013148329919204,
+   "input_tokens": 2591,
+   "cached_input_tokens": 1251,
+   "output_tokens": 95,
+   "cost_usd": 0.00019401
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-18T14:04:05.615546+00:00",
+   "seconds": 1.0359440830070525,
+   "input_tokens": 1274,
+   "cached_input_tokens": 1056,
+   "output_tokens": 36,
+   "cost_usd": 5.036e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-18T14:04:06.654638+00:00",
+   "seconds": 1.0536653330200352,
+   "input_tokens": 2387,
+   "cached_input_tokens": 1271,
+   "output_tokens": 72,
+   "cost_usd": 0.00016031000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T14:04:11.256177+00:00",
+   "seconds": 1.057705333980266,
+   "input_tokens": 1281,
+   "cached_input_tokens": 1056,
+   "output_tokens": 36,
+   "cost_usd": 5.106e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T14:04:12.317646+00:00",
+   "seconds": 1.2630155840015505,
+   "input_tokens": 2233,
+   "cached_input_tokens": 1278,
+   "output_tokens": 88,
+   "cost_usd": 0.00015228
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T14:04:13.584354+00:00",
+   "seconds": 1.0842338749789633,
+   "input_tokens": 2332,
+   "cached_input_tokens": 2230,
+   "output_tokens": 75,
+   "cost_usd": 7e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T14:04:17.733657+00:00",
+   "seconds": 0.7546353749930859,
+   "input_tokens": 1392,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 0.00015470000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T14:04:18.492286+00:00",
+   "seconds": 1.2486275419942103,
+   "input_tokens": 2908,
+   "cached_input_tokens": 1389,
+   "output_tokens": 139,
+   "cost_usd": 0.00023529000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T14:04:22.157571+00:00",
+   "seconds": 0.8052301249990705,
+   "input_tokens": 1383,
+   "cached_input_tokens": 1131,
+   "output_tokens": 35,
+   "cost_usd": 5.4010000000000006e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T14:04:22.966997+00:00",
+   "seconds": 1.4170255409844685,
+   "input_tokens": 2759,
+   "cached_input_tokens": 1380,
+   "output_tokens": 113,
+   "cost_usd": 0.00020820000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T14:04:24.445441+00:00",
+   "seconds": 1.7910496250260621,
+   "input_tokens": 2915,
+   "cached_input_tokens": 2756,
+   "output_tokens": 134,
+   "cost_usd": 0.00011046000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T14:04:29.248128+00:00",
+   "seconds": 1.0171837079979014,
+   "input_tokens": 1409,
+   "cached_input_tokens": 0,
+   "output_tokens": 24,
+   "cost_usd": 0.0001529
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T14:04:30.266958+00:00",
+   "seconds": 2.030410834006034,
+   "input_tokens": 2679,
+   "cached_input_tokens": 1406,
+   "output_tokens": 165,
+   "cost_usd": 0.00022386000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T14:04:34.018030+00:00",
+   "seconds": 0.9276940829877276,
+   "input_tokens": 1399,
+   "cached_input_tokens": 1220,
+   "output_tokens": 24,
+   "cost_usd": 4.21e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T14:04:34.949614+00:00",
+   "seconds": 1.0552830419910606,
+   "input_tokens": 2914,
+   "cached_input_tokens": 1396,
+   "output_tokens": 56,
+   "cost_usd": 0.00019376000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T14:04:38.974092+00:00",
+   "seconds": 1.1633332920027897,
+   "input_tokens": 1421,
+   "cached_input_tokens": 1220,
+   "output_tokens": 63,
+   "cost_usd": 6.38e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T14:04:40.139427+00:00",
+   "seconds": 2.398884915979579,
+   "input_tokens": 2920,
+   "cached_input_tokens": 1418,
+   "output_tokens": 187,
+   "cost_usd": 0.00025788
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T14:04:46.200745+00:00",
+   "seconds": 0.8908451249881182,
+   "input_tokens": 1422,
+   "cached_input_tokens": 1220,
+   "output_tokens": 25,
+   "cost_usd": 4.490000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T14:04:47.094125+00:00",
+   "seconds": 2.097564959025476,
+   "input_tokens": 1698,
+   "cached_input_tokens": 1419,
+   "output_tokens": 186,
+   "cost_usd": 0.00013509
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 41,
+   "started_at": "2026-12-18T14:04:52.703919+00:00",
+   "seconds": 0.9384813329961617,
+   "input_tokens": 1427,
+   "cached_input_tokens": 1220,
+   "output_tokens": 24,
+   "cost_usd": 4.490000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 41,
+   "started_at": "2026-12-18T14:04:53.645351+00:00",
+   "seconds": 2.6999729170056526,
+   "input_tokens": 2862,
+   "cached_input_tokens": 1424,
+   "output_tokens": 35,
+   "cost_usd": 0.00017554000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T14:04:58.970613+00:00",
+   "seconds": 0.9713777499855496,
+   "input_tokens": 1424,
+   "cached_input_tokens": 1220,
+   "output_tokens": 31,
+   "cost_usd": 4.8100000000000004e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T14:04:59.946363+00:00",
+   "seconds": 1.0069250829983503,
+   "input_tokens": 2953,
+   "cached_input_tokens": 1421,
+   "output_tokens": 25,
+   "cost_usd": 0.00017991000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T14:05:00.956692+00:00",
+   "seconds": 2.4558301249926444,
+   "input_tokens": 3838,
+   "cached_input_tokens": 2950,
+   "output_tokens": 190,
+   "cost_usd": 0.0002133
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T14:05:07.099550+00:00",
+   "seconds": 0.9204584159888327,
+   "input_tokens": 1430,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 0.000159
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T14:05:08.023761+00:00",
+   "seconds": 3.197934374999022,
+   "input_tokens": 2975,
+   "cached_input_tokens": 1427,
+   "output_tokens": 338,
+   "cost_usd": 0.00033807000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T14:05:11.266765+00:00",
+   "seconds": 1.0537969160068315,
+   "input_tokens": 3037,
+   "cached_input_tokens": 2972,
+   "output_tokens": 57,
+   "cost_usd": 6.472e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T14:05:12.384061+00:00",
+   "seconds": 3.318562041997211,
+   "input_tokens": 3153,
+   "cached_input_tokens": 3034,
+   "output_tokens": 431,
+   "cost_usd": 0.00025774
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T14:05:15.777946+00:00",
+   "seconds": 3.0333919580152724,
+   "input_tokens": 3271,
+   "cached_input_tokens": 3150,
+   "output_tokens": 393,
+   "cost_usd": 0.00024009999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T14:05:23.609857+00:00",
+   "seconds": 1.5106097499956377,
+   "input_tokens": 1478,
+   "cached_input_tokens": 0,
+   "output_tokens": 136,
+   "cost_usd": 0.00021580000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T14:05:25.123843+00:00",
+   "seconds": 1.5324622920015827,
+   "input_tokens": 2961,
+   "cached_input_tokens": 1475,
+   "output_tokens": 124,
+   "cost_usd": 0.00022535
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T14:05:26.659439+00:00",
+   "seconds": 2.5534015420125797,
+   "input_tokens": 3713,
+   "cached_input_tokens": 2958,
+   "output_tokens": 315,
+   "cost_usd": 0.00026258
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T14:05:32.934531+00:00",
+   "seconds": 1.1351288750011008,
+   "input_tokens": 1522,
+   "cached_input_tokens": 1268,
+   "output_tokens": 34,
+   "cost_usd": 5.508e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T14:05:34.072455+00:00",
+   "seconds": 1.5412780420156196,
+   "input_tokens": 2509,
+   "cached_input_tokens": 1519,
+   "output_tokens": 180,
+   "cost_usd": 0.00020419
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T14:05:39.170656+00:00",
+   "seconds": 1.0078295829880517,
+   "input_tokens": 1476,
+   "cached_input_tokens": 1268,
+   "output_tokens": 32,
+   "cost_usd": 4.948e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T14:05:40.180201+00:00",
+   "seconds": 2.013610082998639,
+   "input_tokens": 2331,
+   "cached_input_tokens": 1473,
+   "output_tokens": 192,
+   "cost_usd": 0.00019653000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T14:05:42.196304+00:00",
+   "seconds": 1.4661562500114087,
+   "input_tokens": 2422,
+   "cached_input_tokens": 2328,
+   "output_tokens": 128,
+   "cost_usd": 9.668e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T14:05:43.666628+00:00",
+   "seconds": 2.5243819579773117,
+   "input_tokens": 2611,
+   "cached_input_tokens": 2419,
+   "output_tokens": 278,
+   "cost_usd": 0.00018239
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T14:05:49.497867+00:00",
+   "seconds": 0.9341826659801882,
+   "input_tokens": 1587,
+   "cached_input_tokens": 0,
+   "output_tokens": 26,
+   "cost_usd": 0.00017170000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T14:05:50.436271+00:00",
+   "seconds": 2.6736109160119668,
+   "input_tokens": 3211,
+   "cached_input_tokens": 1584,
+   "output_tokens": 263,
+   "cost_usd": 0.00031004000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T14:05:53.189717+00:00",
+   "seconds": 5.898364000022411,
+   "input_tokens": 4685,
+   "cached_input_tokens": 3208,
+   "output_tokens": 618,
+   "cost_usd": 0.0004887800000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 48,
+   "started_at": "2026-12-18T14:06:05.981048+00:00",
+   "seconds": 1.0208218329935335,
+   "input_tokens": 1602,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 0.00017570000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 48,
+   "started_at": "2026-12-18T14:06:07.005492+00:00",
+   "seconds": 1.9660358749970328,
+   "input_tokens": 2596,
+   "cached_input_tokens": 1599,
+   "output_tokens": 220,
+   "cost_usd": 0.00022569
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 48,
+   "started_at": "2026-12-18T14:06:08.976014+00:00",
+   "seconds": 1.9179571669956204,
+   "input_tokens": 3864,
+   "cached_input_tokens": 2593,
+   "output_tokens": 186,
+   "cost_usd": 0.00024603
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T14:06:15.138228+00:00",
+   "seconds": 0.8945149580249563,
+   "input_tokens": 1593,
+   "cached_input_tokens": 1390,
+   "output_tokens": 29,
+   "cost_usd": 4.8700000000000005e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T14:06:16.035408+00:00",
+   "seconds": 1.0041957499925047,
+   "input_tokens": 2943,
+   "cached_input_tokens": 1590,
+   "output_tokens": 35,
+   "cost_usd": 0.0001687
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T14:06:17.043012+00:00",
+   "seconds": 1.447602750005899,
+   "input_tokens": 3008,
+   "cached_input_tokens": 2940,
+   "output_tokens": 78,
+   "cost_usd": 7.52e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T14:06:18.539086+00:00",
+   "seconds": 1.57240833400283,
+   "input_tokens": 3257,
+   "cached_input_tokens": 3005,
+   "output_tokens": 133,
+   "cost_usd": 0.00012175
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T14:06:23.750131+00:00",
+   "seconds": 1.7858173749991693,
+   "input_tokens": 1657,
+   "cached_input_tokens": 0,
+   "output_tokens": 199,
+   "cost_usd": 0.00026520000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T14:06:27.843330+00:00",
+   "seconds": 2.652259624999715,
+   "input_tokens": 1682,
+   "cached_input_tokens": 1475,
+   "output_tokens": 28,
+   "cost_usd": 4.945e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T14:06:30.498717+00:00",
+   "seconds": 2.5135996250028256,
+   "input_tokens": 3295,
+   "cached_input_tokens": 1679,
+   "output_tokens": 298,
+   "cost_usd": 0.00032739
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T14:06:33.014253+00:00",
+   "seconds": 7.2671692080039065,
+   "input_tokens": 3842,
+   "cached_input_tokens": 3292,
+   "output_tokens": 1083,
+   "cost_usd": 0.00062942
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T13:59:58.491997+00:00",
+   "seconds": 4.086665792012354,
+   "input_tokens": 898,
+   "cached_input_tokens": 0,
+   "output_tokens": 404,
+   "cost_usd": 0.0002918
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T14:00:06.406245+00:00",
+   "seconds": 2.7327251249807887,
+   "input_tokens": 1075,
+   "cached_input_tokens": 0,
+   "output_tokens": 206,
+   "cost_usd": 0.0002105
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T14:00:12.690265+00:00",
+   "seconds": 2.3333413330256008,
+   "input_tokens": 1027,
+   "cached_input_tokens": 0,
+   "output_tokens": 188,
+   "cost_usd": 0.00019669999999999998
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T14:00:20.668044+00:00",
+   "seconds": 2.474796915979823,
+   "input_tokens": 1937,
+   "cached_input_tokens": 0,
+   "output_tokens": 256,
+   "cost_usd": 0.00032170000000000007
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T14:00:29.716737+00:00",
+   "seconds": 5.728220249991864,
+   "input_tokens": 979,
+   "cached_input_tokens": 0,
+   "output_tokens": 621,
+   "cost_usd": 0.00040839999999999995
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T14:00:42.208532+00:00",
+   "seconds": 3.8743039580003824,
+   "input_tokens": 2408,
+   "cached_input_tokens": 0,
+   "output_tokens": 409,
+   "cost_usd": 0.00044530000000000004
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T14:00:49.124927+00:00",
+   "seconds": 3.188529125007335,
+   "input_tokens": 1014,
+   "cached_input_tokens": 0,
+   "output_tokens": 351,
+   "cost_usd": 0.00027689999999999995
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T14:00:56.312232+00:00",
+   "seconds": 3.6274908750201575,
+   "input_tokens": 1195,
+   "cached_input_tokens": 0,
+   "output_tokens": 390,
+   "cost_usd": 0.0003145
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T14:01:02.945025+00:00",
+   "seconds": 4.260974541975884,
+   "input_tokens": 1028,
+   "cached_input_tokens": 0,
+   "output_tokens": 387,
+   "cost_usd": 0.0002963
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T14:01:09.960640+00:00",
+   "seconds": 3.64134070900036,
+   "input_tokens": 1142,
+   "cached_input_tokens": 0,
+   "output_tokens": 366,
+   "cost_usd": 0.0002972
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-18T14:01:17.623363+00:00",
+   "seconds": 3.905981666990556,
+   "input_tokens": 1054,
+   "cached_input_tokens": 0,
+   "output_tokens": 424,
+   "cost_usd": 0.00031739999999999996
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T14:01:27.247782+00:00",
+   "seconds": 6.754525374999503,
+   "input_tokens": 1786,
+   "cached_input_tokens": 0,
+   "output_tokens": 600,
+   "cost_usd": 0.00047860000000000003
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-18T14:01:36.883085+00:00",
+   "seconds": 3.2646046669979114,
+   "input_tokens": 1179,
+   "cached_input_tokens": 0,
+   "output_tokens": 306,
+   "cost_usd": 0.00027089999999999997
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T14:01:47.130754+00:00",
+   "seconds": 3.7335237500083167,
+   "input_tokens": 1381,
+   "cached_input_tokens": 0,
+   "output_tokens": 409,
+   "cost_usd": 0.00034260000000000003
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T14:01:58.961140+00:00",
+   "seconds": 3.669413124996936,
+   "input_tokens": 1388,
+   "cached_input_tokens": 0,
+   "output_tokens": 409,
+   "cost_usd": 0.0003433
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T14:02:09.097554+00:00",
+   "seconds": 3.1009442080103327,
+   "input_tokens": 1456,
+   "cached_input_tokens": 0,
+   "output_tokens": 243,
+   "cost_usd": 0.00026710000000000004
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T14:02:14.621922+00:00",
+   "seconds": 3.825687417003792,
+   "input_tokens": 1360,
+   "cached_input_tokens": 0,
+   "output_tokens": 412,
+   "cost_usd": 0.000342
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T14:02:22.092920+00:00",
+   "seconds": 4.132828749978216,
+   "input_tokens": 1458,
+   "cached_input_tokens": 0,
+   "output_tokens": 367,
+   "cost_usd": 0.00032930000000000004
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T14:02:29.619253+00:00",
+   "seconds": 2.1398272500082385,
+   "input_tokens": 1347,
+   "cached_input_tokens": 0,
+   "output_tokens": 169,
+   "cost_usd": 0.00021920000000000002
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-18T14:02:34.733139+00:00",
+   "seconds": 2.3025911250151694,
+   "input_tokens": 1377,
+   "cached_input_tokens": 0,
+   "output_tokens": 202,
+   "cost_usd": 0.00023870000000000003
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T14:02:46.415796+00:00",
+   "seconds": 6.142944040999282,
+   "input_tokens": 2230,
+   "cached_input_tokens": 0,
+   "output_tokens": 672,
+   "cost_usd": 0.000559
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T14:02:56.862337+00:00",
+   "seconds": 2.566652624984272,
+   "input_tokens": 1712,
+   "cached_input_tokens": 0,
+   "output_tokens": 265,
+   "cost_usd": 0.00030370000000000006
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T14:03:02.386762+00:00",
+   "seconds": 2.6303806670184713,
+   "input_tokens": 1575,
+   "cached_input_tokens": 0,
+   "output_tokens": 282,
+   "cost_usd": 0.0002985
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T14:03:07.926744+00:00",
+   "seconds": 2.7204301659949124,
+   "input_tokens": 1558,
+   "cached_input_tokens": 0,
+   "output_tokens": 265,
+   "cost_usd": 0.0002883
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T14:03:14.684452+00:00",
+   "seconds": 2.323097000014968,
+   "input_tokens": 1539,
+   "cached_input_tokens": 0,
+   "output_tokens": 219,
+   "cost_usd": 0.00026339999999999995
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T14:03:25.527854+00:00",
+   "seconds": 4.014344000024721,
+   "input_tokens": 3004,
+   "cached_input_tokens": 0,
+   "output_tokens": 382,
+   "cost_usd": 0.0004914
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T14:03:32.786689+00:00",
+   "seconds": 2.6645181250059977,
+   "input_tokens": 1181,
+   "cached_input_tokens": 0,
+   "output_tokens": 285,
+   "cost_usd": 0.00026060000000000005
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-18T14:03:39.817449+00:00",
+   "seconds": 3.4381450000219047,
+   "input_tokens": 1399,
+   "cached_input_tokens": 0,
+   "output_tokens": 350,
+   "cost_usd": 0.00031489999999999996
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T14:03:46.884875+00:00",
+   "seconds": 2.6679718749946915,
+   "input_tokens": 1771,
+   "cached_input_tokens": 0,
+   "output_tokens": 212,
+   "cost_usd": 0.0002831
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T14:03:51.411791+00:00",
+   "seconds": 2.8584201250050683,
+   "input_tokens": 1730,
+   "cached_input_tokens": 0,
+   "output_tokens": 242,
+   "cost_usd": 0.000294
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-18T14:03:57.540312+00:00",
+   "seconds": 2.484781999984989,
+   "input_tokens": 1739,
+   "cached_input_tokens": 0,
+   "output_tokens": 189,
+   "cost_usd": 0.00026839999999999996
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-18T14:04:02.468365+00:00",
+   "seconds": 3.1445734160079155,
+   "input_tokens": 1742,
+   "cached_input_tokens": 0,
+   "output_tokens": 277,
+   "cost_usd": 0.00031270000000000007
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-18T14:04:07.716212+00:00",
+   "seconds": 3.537501958984649,
+   "input_tokens": 1745,
+   "cached_input_tokens": 0,
+   "output_tokens": 352,
+   "cost_usd": 0.0003505
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T14:04:14.675987+00:00",
+   "seconds": 3.0540820420137607,
+   "input_tokens": 1820,
+   "cached_input_tokens": 0,
+   "output_tokens": 303,
+   "cost_usd": 0.0003335
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T14:04:19.863900+00:00",
+   "seconds": 2.2929149590199813,
+   "input_tokens": 1883,
+   "cached_input_tokens": 0,
+   "output_tokens": 211,
+   "cost_usd": 0.0002938
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T14:04:26.298333+00:00",
+   "seconds": 2.9465255830145907,
+   "input_tokens": 2050,
+   "cached_input_tokens": 0,
+   "output_tokens": 298,
+   "cost_usd": 0.000354
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T14:04:32.326238+00:00",
+   "seconds": 1.6893332919862587,
+   "input_tokens": 1858,
+   "cached_input_tokens": 0,
+   "output_tokens": 143,
+   "cost_usd": 0.0002573
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T14:04:36.099226+00:00",
+   "seconds": 2.871391249995213,
+   "input_tokens": 1866,
+   "cached_input_tokens": 0,
+   "output_tokens": 245,
+   "cost_usd": 0.00030910000000000003
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T14:04:42.635611+00:00",
+   "seconds": 3.5639468749868684,
+   "input_tokens": 1876,
+   "cached_input_tokens": 0,
+   "output_tokens": 365,
+   "cost_usd": 0.0003701
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T14:04:49.198672+00:00",
+   "seconds": 3.5031081659835763,
+   "input_tokens": 1694,
+   "cached_input_tokens": 0,
+   "output_tokens": 348,
+   "cost_usd": 0.0003434
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 41,
+   "started_at": "2026-12-18T14:04:56.355309+00:00",
+   "seconds": 2.612579124979675,
+   "input_tokens": 1880,
+   "cached_input_tokens": 0,
+   "output_tokens": 219,
+   "cost_usd": 0.0002975
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T14:05:03.461064+00:00",
+   "seconds": 3.6356461250106804,
+   "input_tokens": 2351,
+   "cached_input_tokens": 0,
+   "output_tokens": 339,
+   "cost_usd": 0.0004046
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T14:05:18.901891+00:00",
+   "seconds": 4.705586249998305,
+   "input_tokens": 2141,
+   "cached_input_tokens": 0,
+   "output_tokens": 503,
+   "cost_usd": 0.00046560000000000004
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T14:05:29.313580+00:00",
+   "seconds": 3.61894683301216,
+   "input_tokens": 2293,
+   "cached_input_tokens": 0,
+   "output_tokens": 367,
+   "cost_usd": 0.0004128
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T14:05:35.677336+00:00",
+   "seconds": 3.490748000011081,
+   "input_tokens": 2017,
+   "cached_input_tokens": 0,
+   "output_tokens": 368,
+   "cost_usd": 0.00038570000000000005
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T14:05:46.199995+00:00",
+   "seconds": 3.295628708001459,
+   "input_tokens": 2193,
+   "cached_input_tokens": 0,
+   "output_tokens": 453,
+   "cost_usd": 0.0004458
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T14:05:59.173593+00:00",
+   "seconds": 6.8043729169876315,
+   "input_tokens": 2764,
+   "cached_input_tokens": 0,
+   "output_tokens": 800,
+   "cost_usd": 0.0006764000000000001
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 48,
+   "started_at": "2026-12-18T14:06:10.940946+00:00",
+   "seconds": 4.195546708011534,
+   "input_tokens": 2177,
+   "cached_input_tokens": 0,
+   "output_tokens": 414,
+   "cost_usd": 0.0004247
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T14:06:20.174460+00:00",
+   "seconds": 3.5735565409995615,
+   "input_tokens": 2373,
+   "cached_input_tokens": 0,
+   "output_tokens": 372,
+   "cost_usd": 0.0004233
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T14:06:25.600470+00:00",
+   "seconds": 2.240708707977319,
+   "input_tokens": 1675,
+   "cached_input_tokens": 0,
+   "output_tokens": 189,
+   "cost_usd": 0.000262
+  },
+  {
+   "phase": "background",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T14:06:40.388008+00:00",
+   "seconds": 5.1727870409959,
+   "input_tokens": 2246,
+   "cached_input_tokens": 0,
+   "output_tokens": 549,
+   "cost_usd": 0.0004991
+  }
+ ],
+ "cost_usd": {
+  "session": 0.02503286,
+  "background": 0.0174556
+ },
+ "benchmark": "bird_exploration/european_football_2-hint",
+ "model_alias": "luna",
+ "seed": 2,
+ "status": "complete",
+ "score": 0.678421568627451,
+ "accuracy": 0.7058823529411765
+}

@@ -1,0 +1,6894 @@
+{
+ "artifact_type": "logmem_run",
+ "format_version": 1,
+ "memory_setup": "raw-log",
+ "model": "gpt-6-luna",
+ "code_commit": "75f19f0a4bb1acc9d28d30214a81a34f129d5f89",
+ "result_cap_chars": 50000,
+ "questions": [
+  {
+   "number": 1,
+   "first_step_seconds": 8.625330874987412,
+   "first_step_memory_seconds": 0.0002891249896492809,
+   "memory_seconds": 0.0002891249896492809,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0005134,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 8.625330874987412,
+     "memory_seconds": 0.0002891249896492809,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 3.5770832499838434
+      },
+      {
+       "kind": "action",
+       "seconds": 5.04523099999642
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.3901482080109417,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.3883311669924296
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 2,
+   "first_step_seconds": 9.82079470899771,
+   "first_step_memory_seconds": 0.0024930829531513155,
+   "memory_seconds": 0.0024930829531513155,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00068582,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 9.82079470899771,
+     "memory_seconds": 0.0024930829531513155,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1915844999894034
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.7432996660063509
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0408211250032764
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.900158707983792
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9945251659955829
+      },
+      {
+       "kind": "action",
+       "seconds": 2.937121875002049
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 3,
+   "first_step_seconds": 9.970319040992763,
+   "first_step_memory_seconds": 0.002938791993074119,
+   "memory_seconds": 0.002938791993074119,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00082312,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 9.970319040992763,
+     "memory_seconds": 0.002938791993074119,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0611491250165273
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.3043772910023108
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2537437500141095
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.1316076669900212
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.4034192090039141
+      },
+      {
+       "kind": "action",
+       "seconds": 2.8032045839936472
+      }
+     ],
+     "sql": "SELECT sql FROM sqlite_master WHERE type='table' AND name='Team_Attributes'"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.665371832990786,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 3.6636543339991476
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 4,
+   "first_step_seconds": 7.541922790987883,
+   "first_step_memory_seconds": 0.005474833014886826,
+   "memory_seconds": 0.005474833014886826,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0005673200000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 7.541922790987883,
+     "memory_seconds": 0.005474833014886826,
+     "memory_calls": 4,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.008824916993035
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2403503750101663
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.815662084001815
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.9445377080119215
+      },
+      {
+       "kind": "action",
+       "seconds": 2.5173293330008164
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 5,
+   "first_step_seconds": 9.821843625017209,
+   "first_step_memory_seconds": 0.004845583054702729,
+   "memory_seconds": 0.004845583054702729,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00111265,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 9.821843625017209,
+     "memory_seconds": 0.004845583054702729,
+     "memory_calls": 6,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1515074580092914
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1230604999873322
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8788845830131322
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.431195416022092
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1731920420133974
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9742178329906892
+      },
+      {
+       "kind": "action",
+       "seconds": 3.0732342500123195
+      }
+     ],
+     "sql": "SELECT name, sql FROM sqlite_master WHERE type='table' AND name IN ('Player','Player_Attributes')"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 7.373667250009021,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 7.371432209009072
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 6,
+   "first_step_seconds": 7.939184999995632,
+   "first_step_memory_seconds": 0.005610873951809481,
+   "memory_seconds": 0.005610873951809481,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00079154,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 7.939184999995632,
+     "memory_seconds": 0.005610873951809481,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0498607920017093
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1047442919807509
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.3858461659983732
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8315294580243062
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.3062461669906043
+      },
+      {
+       "kind": "action",
+       "seconds": 2.248484625015408
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 7,
+   "first_step_seconds": 6.69888224999886,
+   "first_step_memory_seconds": 0.008003166993148625,
+   "memory_seconds": 0.008003166993148625,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00057498,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 6.69888224999886,
+     "memory_seconds": 0.008003166993148625,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0301753340172581
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.370008375000907
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.103761125006713
+      },
+      {
+       "kind": "action",
+       "seconds": 2.1791601669974625
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 8,
+   "first_step_seconds": 13.783692291995976,
+   "first_step_memory_seconds": 0.008820875053061172,
+   "memory_seconds": 0.008820875053061172,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00094593,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 13.783692291995976,
+     "memory_seconds": 0.008820875053061172,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.167511875013588
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.8281167079985607
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9939568749978207
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.116922582994448
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.671779083000729
+      },
+      {
+       "kind": "action",
+       "seconds": 5.984195416996954
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 9,
+   "first_step_seconds": 15.202212624979438,
+   "first_step_memory_seconds": 0.007577541982755065,
+   "memory_seconds": 0.007577541982755065,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00090123,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 15.202212624979438,
+     "memory_seconds": 0.007577541982755065,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1066739579837304
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.146249166020425
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.462296041980153
+      },
+      {
+       "kind": "memory",
+       "seconds": 3.2371984170167707
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.289223208994372
+      },
+      {
+       "kind": "action",
+       "seconds": 4.94365454200306
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 10,
+   "first_step_seconds": 10.488443834008649,
+   "first_step_memory_seconds": 0.006207458005519584,
+   "memory_seconds": 0.006207458005519584,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00063013,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 10.488443834008649,
+     "memory_seconds": 0.006207458005519584,
+     "memory_calls": 4,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.5602319159952458
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.3731609579990618
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.25075145799201
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.6323907079931814
+      },
+      {
+       "kind": "action",
+       "seconds": 3.6565128749934956
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 11,
+   "first_step_seconds": 5.030147291981848,
+   "first_step_memory_seconds": 0.005062458978500217,
+   "memory_seconds": 0.005062458978500217,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00044528000000000005,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.030147291981848,
+     "memory_seconds": 0.005062458978500217,
+     "memory_calls": 2,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.4158522090001497
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9078460000164341
+      },
+      {
+       "kind": "action",
+       "seconds": 2.6959989159950055
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 12,
+   "first_step_seconds": 4.316308375011431,
+   "first_step_memory_seconds": 0.005857290991116315,
+   "memory_seconds": 0.005857290991116315,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00037892000000000004,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.316308375011431,
+     "memory_seconds": 0.005857290991116315,
+     "memory_calls": 2,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.208969541999977
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1151755829923786
+      },
+      {
+       "kind": "action",
+       "seconds": 1.981515292020049
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 13,
+   "first_step_seconds": 4.1765228750009555,
+   "first_step_memory_seconds": 0.005355082976166159,
+   "memory_seconds": 0.005355082976166159,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00038229,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.1765228750009555,
+     "memory_seconds": 0.005355082976166159,
+     "memory_calls": 2,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0342889580060728
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0223843750136439
+      },
+      {
+       "kind": "action",
+       "seconds": 2.1095933329779655
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 14,
+   "first_step_seconds": 8.857763458014233,
+   "first_step_memory_seconds": 0.00877158300136216,
+   "memory_seconds": 0.00877158300136216,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00073189,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 8.857763458014233,
+     "memory_seconds": 0.00877158300136216,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0487347909947857
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.4588138749822974
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.95486579198041
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1809123329876456
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1306732080120128
+      },
+      {
+       "kind": "action",
+       "seconds": 2.0642470420280006
+      }
+     ],
+     "sql": "SELECT p.player_name, pa.date, pa.overall_rating FROM Player AS p JOIN Player_Attributes AS pa ON p.player_api_id = pa.player_api_id WHERE p.player_name = 'Gabriel Tamas' AND strftime('%Y', pa.date) = '2011' ORDER BY pa.date"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.8785679590073414,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.876509542023996
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 15,
+   "first_step_seconds": 4.456424375006463,
+   "first_step_memory_seconds": 0.006648041016887873,
+   "memory_seconds": 0.006648041016887873,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0004987,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.456424375006463,
+     "memory_seconds": 0.006648041016887873,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0733596250065602
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0472276670043357
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.7841807079967111
+      },
+      {
+       "kind": "action",
+       "seconds": 1.5383060000021942
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 16,
+   "first_step_seconds": 17.445687083003577,
+   "first_step_memory_seconds": 0.009499331994447857,
+   "memory_seconds": 0.009499331994447857,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00114184,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 17.445687083003577,
+     "memory_seconds": 0.009499331994447857,
+     "memory_calls": 6,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.160729250026634
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2017386250081472
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.507774416997563
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0775233749882318
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.3530104169913102
+      },
+      {
+       "kind": "memory",
+       "seconds": 4.198504542000592
+      },
+      {
+       "kind": "action",
+       "seconds": 6.92640020797262
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 17,
+   "first_step_seconds": 7.582086292008171,
+   "first_step_memory_seconds": 0.00761062401579693,
+   "memory_seconds": 0.00761062401579693,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0006265800000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 7.582086292008171,
+     "memory_seconds": 0.00761062401579693,
+     "memory_calls": 4,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.2858290830045007
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.319459291989915
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.985505041986471
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.928445625002496
+      },
+      {
+       "kind": "action",
+       "seconds": 3.0479639999975916
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 18,
+   "first_step_seconds": 8.241977041994687,
+   "first_step_memory_seconds": 0.0064833750075194985,
+   "memory_seconds": 0.0064833750075194985,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00052609,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 8.241977041994687,
+     "memory_seconds": 0.0064833750075194985,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.953668917005416
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0769884169858415
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.3063187090156134
+      },
+      {
+       "kind": "action",
+       "seconds": 4.891646124975523
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 19,
+   "first_step_seconds": 10.0930568339827,
+   "first_step_memory_seconds": 0.007226415036711842,
+   "memory_seconds": 0.007226415036711842,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00065678,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 10.0930568339827,
+     "memory_seconds": 0.007226415036711842,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1414429169963114
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1897799160215072
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8027307919983286
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.68825099998503
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8951165000034962
+      },
+      {
+       "kind": "action",
+       "seconds": 3.3547718329937197
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 20,
+   "first_step_seconds": 5.8771318750223145,
+   "first_step_memory_seconds": 0.0071287089958786964,
+   "memory_seconds": 0.0071287089958786964,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00049627,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.8771318750223145,
+     "memory_seconds": 0.0071287089958786964,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.6158429170027375
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1500439170049503
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1709455410018563
+      },
+      {
+       "kind": "action",
+       "seconds": 1.9248824160022195
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 21,
+   "first_step_seconds": 8.1197558749991,
+   "first_step_memory_seconds": 0.012927875999594107,
+   "memory_seconds": 0.012927875999594107,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0006824,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 8.1197558749991,
+     "memory_seconds": 0.012927875999594107,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0751041670155246
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.9256999159988482
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.6181830409914255
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0406406249967404
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.3389640839886852
+      },
+      {
+       "kind": "action",
+       "seconds": 1.094647707999684
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 22,
+   "first_step_seconds": 6.143376667023404,
+   "first_step_memory_seconds": 0.011004835017956793,
+   "memory_seconds": 0.011004835017956793,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00052872,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 6.143376667023404,
+     "memory_seconds": 0.011004835017956793,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0879501670133322
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1461778330267407
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8980978749750648
+      },
+      {
+       "kind": "action",
+       "seconds": 2.992021249985555
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 23,
+   "first_step_seconds": 10.273753209010465,
+   "first_step_memory_seconds": 0.01574487501056865,
+   "memory_seconds": 0.01574487501056865,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0009231700000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 10.273753209010465,
+     "memory_seconds": 0.01574487501056865,
+     "memory_calls": 6,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1844468329800293
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.063764499995159
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.7745312500046566
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.961876959016081
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0770632920030039
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.7007907080114819
+      },
+      {
+       "kind": "action",
+       "seconds": 3.479923292004969
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 24,
+   "first_step_seconds": 7.425033791019814,
+   "first_step_memory_seconds": 0.021050498995464295,
+   "memory_seconds": 0.021050498995464295,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00083164,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 7.425033791019814,
+     "memory_seconds": 0.021050498995464295,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9921515420137439
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0357562920253258
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.323705083981622
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1643978329957463
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9314860419835895
+      },
+      {
+       "kind": "action",
+       "seconds": 1.943994625005871
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 25,
+   "first_step_seconds": 7.69143270899076,
+   "first_step_memory_seconds": 0.021832583035575226,
+   "memory_seconds": 0.021832583035575226,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00072371,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 7.69143270899076,
+     "memory_seconds": 0.021832583035575226,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1979882089945022
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.123087999993004
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8545077920134645
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2755271670175716
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.7500832499936223
+      },
+      {
+       "kind": "action",
+       "seconds": 1.4580983330088202
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 26,
+   "first_step_seconds": 10.936475541995605,
+   "first_step_memory_seconds": 0.010885665949899703,
+   "memory_seconds": 0.02363412393606268,
+   "exploratory_queries": 2,
+   "cost_usd": {
+    "session": 0.00209647,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 10.936475541995605,
+     "memory_seconds": 0.010885665949899703,
+     "memory_calls": 4,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.12615620798897
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.3199054169817828
+      },
+      {
+       "kind": "memory",
+       "seconds": 3.0487570420082193
+      },
+      {
+       "kind": "memory",
+       "seconds": 3.8378331670246553
+      },
+      {
+       "kind": "action",
+       "seconds": 1.5824607080139685
+      }
+     ],
+     "sql": "SELECT p.player_name, pa.overall_rating, COUNT(*) AS rows FROM Player p JOIN Player_Attributes pa ON pa.player_api_id=p.player_api_id WHERE p.player_name IN ('Ariel Borysiuk','Paulin Puel') GROUP BY p.player_name, pa.overall_rating ORDER BY p.player_name, pa.overall_rating"
+    },
+    {
+     "action": "QUERY",
+     "latency_seconds": 10.127452832995914,
+     "memory_seconds": 0.009222332999343053,
+     "memory_calls": 2,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.8323852909961715
+      },
+      {
+       "kind": "memory",
+       "seconds": 4.012058541993611
+      },
+      {
+       "kind": "action",
+       "seconds": 4.267019500024617
+      }
+     ],
+     "sql": "SELECT p.player_name, pa.date, pa.overall_rating FROM Player p JOIN Player_Attributes pa ON p.player_api_id=pa.player_api_id WHERE p.player_name IN ('Ariel Borysiuk','Paulin Puel') ORDER BY p.player_name, pa.date ASC LIMIT 50"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 7.8534289590024855,
+     "memory_seconds": 0.003526124986819923,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 3.812293041002704
+      },
+      {
+       "kind": "action",
+       "seconds": 4.033582125004614
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 27,
+   "first_step_seconds": 2.77201604199945,
+   "first_step_memory_seconds": 0.007081084011588246,
+   "memory_seconds": 0.007081084011588246,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00031317000000000004,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 2.77201604199945,
+     "memory_seconds": 0.007081084011588246,
+     "memory_calls": 2,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.982353957981104
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.7696451249939855
+      },
+      {
+       "kind": "action",
+       "seconds": 1.0064959999872372
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 28,
+   "first_step_seconds": 4.874397916981252,
+   "first_step_memory_seconds": 0.0026426670083310455,
+   "memory_seconds": 0.0026426670083310455,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0003906,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.874397916981252,
+     "memory_seconds": 0.0026426670083310455,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.8990605830040295
+      },
+      {
+       "kind": "action",
+       "seconds": 3.9699824580166023
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 29,
+   "first_step_seconds": 6.508396707999054,
+   "first_step_memory_seconds": 0.019620958948507905,
+   "memory_seconds": 0.019620958948507905,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00066736,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 6.508396707999054,
+     "memory_seconds": 0.019620958948507905,
+     "memory_calls": 4,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9349977080128156
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.4797014580108225
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0230848750215955
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0253889590094332
+      },
+      {
+       "kind": "action",
+       "seconds": 2.0152704999782145
+      }
+     ],
+     "sql": "SELECT p.player_name FROM Player p JOIN Player_Attributes pa ON pa.player_api_id = p.player_api_id WHERE pa.overall_rating = 77 AND pa.date LIKE '2016-06-23%' ORDER BY p.birthday ASC LIMIT 1"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.1308474589895923,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.1300054999883287
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 30,
+   "first_step_seconds": 5.496893333009211,
+   "first_step_memory_seconds": 0.009908917010761797,
+   "memory_seconds": 0.009908917010761797,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00053598,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 5.496893333009211,
+     "memory_seconds": 0.009908917010761797,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1021617090154905
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9716712909867056
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.7027596670086496
+      },
+      {
+       "kind": "action",
+       "seconds": 1.7038171669992153
+      }
+     ],
+     "sql": "SELECT p.player_name, pa.date, pa.overall_rating FROM Player AS p JOIN Player_Attributes AS pa ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Mooy' AND pa.date LIKE '2016-02-04%';"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.228385750000598,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.2262775000126567
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.9333,
+   "correct": true
+  },
+  {
+   "number": 31,
+   "first_step_seconds": 5.728664042020682,
+   "first_step_memory_seconds": 0.011354165995726362,
+   "memory_seconds": 0.011354165995726362,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00047078999999999996,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.728664042020682,
+     "memory_seconds": 0.011354165995726362,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9353290410072077
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1480739580001682
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.7605453750002198
+      },
+      {
+       "kind": "action",
+       "seconds": 1.8653413749998435
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 32,
+   "first_step_seconds": 4.576440208009444,
+   "first_step_memory_seconds": 0.006084918015403673,
+   "memory_seconds": 0.006084918015403673,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00041946,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.576440208009444,
+     "memory_seconds": 0.006084918015403673,
+     "memory_calls": 2,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9810903749894351
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8603693750046659
+      },
+      {
+       "kind": "action",
+       "seconds": 2.722063249995699
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 33,
+   "first_step_seconds": 4.262954624980921,
+   "first_step_memory_seconds": 0.005144249997101724,
+   "memory_seconds": 0.005144249997101724,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00037565,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.262954624980921,
+     "memory_seconds": 0.005144249997101724,
+     "memory_calls": 2,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9738779999897815
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2365637089824304
+      },
+      {
+       "kind": "action",
+       "seconds": 2.0405920409830287
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 34,
+   "first_step_seconds": 6.1301667079969775,
+   "first_step_memory_seconds": 0.011064999940572307,
+   "memory_seconds": 0.011064999940572307,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00055606,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 6.1301667079969775,
+     "memory_seconds": 0.011064999940572307,
+     "memory_calls": 4,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1734742499829736
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.136308499990264
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9297247079957742
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0774946250021458
+      },
+      {
+       "kind": "action",
+       "seconds": 1.7929653339961078
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 35,
+   "first_step_seconds": 5.621234791993629,
+   "first_step_memory_seconds": 0.006435332004912198,
+   "memory_seconds": 0.006435332004912198,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00043367000000000004,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 5.621234791993629,
+     "memory_seconds": 0.006435332004912198,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.2090384589973837
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0235694169823546
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.6339519580069464
+      },
+      {
+       "kind": "action",
+       "seconds": 1.7418402080074884
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 36,
+   "first_step_seconds": 9.302014874992892,
+   "first_step_memory_seconds": 0.012528916966402903,
+   "memory_seconds": 0.012528916966402903,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00064917,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 9.302014874992892,
+     "memory_seconds": 0.012528916966402903,
+     "memory_calls": 4,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.2684656249766704
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1518117090163287
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.075087875011377
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9394795839907601
+      },
+      {
+       "kind": "action",
+       "seconds": 4.844226166984299
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 37,
+   "first_step_seconds": 6.7323096669861116,
+   "first_step_memory_seconds": 0.019135667011141777,
+   "memory_seconds": 0.019135667011141777,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0006925100000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 6.7323096669861116,
+     "memory_seconds": 0.019135667011141777,
+     "memory_calls": 4,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9702305840037297
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.004857375024585
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.010783999983687
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.8753494579868857
+      },
+      {
+       "kind": "action",
+       "seconds": 1.8411024999804795
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 38,
+   "first_step_seconds": 6.923867208010051,
+   "first_step_memory_seconds": 0.01307037501828745,
+   "memory_seconds": 0.01307037501828745,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00068129,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 6.923867208010051,
+     "memory_seconds": 0.01307037501828745,
+     "memory_calls": 4,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9705738330085296
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.274975040985737
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2682366669760086
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.4911744589917362
+      },
+      {
+       "kind": "action",
+       "seconds": 1.8953217919915915
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 39,
+   "first_step_seconds": 8.394392666989006,
+   "first_step_memory_seconds": 0.019231623999075964,
+   "memory_seconds": 0.019231623999075964,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0006939600000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 8.394392666989006,
+     "memory_seconds": 0.019231623999075964,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0339879159873817
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0961314589949325
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2439890000096057
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.8844197499856818
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9912726249895059
+      },
+      {
+       "kind": "action",
+       "seconds": 2.113765332993353
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 40,
+   "first_step_seconds": 4.9356544589973055,
+   "first_step_memory_seconds": 0.009852291026618332,
+   "memory_seconds": 0.009852291026618332,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00042765,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 4.9356544589973055,
+     "memory_seconds": 0.009852291026618332,
+     "memory_calls": 3,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0179615420056507
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9184336669859476
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9952311250090133
+      },
+      {
+       "kind": "action",
+       "seconds": 1.9854162920091767
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 41,
+   "first_step_seconds": 3.1392631249909755,
+   "first_step_memory_seconds": 0.002834749990142882,
+   "memory_seconds": 0.002834749990142882,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0002598,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 3.1392631249909755,
+     "memory_seconds": 0.002834749990142882,
+     "memory_calls": 1,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.873073499999009
+      },
+      {
+       "kind": "action",
+       "seconds": 1.2605780420126393
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 42,
+   "first_step_seconds": 8.901887874992099,
+   "first_step_memory_seconds": 0.02052395898499526,
+   "memory_seconds": 0.02052395898499526,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00067943,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 8.901887874992099,
+     "memory_seconds": 0.02052395898499526,
+     "memory_calls": 4,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1679449169896543
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.061515417008195
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.621179125009803
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.0949833749909885
+      },
+      {
+       "kind": "action",
+       "seconds": 2.9241973329917528
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 43,
+   "first_step_seconds": 18.46113566699205,
+   "first_step_memory_seconds": 0.027890665020095184,
+   "memory_seconds": 0.027890665020095184,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00152954,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 18.46113566699205,
+     "memory_seconds": 0.027890665020095184,
+     "memory_calls": 7,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9952789999952074
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.4859589159896132
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0650070830015466
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.6879891249991488
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.7802492920018267
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.2348047500126995
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.823410042008618
+      },
+      {
+       "kind": "action",
+       "seconds": 7.341747458005557
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 44,
+   "first_step_seconds": 11.260751957976026,
+   "first_step_memory_seconds": 0.02148625097470358,
+   "memory_seconds": 0.02148625097470358,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00097556,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 11.260751957976026,
+     "memory_seconds": 0.02148625097470358,
+     "memory_calls": 5,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 0.9996793330064975
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.8755603329918813
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2289551669964567
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8609277080104221
+      },
+      {
+       "kind": "memory",
+       "seconds": 3.55050487499102
+      },
+      {
+       "kind": "action",
+       "seconds": 2.713111916993512
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 45,
+   "first_step_seconds": 9.884713209001347,
+   "first_step_memory_seconds": 0.01805879204766825,
+   "memory_seconds": 0.01805879204766825,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0009305,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 9.884713209001347,
+     "memory_seconds": 0.01805879204766825,
+     "memory_calls": 6,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1754774159926455
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1761738330242224
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2616002910071984
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.4559907499933615
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.7344363750016782
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8813937079976313
+      },
+      {
+       "kind": "action",
+       "seconds": 2.1654970409872476
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 46,
+   "first_step_seconds": 10.460487790987827,
+   "first_step_memory_seconds": 0.007362709031440318,
+   "memory_seconds": 0.007362709031440318,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.00086273,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 10.460487790987827,
+     "memory_seconds": 0.007362709031440318,
+     "memory_calls": 6,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1068085830193013
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2420125829812605
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.6370642500114627
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.0394896670186426
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.918664416007232
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.5608030000003055
+      },
+      {
+       "kind": "action",
+       "seconds": 0.9338973330159206
+      }
+     ],
+     "sql": "SELECT a.buildUpPlaySpeedClass FROM Team_Attributes a JOIN Team t ON t.team_api_id=a.team_api_id WHERE t.team_long_name='KSV Cercle Brugge' ORDER BY a.date DESC LIMIT 1"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.0391309169935994,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.036939915997209
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 47,
+   "first_step_seconds": 19.25552995898761,
+   "first_step_memory_seconds": 0.03406679100589827,
+   "memory_seconds": 0.03406679100589827,
+   "exploratory_queries": 1,
+   "cost_usd": {
+    "session": 0.0028579,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "QUERY",
+     "latency_seconds": 19.25552995898761,
+     "memory_seconds": 0.03406679100589827,
+     "memory_calls": 12,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.089732416003244
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.311287042015465
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0648467920254916
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.4630884579964913
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.675636082974961
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.9410644999879878
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1549899579840712
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.876696749997791
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.2145139999920502
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.5184543330105953
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.7900789160048589
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.010688125010347
+      },
+      {
+       "kind": "action",
+       "seconds": 1.0840283750148956
+      }
+     ],
+     "sql": "SELECT p.player_name, p.weight, pa.finishing, pa.curve FROM Player p JOIN Player_Attributes pa ON pa.player_api_id = p.player_api_id WHERE p.weight = (SELECT MAX(weight) FROM Player)"
+    },
+    {
+     "action": "ANSWER",
+     "latency_seconds": 1.3320136249822099,
+     "memory_seconds": 0.0,
+     "memory_calls": 0,
+     "turns": [
+      {
+       "kind": "action",
+       "seconds": 1.330013875005534
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 0.0,
+   "correct": false
+  },
+  {
+   "number": 48,
+   "first_step_seconds": 7.184730459004641,
+   "first_step_memory_seconds": 0.019859543011989444,
+   "memory_seconds": 0.019859543011989444,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00052804,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 7.184730459004641,
+     "memory_seconds": 0.019859543011989444,
+     "memory_calls": 2,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.2610943329927977
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.3738457080035005
+      },
+      {
+       "kind": "action",
+       "seconds": 4.523181166994618
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 49,
+   "first_step_seconds": 11.297333082999103,
+   "first_step_memory_seconds": 0.017808583012083545,
+   "memory_seconds": 0.017808583012083545,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00087544,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 11.297333082999103,
+     "memory_seconds": 0.017808583012083545,
+     "memory_calls": 6,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.1290993750153575
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.1158626250107773
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8966195830143988
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.6919451660069171
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2370292079867795
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.714763124997262
+      },
+      {
+       "kind": "action",
+       "seconds": 2.4786028750240803
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 50,
+   "first_step_seconds": 10.820867583010113,
+   "first_step_memory_seconds": 0.041332583961775526,
+   "memory_seconds": 0.041332583961775526,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.0012893800000000001,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 10.820867583010113,
+     "memory_seconds": 0.041332583961775526,
+     "memory_calls": 7,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0025798749993555
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2144950420188252
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.123562458989909
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2470815829874482
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0011839589860756
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.2766447920002975
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.9904238329909276
+      },
+      {
+       "kind": "action",
+       "seconds": 2.9056270419969223
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  },
+  {
+   "number": 51,
+   "first_step_seconds": 29.078519667004002,
+   "first_step_memory_seconds": 0.03206049799337052,
+   "memory_seconds": 0.03206049799337052,
+   "exploratory_queries": 0,
+   "cost_usd": {
+    "session": 0.00423845,
+    "background": 0
+   },
+   "steps": [
+    {
+     "action": "ANSWER",
+     "latency_seconds": 29.078519667004002,
+     "memory_seconds": 0.03206049799337052,
+     "memory_calls": 12,
+     "turns": [
+      {
+       "kind": "memory",
+       "seconds": 1.0089198329951614
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0408359169960022
+      },
+      {
+       "kind": "memory",
+       "seconds": 1.0108747080084868
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.8819805000093766
+      },
+      {
+       "kind": "memory",
+       "seconds": 0.7892611249990296
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.6586876660003327
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.441208333009854
+      },
+      {
+       "kind": "memory",
+       "seconds": 3.3194660840090364
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.7051460840157233
+      },
+      {
+       "kind": "memory",
+       "seconds": 2.3215408750111237
+      },
+      {
+       "kind": "memory",
+       "seconds": 5.447068667010171
+      },
+      {
+       "kind": "memory",
+       "seconds": 3.0433056670008227
+      },
+      {
+       "kind": "action",
+       "seconds": 2.350245084002381
+      }
+     ],
+     "sql": null
+    }
+   ],
+   "reward": 1.0,
+   "correct": true
+  }
+ ],
+ "memory_calls": [
+  {
+   "question": 1,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0002891249896492809
+  },
+  {
+   "question": 2,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0007253329968079925
+  },
+  {
+   "question": 2,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00037900000461377203
+  },
+  {
+   "question": 2,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00020029197912663221
+  },
+  {
+   "question": 2,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0006289579905569553
+  },
+  {
+   "question": 2,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0005594999820459634
+  },
+  {
+   "question": 3,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0012496249983087182
+  },
+  {
+   "question": 3,
+   "step": 1,
+   "tool": "memory_list",
+   "seconds": 0.0002992090012412518
+  },
+  {
+   "question": 3,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0002017499937210232
+  },
+  {
+   "question": 3,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0003202499938197434
+  },
+  {
+   "question": 3,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0008679580059833825
+  },
+  {
+   "question": 4,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0032608330075163394
+  },
+  {
+   "question": 4,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.001615457993466407
+  },
+  {
+   "question": 4,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0004248750046826899
+  },
+  {
+   "question": 4,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0001736670092213899
+  },
+  {
+   "question": 5,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002181415999075398
+  },
+  {
+   "question": 5,
+   "step": 1,
+   "tool": "memory_list",
+   "seconds": 0.0002308750117663294
+  },
+  {
+   "question": 5,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00018612502026371658
+  },
+  {
+   "question": 5,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0014169159985613078
+  },
+  {
+   "question": 5,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0006176670140121132
+  },
+  {
+   "question": 5,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00021258401102386415
+  },
+  {
+   "question": 6,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002198415983002633
+  },
+  {
+   "question": 6,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0011074579961132258
+  },
+  {
+   "question": 6,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 8.758300100453198e-05
+  },
+  {
+   "question": 6,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0001309169747401029
+  },
+  {
+   "question": 6,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0020864999969489872
+  },
+  {
+   "question": 7,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0009829580085352063
+  },
+  {
+   "question": 7,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0021503749885596335
+  },
+  {
+   "question": 7,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004869833996053785
+  },
+  {
+   "question": 8,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005109374993480742
+  },
+  {
+   "question": 8,
+   "step": 1,
+   "tool": "memory_list",
+   "seconds": 0.00027412502095103264
+  },
+  {
+   "question": 8,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00019341701408848166
+  },
+  {
+   "question": 8,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.000302958011161536
+  },
+  {
+   "question": 8,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.00294100001337938
+  },
+  {
+   "question": 9,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0014916669751983136
+  },
+  {
+   "question": 9,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0009592499991413206
+  },
+  {
+   "question": 9,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0016087910044007003
+  },
+  {
+   "question": 9,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0019870420219376683
+  },
+  {
+   "question": 9,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0015307919820770621
+  },
+  {
+   "question": 10,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002281124994624406
+  },
+  {
+   "question": 10,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0017669579829089344
+  },
+  {
+   "question": 10,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.001854625006671995
+  },
+  {
+   "question": 10,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00030475002131424844
+  },
+  {
+   "question": 11,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0029374169826041907
+  },
+  {
+   "question": 11,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0021250419958960265
+  },
+  {
+   "question": 12,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003339040995342657
+  },
+  {
+   "question": 12,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002518249995773658
+  },
+  {
+   "question": 13,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0028967079997528344
+  },
+  {
+   "question": 13,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0024583749764133245
+  },
+  {
+   "question": 14,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002765124983852729
+  },
+  {
+   "question": 14,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0026744579954538494
+  },
+  {
+   "question": 14,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0002007500152103603
+  },
+  {
+   "question": 14,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0027173749986104667
+  },
+  {
+   "question": 14,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0004138750082347542
+  },
+  {
+   "question": 15,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003883958008373156
+  },
+  {
+   "question": 15,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0026910000015050173
+  },
+  {
+   "question": 15,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 7.308300700969994e-05
+  },
+  {
+   "question": 16,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0031207079882733524
+  },
+  {
+   "question": 16,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0032532500044908375
+  },
+  {
+   "question": 16,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00020895799389109015
+  },
+  {
+   "question": 16,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00032125000143423676
+  },
+  {
+   "question": 16,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 6.995801231823862e-05
+  },
+  {
+   "question": 16,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0025252079940401018
+  },
+  {
+   "question": 17,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0024584580096416175
+  },
+  {
+   "question": 17,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0027335000049788505
+  },
+  {
+   "question": 17,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0022697499953210354
+  },
+  {
+   "question": 17,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0001489160058554262
+  },
+  {
+   "question": 18,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0013498330081347376
+  },
+  {
+   "question": 18,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0016028750105760992
+  },
+  {
+   "question": 18,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0035306669888086617
+  },
+  {
+   "question": 19,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0015237080224324018
+  },
+  {
+   "question": 19,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003907915990566835
+  },
+  {
+   "question": 19,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0003361249982845038
+  },
+  {
+   "question": 19,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0009957500151358545
+  },
+  {
+   "question": 19,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00046291601029224694
+  },
+  {
+   "question": 20,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0035783750063274056
+  },
+  {
+   "question": 20,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00016408399096690118
+  },
+  {
+   "question": 20,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0033862499985843897
+  },
+  {
+   "question": 21,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0025537500041536987
+  },
+  {
+   "question": 21,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003179916995577514
+  },
+  {
+   "question": 21,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0032334999996237457
+  },
+  {
+   "question": 21,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003645041986601427
+  },
+  {
+   "question": 21,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00031566701363772154
+  },
+  {
+   "question": 22,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005599667027126998
+  },
+  {
+   "question": 22,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0012392089993227273
+  },
+  {
+   "question": 22,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004165958991507068
+  },
+  {
+   "question": 23,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0026629169879015535
+  },
+  {
+   "question": 23,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0020757910097017884
+  },
+  {
+   "question": 23,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0002333330048713833
+  },
+  {
+   "question": 23,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004776249988935888
+  },
+  {
+   "question": 23,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005799375008791685
+  },
+  {
+   "question": 23,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0001972090103663504
+  },
+  {
+   "question": 24,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004924457985907793
+  },
+  {
+   "question": 24,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0055621659848839045
+  },
+  {
+   "question": 24,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004484250006498769
+  },
+  {
+   "question": 24,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0058193750155624
+  },
+  {
+   "question": 24,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0002602500026114285
+  },
+  {
+   "question": 25,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.010809250001329929
+  },
+  {
+   "question": 25,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004388542001834139
+  },
+  {
+   "question": 25,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00019933300791308284
+  },
+  {
+   "question": 25,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00010525001562200487
+  },
+  {
+   "question": 25,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.00633020800887607
+  },
+  {
+   "question": 26,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003999082982772961
+  },
+  {
+   "question": 26,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00026887498097494245
+  },
+  {
+   "question": 26,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0026318749878555536
+  },
+  {
+   "question": 26,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003985832998296246
+  },
+  {
+   "question": 26,
+   "step": 2,
+   "tool": "memory_search",
+   "seconds": 0.004881166008999571
+  },
+  {
+   "question": 26,
+   "step": 2,
+   "tool": "memory_search",
+   "seconds": 0.004341166990343481
+  },
+  {
+   "question": 26,
+   "step": 3,
+   "tool": "memory_search",
+   "seconds": 0.003526124986819923
+  },
+  {
+   "question": 27,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004427417006809264
+  },
+  {
+   "question": 27,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002653667004778981
+  },
+  {
+   "question": 28,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0026426670083310455
+  },
+  {
+   "question": 29,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.006227624980965629
+  },
+  {
+   "question": 29,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0023650839866604656
+  },
+  {
+   "question": 29,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.006920832995092496
+  },
+  {
+   "question": 29,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004107416985789314
+  },
+  {
+   "question": 30,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0036692499998025596
+  },
+  {
+   "question": 30,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002311958000063896
+  },
+  {
+   "question": 30,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003927709010895342
+  },
+  {
+   "question": 31,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0066517500090412796
+  },
+  {
+   "question": 31,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002797166001982987
+  },
+  {
+   "question": 31,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0019052499847020954
+  },
+  {
+   "question": 32,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005744334019254893
+  },
+  {
+   "question": 32,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00034058399614878
+  },
+  {
+   "question": 33,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0024042500008363277
+  },
+  {
+   "question": 33,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0027399999962653965
+  },
+  {
+   "question": 34,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.00464587498572655
+  },
+  {
+   "question": 34,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.001080124988220632
+  },
+  {
+   "question": 34,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0003222909872420132
+  },
+  {
+   "question": 34,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005016708979383111
+  },
+  {
+   "question": 35,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0014038330118637532
+  },
+  {
+   "question": 35,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.00031383300665766
+  },
+  {
+   "question": 35,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004717665986390784
+  },
+  {
+   "question": 36,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.00471916698734276
+  },
+  {
+   "question": 36,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.000327582994941622
+  },
+  {
+   "question": 36,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0023355419980362058
+  },
+  {
+   "question": 36,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0051466249860823154
+  },
+  {
+   "question": 37,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.006354417011607438
+  },
+  {
+   "question": 37,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.006278250017203391
+  },
+  {
+   "question": 37,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00023616600083187222
+  },
+  {
+   "question": 37,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.006266833981499076
+  },
+  {
+   "question": 38,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005063958000391722
+  },
+  {
+   "question": 38,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0026115830114576966
+  },
+  {
+   "question": 38,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0001686670002527535
+  },
+  {
+   "question": 38,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005226167006185278
+  },
+  {
+   "question": 39,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004448207997484133
+  },
+  {
+   "question": 39,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0038960000092629343
+  },
+  {
+   "question": 39,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0030578330042771995
+  },
+  {
+   "question": 39,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002020582993282005
+  },
+  {
+   "question": 39,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005808999994769692
+  },
+  {
+   "question": 40,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0013329590146895498
+  },
+  {
+   "question": 40,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005451166012790054
+  },
+  {
+   "question": 40,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003068165999138728
+  },
+  {
+   "question": 41,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002834749990142882
+  },
+  {
+   "question": 42,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005541374994209036
+  },
+  {
+   "question": 42,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.007060542004182935
+  },
+  {
+   "question": 42,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004432916990481317
+  },
+  {
+   "question": 42,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003489124996121973
+  },
+  {
+   "question": 43,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.009772707999218255
+  },
+  {
+   "question": 43,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0044075830082874745
+  },
+  {
+   "question": 43,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00027383302222006023
+  },
+  {
+   "question": 43,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0054746249807067215
+  },
+  {
+   "question": 43,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0036077080003451556
+  },
+  {
+   "question": 43,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003957250009989366
+  },
+  {
+   "question": 43,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00039695799932815135
+  },
+  {
+   "question": 44,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.007488667004508898
+  },
+  {
+   "question": 44,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0031632919854018837
+  },
+  {
+   "question": 44,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005901500000618398
+  },
+  {
+   "question": 44,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00030166699434630573
+  },
+  {
+   "question": 44,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004631124989828095
+  },
+  {
+   "question": 45,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.006569917022716254
+  },
+  {
+   "question": 45,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.00509562500519678
+  },
+  {
+   "question": 45,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00026933298795484006
+  },
+  {
+   "question": 45,
+   "step": 1,
+   "tool": "memory_query",
+   "seconds": 0.00041737500578165054
+  },
+  {
+   "question": 45,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.005455250007798895
+  },
+  {
+   "question": 45,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0002512920182198286
+  },
+  {
+   "question": 46,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0008476250222884119
+  },
+  {
+   "question": 46,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004422708007041365
+  },
+  {
+   "question": 46,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.00024675001623108983
+  },
+  {
+   "question": 46,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0014405419933609664
+  },
+  {
+   "question": 46,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00017558399122208357
+  },
+  {
+   "question": 46,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.00022950000129640102
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0033136669953819364
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.002625958004500717
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004094917007023469
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.004393041017465293
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0026229580107610673
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0003214579774066806
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.008353874989552423
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0037109580007381737
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00036191698745824397
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003827042004559189
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_list",
+   "seconds": 0.00016079199849627912
+  },
+  {
+   "question": 47,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00028020801255479455
+  },
+  {
+   "question": 48,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.014816334005445242
+  },
+  {
+   "question": 48,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0050432090065442026
+  },
+  {
+   "question": 49,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.006447124993428588
+  },
+  {
+   "question": 49,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003646249999292195
+  },
+  {
+   "question": 49,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0030494170205201954
+  },
+  {
+   "question": 49,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.003878832998452708
+  },
+  {
+   "question": 49,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00040670798625797033
+  },
+  {
+   "question": 49,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00038025001413188875
+  },
+  {
+   "question": 50,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0056052919826470315
+  },
+  {
+   "question": 50,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.008189042011508718
+  },
+  {
+   "question": 50,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0002267079835291952
+  },
+  {
+   "question": 50,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0074440420139580965
+  },
+  {
+   "question": 50,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00021366699365898967
+  },
+  {
+   "question": 50,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.008387874986510724
+  },
+  {
+   "question": 50,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.011265957989962772
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0033640830079093575
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.007181541004683822
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.007509249990107492
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0002481669944245368
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00025645800633355975
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.0003285830025561154
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.0038712910027243197
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00027816699002869427
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_search",
+   "seconds": 0.008115500007988885
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00032562497653998435
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00032537500374019146
+  },
+  {
+   "question": 51,
+   "step": 1,
+   "tool": "memory_read",
+   "seconds": 0.00025645800633355975
+  }
+ ],
+ "model_calls": [
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T13:18:49.250041+00:00",
+   "seconds": 3.5770832499838434,
+   "input_tokens": 647,
+   "cached_input_tokens": 0,
+   "output_tokens": 37,
+   "cost_usd": 8.32e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T13:18:52.828610+00:00",
+   "seconds": 5.04523099999642,
+   "input_tokens": 698,
+   "cached_input_tokens": 0,
+   "output_tokens": 45,
+   "cost_usd": 9.23e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 1,
+   "started_at": "2026-12-18T13:18:57.877087+00:00",
+   "seconds": 1.3883311669924296,
+   "input_tokens": 2979,
+   "cached_input_tokens": 0,
+   "output_tokens": 80,
+   "cost_usd": 0.00033790000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T13:18:59.859438+00:00",
+   "seconds": 1.1915844999894034,
+   "input_tokens": 697,
+   "cached_input_tokens": 0,
+   "output_tokens": 37,
+   "cost_usd": 8.82e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T13:19:01.053835+00:00",
+   "seconds": 0.7432996660063509,
+   "input_tokens": 990,
+   "cached_input_tokens": 0,
+   "output_tokens": 19,
+   "cost_usd": 0.0001085
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T13:19:01.799371+00:00",
+   "seconds": 1.0408211250032764,
+   "input_tokens": 1365,
+   "cached_input_tokens": 0,
+   "output_tokens": 19,
+   "cost_usd": 0.000146
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T13:19:02.842267+00:00",
+   "seconds": 2.900158707983792,
+   "input_tokens": 1740,
+   "cached_input_tokens": 1362,
+   "output_tokens": 164,
+   "cost_usd": 0.00013342
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T13:19:05.744551+00:00",
+   "seconds": 0.9945251659955829,
+   "input_tokens": 2066,
+   "cached_input_tokens": 1737,
+   "output_tokens": 23,
+   "cost_usd": 6.177e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 2,
+   "started_at": "2026-12-18T13:19:06.741453+00:00",
+   "seconds": 2.937121875002049,
+   "input_tokens": 2231,
+   "cached_input_tokens": 2063,
+   "output_tokens": 221,
+   "cost_usd": 0.00014793
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T13:19:09.735578+00:00",
+   "seconds": 1.0611491250165273,
+   "input_tokens": 647,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 7.87e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T13:19:10.799473+00:00",
+   "seconds": 1.3043772910023108,
+   "input_tokens": 1122,
+   "cached_input_tokens": 0,
+   "output_tokens": 45,
+   "cost_usd": 0.0001347
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T13:19:12.105846+00:00",
+   "seconds": 1.2537437500141095,
+   "input_tokens": 1235,
+   "cached_input_tokens": 1119,
+   "output_tokens": 40,
+   "cost_usd": 4.279e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T13:19:13.361422+00:00",
+   "seconds": 2.1316076669900212,
+   "input_tokens": 1610,
+   "cached_input_tokens": 1232,
+   "output_tokens": 113,
+   "cost_usd": 0.00010662
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T13:19:15.495251+00:00",
+   "seconds": 1.4034192090039141,
+   "input_tokens": 2526,
+   "cached_input_tokens": 1607,
+   "output_tokens": 44,
+   "cost_usd": 0.00012997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T13:19:16.901108+00:00",
+   "seconds": 2.8032045839936472,
+   "input_tokens": 2784,
+   "cached_input_tokens": 2523,
+   "output_tokens": 155,
+   "cost_usd": 0.00012882999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 3,
+   "started_at": "2026-12-18T13:19:19.706557+00:00",
+   "seconds": 3.6636543339991476,
+   "input_tokens": 3153,
+   "cached_input_tokens": 2781,
+   "output_tokens": 273,
+   "cost_usd": 0.00020151
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T13:19:23.380138+00:00",
+   "seconds": 1.008824916993035,
+   "input_tokens": 649,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 7.890000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T13:19:24.394307+00:00",
+   "seconds": 1.2403503750101663,
+   "input_tokens": 1240,
+   "cached_input_tokens": 0,
+   "output_tokens": 41,
+   "cost_usd": 0.0001445
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T13:19:25.638099+00:00",
+   "seconds": 0.815662084001815,
+   "input_tokens": 1908,
+   "cached_input_tokens": 1237,
+   "output_tokens": 19,
+   "cost_usd": 8.897000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T13:19:26.456281+00:00",
+   "seconds": 1.9445377080119215,
+   "input_tokens": 2283,
+   "cached_input_tokens": 1905,
+   "output_tokens": 95,
+   "cost_usd": 0.00010435
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 4,
+   "started_at": "2026-12-18T13:19:28.402718+00:00",
+   "seconds": 2.5173293330008164,
+   "input_tokens": 2658,
+   "cached_input_tokens": 2280,
+   "output_tokens": 180,
+   "cost_usd": 0.00015060000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T13:19:30.975482+00:00",
+   "seconds": 1.1515074580092914,
+   "input_tokens": 684,
+   "cached_input_tokens": 0,
+   "output_tokens": 36,
+   "cost_usd": 8.64e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T13:19:32.130809+00:00",
+   "seconds": 1.1230604999873322,
+   "input_tokens": 816,
+   "cached_input_tokens": 0,
+   "output_tokens": 34,
+   "cost_usd": 9.860000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T13:19:33.255473+00:00",
+   "seconds": 0.8788845830131322,
+   "input_tokens": 1012,
+   "cached_input_tokens": 0,
+   "output_tokens": 19,
+   "cost_usd": 0.00011070000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T13:19:34.136572+00:00",
+   "seconds": 1.431195416022092,
+   "input_tokens": 1387,
+   "cached_input_tokens": 0,
+   "output_tokens": 45,
+   "cost_usd": 0.00016120000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T13:19:35.570704+00:00",
+   "seconds": 1.1731920420133974,
+   "input_tokens": 1713,
+   "cached_input_tokens": 1384,
+   "output_tokens": 32,
+   "cost_usd": 6.274e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T13:19:36.745814+00:00",
+   "seconds": 0.9742178329906892,
+   "input_tokens": 1841,
+   "cached_input_tokens": 1710,
+   "output_tokens": 19,
+   "cost_usd": 3.97e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T13:19:37.722059+00:00",
+   "seconds": 3.0732342500123195,
+   "input_tokens": 2216,
+   "cached_input_tokens": 1838,
+   "output_tokens": 228,
+   "cost_usd": 0.00017018
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 5,
+   "started_at": "2026-12-18T13:19:40.797860+00:00",
+   "seconds": 7.371432209009072,
+   "input_tokens": 2763,
+   "cached_input_tokens": 2213,
+   "output_tokens": 612,
+   "cost_usd": 0.00038312999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T13:19:48.302691+00:00",
+   "seconds": 1.0498607920017093,
+   "input_tokens": 637,
+   "cached_input_tokens": 0,
+   "output_tokens": 30,
+   "cost_usd": 7.87e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T13:19:49.356511+00:00",
+   "seconds": 1.1047442919807509,
+   "input_tokens": 1232,
+   "cached_input_tokens": 0,
+   "output_tokens": 35,
+   "cost_usd": 0.00014069999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T13:19:50.463067+00:00",
+   "seconds": 1.3858461659983732,
+   "input_tokens": 1919,
+   "cached_input_tokens": 1229,
+   "output_tokens": 37,
+   "cost_usd": 9.979e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T13:19:51.849503+00:00",
+   "seconds": 0.8315294580243062,
+   "input_tokens": 2888,
+   "cached_input_tokens": 1916,
+   "output_tokens": 19,
+   "cost_usd": 0.00012586
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T13:19:52.682325+00:00",
+   "seconds": 1.3062461669906043,
+   "input_tokens": 3857,
+   "cached_input_tokens": 2885,
+   "output_tokens": 57,
+   "cost_usd": 0.00015455000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 6,
+   "started_at": "2026-12-18T13:19:53.992006+00:00",
+   "seconds": 2.248484625015408,
+   "input_tokens": 4623,
+   "cached_input_tokens": 3854,
+   "output_tokens": 153,
+   "cost_usd": 0.00019194
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T13:19:56.299028+00:00",
+   "seconds": 1.0301753340172581,
+   "input_tokens": 652,
+   "cached_input_tokens": 0,
+   "output_tokens": 26,
+   "cost_usd": 7.82e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T13:19:57.331366+00:00",
+   "seconds": 1.370008375000907,
+   "input_tokens": 973,
+   "cached_input_tokens": 0,
+   "output_tokens": 72,
+   "cost_usd": 0.00013330000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T13:19:58.705909+00:00",
+   "seconds": 2.103761125006713,
+   "input_tokens": 1541,
+   "cached_input_tokens": 0,
+   "output_tokens": 90,
+   "cost_usd": 0.00019910000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 7,
+   "started_at": "2026-12-18T13:20:00.816902+00:00",
+   "seconds": 2.1791601669974625,
+   "input_tokens": 2148,
+   "cached_input_tokens": 1538,
+   "output_tokens": 176,
+   "cost_usd": 0.00016438
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T13:20:03.002277+00:00",
+   "seconds": 1.167511875013588,
+   "input_tokens": 689,
+   "cached_input_tokens": 0,
+   "output_tokens": 39,
+   "cost_usd": 8.840000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T13:20:04.177373+00:00",
+   "seconds": 1.8281167079985607,
+   "input_tokens": 1407,
+   "cached_input_tokens": 0,
+   "output_tokens": 48,
+   "cost_usd": 0.00016470000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T13:20:06.008038+00:00",
+   "seconds": 0.9939568749978207,
+   "input_tokens": 1725,
+   "cached_input_tokens": 1404,
+   "output_tokens": 42,
+   "cost_usd": 6.714e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T13:20:07.004260+00:00",
+   "seconds": 1.116922582994448,
+   "input_tokens": 2274,
+   "cached_input_tokens": 1722,
+   "output_tokens": 38,
+   "cost_usd": 9.142e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T13:20:08.123662+00:00",
+   "seconds": 2.671779083000729,
+   "input_tokens": 2909,
+   "cached_input_tokens": 2271,
+   "output_tokens": 189,
+   "cost_usd": 0.00018101
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 8,
+   "started_at": "2026-12-18T13:20:10.799998+00:00",
+   "seconds": 5.984195416996954,
+   "input_tokens": 3538,
+   "cached_input_tokens": 2906,
+   "output_tokens": 522,
+   "cost_usd": 0.00035326
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T13:20:16.792462+00:00",
+   "seconds": 1.1066739579837304,
+   "input_tokens": 691,
+   "cached_input_tokens": 0,
+   "output_tokens": 34,
+   "cost_usd": 8.61e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T13:20:17.901502+00:00",
+   "seconds": 1.146249166020425,
+   "input_tokens": 1161,
+   "cached_input_tokens": 0,
+   "output_tokens": 47,
+   "cost_usd": 0.00013960000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T13:20:19.049908+00:00",
+   "seconds": 2.462296041980153,
+   "input_tokens": 1374,
+   "cached_input_tokens": 1158,
+   "output_tokens": 130,
+   "cost_usd": 9.818000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T13:20:21.515435+00:00",
+   "seconds": 3.2371984170167707,
+   "input_tokens": 2028,
+   "cached_input_tokens": 1371,
+   "output_tokens": 142,
+   "cost_usd": 0.00015041
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T13:20:24.756371+00:00",
+   "seconds": 2.289223208994372,
+   "input_tokens": 2662,
+   "cached_input_tokens": 2025,
+   "output_tokens": 150,
+   "cost_usd": 0.00015895
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 9,
+   "started_at": "2026-12-18T13:20:27.049037+00:00",
+   "seconds": 4.94365454200306,
+   "input_tokens": 3023,
+   "cached_input_tokens": 2659,
+   "output_tokens": 410,
+   "cost_usd": 0.00026799
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T13:20:32.125478+00:00",
+   "seconds": 1.5602319159952458,
+   "input_tokens": 632,
+   "cached_input_tokens": 0,
+   "output_tokens": 34,
+   "cost_usd": 8.02e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T13:20:33.690190+00:00",
+   "seconds": 1.3731609579990618,
+   "input_tokens": 1131,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 0.0001271
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T13:20:35.067040+00:00",
+   "seconds": 2.25075145799201,
+   "input_tokens": 1440,
+   "cached_input_tokens": 1128,
+   "output_tokens": 122,
+   "cost_usd": 0.00010348
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T13:20:37.320875+00:00",
+   "seconds": 1.6323907079931814,
+   "input_tokens": 1871,
+   "cached_input_tokens": 1437,
+   "output_tokens": 105,
+   "cost_usd": 0.00011027000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 10,
+   "started_at": "2026-12-18T13:20:38.955778+00:00",
+   "seconds": 3.6565128749934956,
+   "input_tokens": 2252,
+   "cached_input_tokens": 1868,
+   "output_tokens": 304,
+   "cost_usd": 0.00020908000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-18T13:20:42.714950+00:00",
+   "seconds": 1.4158522090001497,
+   "input_tokens": 650,
+   "cached_input_tokens": 0,
+   "output_tokens": 42,
+   "cost_usd": 8.6e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-18T13:20:44.135815+00:00",
+   "seconds": 0.9078460000164341,
+   "input_tokens": 1251,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 0.00014160000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 11,
+   "started_at": "2026-12-18T13:20:45.047829+00:00",
+   "seconds": 2.6959989159950055,
+   "input_tokens": 2075,
+   "cached_input_tokens": 1248,
+   "output_tokens": 245,
+   "cost_usd": 0.00021768000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T13:20:47.884940+00:00",
+   "seconds": 1.208969541999977,
+   "input_tokens": 694,
+   "cached_input_tokens": 0,
+   "output_tokens": 39,
+   "cost_usd": 8.89e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T13:20:49.098813+00:00",
+   "seconds": 1.1151755829923786,
+   "input_tokens": 1465,
+   "cached_input_tokens": 0,
+   "output_tokens": 49,
+   "cost_usd": 0.000171
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 12,
+   "started_at": "2026-12-18T13:20:50.218190+00:00",
+   "seconds": 1.981515292020049,
+   "input_tokens": 1701,
+   "cached_input_tokens": 1462,
+   "output_tokens": 161,
+   "cost_usd": 0.00011902000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-18T13:20:52.255513+00:00",
+   "seconds": 1.0342889580060728,
+   "input_tokens": 658,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 8.03e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-18T13:20:53.294309+00:00",
+   "seconds": 1.0223843750136439,
+   "input_tokens": 1182,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 0.0001322
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 13,
+   "started_at": "2026-12-18T13:20:54.321157+00:00",
+   "seconds": 2.1095933329779655,
+   "input_tokens": 1879,
+   "cached_input_tokens": 1179,
+   "output_tokens": 176,
+   "cost_usd": 0.00016979
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T13:20:56.439706+00:00",
+   "seconds": 1.0487347909947857,
+   "input_tokens": 633,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 7.880000000000002e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T13:20:57.492876+00:00",
+   "seconds": 2.4588138749822974,
+   "input_tokens": 1252,
+   "cached_input_tokens": 0,
+   "output_tokens": 158,
+   "cost_usd": 0.00020419999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T13:20:59.956180+00:00",
+   "seconds": 0.95486579198041,
+   "input_tokens": 1805,
+   "cached_input_tokens": 1249,
+   "output_tokens": 19,
+   "cost_usd": 7.759000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T13:21:00.913000+00:00",
+   "seconds": 1.1809123329876456,
+   "input_tokens": 2186,
+   "cached_input_tokens": 1802,
+   "output_tokens": 54,
+   "cost_usd": 8.342e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T13:21:02.098248+00:00",
+   "seconds": 1.1306732080120128,
+   "input_tokens": 2508,
+   "cached_input_tokens": 2183,
+   "output_tokens": 48,
+   "cost_usd": 7.833e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T13:21:03.231284+00:00",
+   "seconds": 2.0642470420280006,
+   "input_tokens": 2543,
+   "cached_input_tokens": 2505,
+   "output_tokens": 161,
+   "cost_usd": 0.00010934999999999999
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 14,
+   "started_at": "2026-12-18T13:21:05.365654+00:00",
+   "seconds": 1.876509542023996,
+   "input_tokens": 2683,
+   "cached_input_tokens": 2540,
+   "output_tokens": 121,
+   "cost_usd": 0.0001002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T13:21:07.345236+00:00",
+   "seconds": 1.0733596250065602,
+   "input_tokens": 657,
+   "cached_input_tokens": 0,
+   "output_tokens": 38,
+   "cost_usd": 8.47e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T13:21:08.424405+00:00",
+   "seconds": 1.0472276670043357,
+   "input_tokens": 1268,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 0.00014230000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T13:21:09.476620+00:00",
+   "seconds": 0.7841807079967111,
+   "input_tokens": 1928,
+   "cached_input_tokens": 1265,
+   "output_tokens": 19,
+   "cost_usd": 8.845000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 15,
+   "started_at": "2026-12-18T13:21:10.261658+00:00",
+   "seconds": 1.5383060000021942,
+   "input_tokens": 3060,
+   "cached_input_tokens": 1925,
+   "output_tokens": 101,
+   "cost_usd": 0.00018325
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T13:21:11.838628+00:00",
+   "seconds": 1.160729250026634,
+   "input_tokens": 644,
+   "cached_input_tokens": 0,
+   "output_tokens": 27,
+   "cost_usd": 7.790000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T13:21:13.004441+00:00",
+   "seconds": 1.2017386250081472,
+   "input_tokens": 1306,
+   "cached_input_tokens": 0,
+   "output_tokens": 48,
+   "cost_usd": 0.0001546
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T13:21:14.211188+00:00",
+   "seconds": 1.507774416997563,
+   "input_tokens": 1843,
+   "cached_input_tokens": 1303,
+   "output_tokens": 50,
+   "cost_usd": 9.203e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T13:21:15.720757+00:00",
+   "seconds": 1.0775233749882318,
+   "input_tokens": 2224,
+   "cached_input_tokens": 1840,
+   "output_tokens": 35,
+   "cost_usd": 7.430000000000002e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T13:21:16.800398+00:00",
+   "seconds": 1.3530104169913102,
+   "input_tokens": 2599,
+   "cached_input_tokens": 2221,
+   "output_tokens": 45,
+   "cost_usd": 8.251000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T13:21:18.153965+00:00",
+   "seconds": 4.198504542000592,
+   "input_tokens": 3927,
+   "cached_input_tokens": 2596,
+   "output_tokens": 288,
+   "cost_usd": 0.00030306
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 16,
+   "started_at": "2026-12-18T13:21:22.356459+00:00",
+   "seconds": 6.92640020797262,
+   "input_tokens": 4296,
+   "cached_input_tokens": 3924,
+   "output_tokens": 562,
+   "cost_usd": 0.00035744
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T13:21:29.417149+00:00",
+   "seconds": 1.2858290830045007,
+   "input_tokens": 676,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 8.410000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T13:21:30.707170+00:00",
+   "seconds": 1.319459291989915,
+   "input_tokens": 1304,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 0.0001464
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T13:21:32.030785+00:00",
+   "seconds": 0.985505041986471,
+   "input_tokens": 1770,
+   "cached_input_tokens": 1301,
+   "output_tokens": 19,
+   "cost_usd": 6.941e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T13:21:33.020503+00:00",
+   "seconds": 0.928445625002496,
+   "input_tokens": 2903,
+   "cached_input_tokens": 1767,
+   "output_tokens": 19,
+   "cost_usd": 0.00014077000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 17,
+   "started_at": "2026-12-18T13:21:33.950034+00:00",
+   "seconds": 3.0479639999975916,
+   "input_tokens": 3284,
+   "cached_input_tokens": 2900,
+   "output_tokens": 237,
+   "cost_usd": 0.00018590000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T13:21:37.173636+00:00",
+   "seconds": 0.953668917005416,
+   "input_tokens": 705,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 8.45e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T13:21:38.130288+00:00",
+   "seconds": 1.0769884169858415,
+   "input_tokens": 1029,
+   "cached_input_tokens": 0,
+   "output_tokens": 40,
+   "cost_usd": 0.0001229
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T13:21:39.210915+00:00",
+   "seconds": 1.3063187090156134,
+   "input_tokens": 1716,
+   "cached_input_tokens": 1026,
+   "output_tokens": 55,
+   "cost_usd": 0.00010676
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 18,
+   "started_at": "2026-12-18T13:21:40.522665+00:00",
+   "seconds": 4.891646124975523,
+   "input_tokens": 1931,
+   "cached_input_tokens": 1713,
+   "output_tokens": 346,
+   "cost_usd": 0.00021193
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T13:21:45.537772+00:00",
+   "seconds": 1.1414429169963114,
+   "input_tokens": 626,
+   "cached_input_tokens": 0,
+   "output_tokens": 26,
+   "cost_usd": 7.56e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T13:21:46.681882+00:00",
+   "seconds": 1.1897799160215072,
+   "input_tokens": 1213,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 0.00013580000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T13:21:47.878190+00:00",
+   "seconds": 0.8027307919983286,
+   "input_tokens": 1918,
+   "cached_input_tokens": 1210,
+   "output_tokens": 19,
+   "cost_usd": 9.24e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T13:21:48.683523+00:00",
+   "seconds": 2.68825099998503,
+   "input_tokens": 2293,
+   "cached_input_tokens": 1915,
+   "output_tokens": 139,
+   "cost_usd": 0.00012645
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T13:21:51.375048+00:00",
+   "seconds": 0.8951165000034962,
+   "input_tokens": 2466,
+   "cached_input_tokens": 2290,
+   "output_tokens": 19,
+   "cost_usd": 5e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 19,
+   "started_at": "2026-12-18T13:21:52.274470+00:00",
+   "seconds": 3.3547718329937197,
+   "input_tokens": 2847,
+   "cached_input_tokens": 2463,
+   "output_tokens": 227,
+   "cost_usd": 0.00017653
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-18T13:21:55.639624+00:00",
+   "seconds": 1.6158429170027375,
+   "input_tokens": 609,
+   "cached_input_tokens": 0,
+   "output_tokens": 25,
+   "cost_usd": 7.340000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-18T13:21:57.261451+00:00",
+   "seconds": 1.1500439170049503,
+   "input_tokens": 1165,
+   "cached_input_tokens": 0,
+   "output_tokens": 42,
+   "cost_usd": 0.0001375
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-18T13:21:58.413418+00:00",
+   "seconds": 1.1709455410018563,
+   "input_tokens": 2298,
+   "cached_input_tokens": 1162,
+   "output_tokens": 46,
+   "cost_usd": 0.00014822000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 20,
+   "started_at": "2026-12-18T13:21:59.589724+00:00",
+   "seconds": 1.9248824160022195,
+   "input_tokens": 2787,
+   "cached_input_tokens": 2295,
+   "output_tokens": 130,
+   "cost_usd": 0.00013715
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T13:22:01.526330+00:00",
+   "seconds": 1.0751041670155246,
+   "input_tokens": 659,
+   "cached_input_tokens": 0,
+   "output_tokens": 25,
+   "cost_usd": 7.840000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T13:22:02.606365+00:00",
+   "seconds": 1.9256999159988482,
+   "input_tokens": 1270,
+   "cached_input_tokens": 0,
+   "output_tokens": 72,
+   "cost_usd": 0.000163
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T13:22:04.537500+00:00",
+   "seconds": 1.6181830409914255,
+   "input_tokens": 1739,
+   "cached_input_tokens": 1267,
+   "output_tokens": 87,
+   "cost_usd": 0.00010337000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T13:22:06.161705+00:00",
+   "seconds": 1.0406406249967404,
+   "input_tokens": 2543,
+   "cached_input_tokens": 1736,
+   "output_tokens": 28,
+   "cost_usd": 0.00011206000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T13:22:07.208205+00:00",
+   "seconds": 1.3389640839886852,
+   "input_tokens": 2940,
+   "cached_input_tokens": 2540,
+   "output_tokens": 69,
+   "cost_usd": 9.99e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 21,
+   "started_at": "2026-12-18T13:22:08.549787+00:00",
+   "seconds": 1.094647707999684,
+   "input_tokens": 3675,
+   "cached_input_tokens": 2937,
+   "output_tokens": 45,
+   "cost_usd": 0.00012567
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T13:22:09.706620+00:00",
+   "seconds": 1.0879501670133322,
+   "input_tokens": 674,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 8.340000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T13:22:10.802101+00:00",
+   "seconds": 1.1461778330267407,
+   "input_tokens": 1351,
+   "cached_input_tokens": 0,
+   "output_tokens": 41,
+   "cost_usd": 0.0001556
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T13:22:11.951477+00:00",
+   "seconds": 0.8980978749750648,
+   "input_tokens": 1947,
+   "cached_input_tokens": 1348,
+   "output_tokens": 29,
+   "cost_usd": 8.788e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 22,
+   "started_at": "2026-12-18T13:22:12.856104+00:00",
+   "seconds": 2.992021249985555,
+   "input_tokens": 2683,
+   "cached_input_tokens": 1944,
+   "output_tokens": 217,
+   "cost_usd": 0.00020184
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T13:22:15.931033+00:00",
+   "seconds": 1.1844468329800293,
+   "input_tokens": 652,
+   "cached_input_tokens": 0,
+   "output_tokens": 25,
+   "cost_usd": 7.77e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T13:22:17.121270+00:00",
+   "seconds": 1.063764499995159,
+   "input_tokens": 1294,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 0.00014340000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T13:22:18.189206+00:00",
+   "seconds": 0.7745312500046566,
+   "input_tokens": 2053,
+   "cached_input_tokens": 1291,
+   "output_tokens": 19,
+   "cost_usd": 9.860999999999999e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T13:22:18.965651+00:00",
+   "seconds": 1.961876959016081,
+   "input_tokens": 2434,
+   "cached_input_tokens": 2050,
+   "output_tokens": 58,
+   "cost_usd": 8.790000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T13:22:20.934555+00:00",
+   "seconds": 1.0770632920030039,
+   "input_tokens": 2890,
+   "cached_input_tokens": 2431,
+   "output_tokens": 35,
+   "cost_usd": 8.771000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T13:22:22.019731+00:00",
+   "seconds": 0.7007907080114819,
+   "input_tokens": 3611,
+   "cached_input_tokens": 2887,
+   "output_tokens": 19,
+   "cost_usd": 0.00011077000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 23,
+   "started_at": "2026-12-18T13:22:22.722885+00:00",
+   "seconds": 3.479923292004969,
+   "input_tokens": 5323,
+   "cached_input_tokens": 3608,
+   "output_tokens": 219,
+   "cost_usd": 0.00031707999999999997
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T13:22:26.275762+00:00",
+   "seconds": 0.9921515420137439,
+   "input_tokens": 652,
+   "cached_input_tokens": 0,
+   "output_tokens": 39,
+   "cost_usd": 8.47e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T13:22:27.275103+00:00",
+   "seconds": 1.0357562920253258,
+   "input_tokens": 1396,
+   "cached_input_tokens": 0,
+   "output_tokens": 50,
+   "cost_usd": 0.0001646
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T13:22:28.318573+00:00",
+   "seconds": 1.323705083981622,
+   "input_tokens": 2024,
+   "cached_input_tokens": 1393,
+   "output_tokens": 62,
+   "cost_usd": 0.00010803000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T13:22:29.649115+00:00",
+   "seconds": 1.1643978329957463,
+   "input_tokens": 2636,
+   "cached_input_tokens": 2021,
+   "output_tokens": 33,
+   "cost_usd": 9.821000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T13:22:30.821473+00:00",
+   "seconds": 0.9314860419835895,
+   "input_tokens": 3300,
+   "cached_input_tokens": 2633,
+   "output_tokens": 19,
+   "cost_usd": 0.00010253
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 24,
+   "started_at": "2026-12-18T13:22:31.755436+00:00",
+   "seconds": 1.943994625005871,
+   "input_tokens": 5068,
+   "cached_input_tokens": 3297,
+   "output_tokens": 127,
+   "cost_usd": 0.00027357000000000005
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T13:22:33.765410+00:00",
+   "seconds": 1.1979882089945022,
+   "input_tokens": 647,
+   "cached_input_tokens": 0,
+   "output_tokens": 49,
+   "cost_usd": 8.92e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T13:22:34.976552+00:00",
+   "seconds": 1.123087999993004,
+   "input_tokens": 1424,
+   "cached_input_tokens": 0,
+   "output_tokens": 36,
+   "cost_usd": 0.0001604
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T13:22:36.105426+00:00",
+   "seconds": 0.8545077920134645,
+   "input_tokens": 2164,
+   "cached_input_tokens": 1421,
+   "output_tokens": 19,
+   "cost_usd": 9.800999999999999e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T13:22:36.961724+00:00",
+   "seconds": 1.2755271670175716,
+   "input_tokens": 3080,
+   "cached_input_tokens": 2161,
+   "output_tokens": 38,
+   "cost_usd": 0.00013251
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T13:22:38.237891+00:00",
+   "seconds": 1.7500832499936223,
+   "input_tokens": 3455,
+   "cached_input_tokens": 3077,
+   "output_tokens": 64,
+   "cost_usd": 0.00010057000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 25,
+   "started_at": "2026-12-18T13:22:39.996552+00:00",
+   "seconds": 1.4580983330088202,
+   "input_tokens": 4157,
+   "cached_input_tokens": 3452,
+   "output_tokens": 76,
+   "cost_usd": 0.00014302000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T13:22:41.530463+00:00",
+   "seconds": 1.12615620798897,
+   "input_tokens": 675,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 8.3e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T13:22:42.662870+00:00",
+   "seconds": 1.3199054169817828,
+   "input_tokens": 1193,
+   "cached_input_tokens": 0,
+   "output_tokens": 54,
+   "cost_usd": 0.0001463
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T13:22:43.984892+00:00",
+   "seconds": 3.0487570420082193,
+   "input_tokens": 2856,
+   "cached_input_tokens": 1190,
+   "output_tokens": 199,
+   "cost_usd": 0.000278
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T13:22:47.039365+00:00",
+   "seconds": 3.8378331670246553,
+   "input_tokens": 3520,
+   "cached_input_tokens": 2853,
+   "output_tokens": 114,
+   "cost_usd": 0.00015223000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T13:22:50.882832+00:00",
+   "seconds": 1.5824607080139685,
+   "input_tokens": 4217,
+   "cached_input_tokens": 3517,
+   "output_tokens": 107,
+   "cost_usd": 0.00015867000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T13:22:52.538724+00:00",
+   "seconds": 1.8323852909961715,
+   "input_tokens": 4504,
+   "cached_input_tokens": 4214,
+   "output_tokens": 97,
+   "cost_usd": 0.00011964
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T13:22:54.378372+00:00",
+   "seconds": 4.012058541993611,
+   "input_tokens": 5128,
+   "cached_input_tokens": 4501,
+   "output_tokens": 312,
+   "cost_usd": 0.00026371000000000006
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T13:22:58.397256+00:00",
+   "seconds": 4.267019500024617,
+   "input_tokens": 5732,
+   "cached_input_tokens": 5125,
+   "output_tokens": 364,
+   "cost_usd": 0.00029394999999999996
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T13:23:02.737401+00:00",
+   "seconds": 3.812293041002704,
+   "input_tokens": 6701,
+   "cached_input_tokens": 5729,
+   "output_tokens": 289,
+   "cost_usd": 0.00029899
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 26,
+   "started_at": "2026-12-18T13:23:06.555408+00:00",
+   "seconds": 4.033582125004614,
+   "input_tokens": 7208,
+   "cached_input_tokens": 6698,
+   "output_tokens": 368,
+   "cost_usd": 0.00030198000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T13:23:10.763020+00:00",
+   "seconds": 0.982353957981104,
+   "input_tokens": 628,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 7.680000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T13:23:11.751863+00:00",
+   "seconds": 0.7696451249939855,
+   "input_tokens": 1260,
+   "cached_input_tokens": 0,
+   "output_tokens": 21,
+   "cost_usd": 0.0001365
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 27,
+   "started_at": "2026-12-18T13:23:12.526494+00:00",
+   "seconds": 1.0064959999872372,
+   "input_tokens": 1860,
+   "cached_input_tokens": 1257,
+   "output_tokens": 54,
+   "cost_usd": 9.987e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-18T13:23:13.641788+00:00",
+   "seconds": 0.8990605830040295,
+   "input_tokens": 643,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 7.98e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 28,
+   "started_at": "2026-12-18T13:23:14.545285+00:00",
+   "seconds": 3.9699824580166023,
+   "input_tokens": 1393,
+   "cached_input_tokens": 0,
+   "output_tokens": 343,
+   "cost_usd": 0.0003108
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T13:23:18.520430+00:00",
+   "seconds": 0.9349977080128156,
+   "input_tokens": 678,
+   "cached_input_tokens": 0,
+   "output_tokens": 30,
+   "cost_usd": 8.28e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T13:23:19.463790+00:00",
+   "seconds": 1.4797014580108225,
+   "input_tokens": 1398,
+   "cached_input_tokens": 0,
+   "output_tokens": 53,
+   "cost_usd": 0.0001663
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T13:23:20.947418+00:00",
+   "seconds": 1.0230848750215955,
+   "input_tokens": 1959,
+   "cached_input_tokens": 1395,
+   "output_tokens": 35,
+   "cost_usd": 8.785000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T13:23:21.979960+00:00",
+   "seconds": 1.0253889590094332,
+   "input_tokens": 2740,
+   "cached_input_tokens": 1956,
+   "output_tokens": 29,
+   "cost_usd": 0.00011246
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T13:23:23.011737+00:00",
+   "seconds": 2.0152704999782145,
+   "input_tokens": 3291,
+   "cached_input_tokens": 2737,
+   "output_tokens": 117,
+   "cost_usd": 0.00014127
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 29,
+   "started_at": "2026-12-18T13:23:25.068675+00:00",
+   "seconds": 1.1300054999883287,
+   "input_tokens": 3391,
+   "cached_input_tokens": 3288,
+   "output_tokens": 67,
+   "cost_usd": 7.668e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T13:23:26.239097+00:00",
+   "seconds": 1.1021617090154905,
+   "input_tokens": 648,
+   "cached_input_tokens": 0,
+   "output_tokens": 30,
+   "cost_usd": 7.98e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T13:23:27.346522+00:00",
+   "seconds": 0.9716712909867056,
+   "input_tokens": 1242,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 0.0001382
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T13:23:28.321561+00:00",
+   "seconds": 1.7027596670086496,
+   "input_tokens": 2003,
+   "cached_input_tokens": 1239,
+   "output_tokens": 30,
+   "cost_usd": 0.00010379000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T13:23:30.030579+00:00",
+   "seconds": 1.7038171669992153,
+   "input_tokens": 2742,
+   "cached_input_tokens": 2000,
+   "output_tokens": 94,
+   "cost_usd": 0.0001412
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 30,
+   "started_at": "2026-12-18T13:23:31.779751+00:00",
+   "seconds": 1.2262775000126567,
+   "input_tokens": 2875,
+   "cached_input_tokens": 2739,
+   "output_tokens": 64,
+   "cost_usd": 7.299e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-18T13:23:33.073420+00:00",
+   "seconds": 0.9353290410072077,
+   "input_tokens": 653,
+   "cached_input_tokens": 0,
+   "output_tokens": 37,
+   "cost_usd": 8.379999999999999e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-18T13:23:34.017696+00:00",
+   "seconds": 1.1480739580001682,
+   "input_tokens": 1267,
+   "cached_input_tokens": 0,
+   "output_tokens": 39,
+   "cost_usd": 0.00014619999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-18T13:23:35.170521+00:00",
+   "seconds": 1.7605453750002198,
+   "input_tokens": 1728,
+   "cached_input_tokens": 1264,
+   "output_tokens": 69,
+   "cost_usd": 9.354e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 31,
+   "started_at": "2026-12-18T13:23:36.934479+00:00",
+   "seconds": 1.8653413749998435,
+   "input_tokens": 2345,
+   "cached_input_tokens": 1725,
+   "output_tokens": 136,
+   "cost_usd": 0.00014725
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-18T13:23:38.869951+00:00",
+   "seconds": 0.9810903749894351,
+   "input_tokens": 635,
+   "cached_input_tokens": 0,
+   "output_tokens": 27,
+   "cost_usd": 7.7e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-18T13:23:39.859092+00:00",
+   "seconds": 0.8603693750046659,
+   "input_tokens": 1429,
+   "cached_input_tokens": 0,
+   "output_tokens": 19,
+   "cost_usd": 0.00015240000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 32,
+   "started_at": "2026-12-18T13:23:40.722145+00:00",
+   "seconds": 2.722063249995699,
+   "input_tokens": 2164,
+   "cached_input_tokens": 1426,
+   "output_tokens": 204,
+   "cost_usd": 0.00019006
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-18T13:23:43.599404+00:00",
+   "seconds": 0.9738779999897815,
+   "input_tokens": 655,
+   "cached_input_tokens": 0,
+   "output_tokens": 25,
+   "cost_usd": 7.8e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-18T13:23:44.578080+00:00",
+   "seconds": 1.2365637089824304,
+   "input_tokens": 1278,
+   "cached_input_tokens": 0,
+   "output_tokens": 50,
+   "cost_usd": 0.0001528
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 33,
+   "started_at": "2026-12-18T13:23:45.819667+00:00",
+   "seconds": 2.0405920409830287,
+   "input_tokens": 1901,
+   "cached_input_tokens": 1275,
+   "output_tokens": 139,
+   "cost_usd": 0.00014485
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T13:23:47.869700+00:00",
+   "seconds": 1.1734742499829736,
+   "input_tokens": 662,
+   "cached_input_tokens": 0,
+   "output_tokens": 39,
+   "cost_usd": 8.570000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T13:23:49.049554+00:00",
+   "seconds": 1.136308499990264,
+   "input_tokens": 1310,
+   "cached_input_tokens": 0,
+   "output_tokens": 49,
+   "cost_usd": 0.0001555
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T13:23:50.188026+00:00",
+   "seconds": 0.9297247079957742,
+   "input_tokens": 1675,
+   "cached_input_tokens": 1307,
+   "output_tokens": 19,
+   "cost_usd": 5.937e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T13:23:51.120268+00:00",
+   "seconds": 1.0774946250021458,
+   "input_tokens": 2310,
+   "cached_input_tokens": 1672,
+   "output_tokens": 32,
+   "cost_usd": 9.652e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 34,
+   "started_at": "2026-12-18T13:23:52.205197+00:00",
+   "seconds": 1.7929653339961078,
+   "input_tokens": 3011,
+   "cached_input_tokens": 2307,
+   "output_tokens": 131,
+   "cost_usd": 0.00015897
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T13:23:54.004912+00:00",
+   "seconds": 1.2090384589973837,
+   "input_tokens": 698,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 8.58e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T13:23:55.215906+00:00",
+   "seconds": 1.0235694169823546,
+   "input_tokens": 1423,
+   "cached_input_tokens": 0,
+   "output_tokens": 40,
+   "cost_usd": 0.00016230000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T13:23:56.241185+00:00",
+   "seconds": 1.6339519580069464,
+   "input_tokens": 1460,
+   "cached_input_tokens": 1420,
+   "output_tokens": 87,
+   "cost_usd": 6.170000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 35,
+   "started_at": "2026-12-18T13:23:57.882163+00:00",
+   "seconds": 1.7418402080074884,
+   "input_tokens": 1890,
+   "cached_input_tokens": 1457,
+   "output_tokens": 132,
+   "cost_usd": 0.00012387
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T13:23:59.741845+00:00",
+   "seconds": 1.2684656249766704,
+   "input_tokens": 689,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 8.49e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T13:24:01.017479+00:00",
+   "seconds": 1.1518117090163287,
+   "input_tokens": 1537,
+   "cached_input_tokens": 0,
+   "output_tokens": 48,
+   "cost_usd": 0.0001777
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T13:24:02.170878+00:00",
+   "seconds": 1.075087875011377,
+   "input_tokens": 1578,
+   "cached_input_tokens": 1534,
+   "output_tokens": 22,
+   "cost_usd": 3.074e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T13:24:03.250475+00:00",
+   "seconds": 0.9394795839907601,
+   "input_tokens": 2091,
+   "cached_input_tokens": 1575,
+   "output_tokens": 32,
+   "cost_usd": 8.334999999999999e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 36,
+   "started_at": "2026-12-18T13:24:04.197559+00:00",
+   "seconds": 4.844226166984299,
+   "input_tokens": 2569,
+   "cached_input_tokens": 2088,
+   "output_tokens": 407,
+   "cost_usd": 0.00027248
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T13:24:09.143828+00:00",
+   "seconds": 0.9702305840037297,
+   "input_tokens": 626,
+   "cached_input_tokens": 0,
+   "output_tokens": 26,
+   "cost_usd": 7.56e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T13:24:10.122662+00:00",
+   "seconds": 1.004857375024585,
+   "input_tokens": 1193,
+   "cached_input_tokens": 0,
+   "output_tokens": 30,
+   "cost_usd": 0.0001343
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T13:24:11.136243+00:00",
+   "seconds": 1.010783999983687,
+   "input_tokens": 1802,
+   "cached_input_tokens": 1190,
+   "output_tokens": 19,
+   "cost_usd": 8.26e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T13:24:12.149401+00:00",
+   "seconds": 1.8753494579868857,
+   "input_tokens": 3425,
+   "cached_input_tokens": 1799,
+   "output_tokens": 81,
+   "cost_usd": 0.00022109000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 37,
+   "started_at": "2026-12-18T13:24:14.033031+00:00",
+   "seconds": 1.8411024999804795,
+   "input_tokens": 4329,
+   "cached_input_tokens": 3422,
+   "output_tokens": 108,
+   "cost_usd": 0.00017892000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T13:24:15.901096+00:00",
+   "seconds": 0.9705738330085296,
+   "input_tokens": 616,
+   "cached_input_tokens": 0,
+   "output_tokens": 25,
+   "cost_usd": 7.41e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T13:24:16.879180+00:00",
+   "seconds": 1.274975040985737,
+   "input_tokens": 1325,
+   "cached_input_tokens": 0,
+   "output_tokens": 24,
+   "cost_usd": 0.0001445
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T13:24:18.158464+00:00",
+   "seconds": 1.2682366669760086,
+   "input_tokens": 1925,
+   "cached_input_tokens": 1322,
+   "output_tokens": 19,
+   "cost_usd": 8.302000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T13:24:19.428550+00:00",
+   "seconds": 1.4911744589917362,
+   "input_tokens": 3428,
+   "cached_input_tokens": 1922,
+   "output_tokens": 91,
+   "cost_usd": 0.00021532
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 38,
+   "started_at": "2026-12-18T13:24:20.927438+00:00",
+   "seconds": 1.8953217919915915,
+   "input_tokens": 4071,
+   "cached_input_tokens": 3425,
+   "output_tokens": 131,
+   "cost_usd": 0.00016435
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T13:24:22.910634+00:00",
+   "seconds": 1.0339879159873817,
+   "input_tokens": 638,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 7.780000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T13:24:23.950764+00:00",
+   "seconds": 1.0961314589949325,
+   "input_tokens": 1226,
+   "cached_input_tokens": 0,
+   "output_tokens": 27,
+   "cost_usd": 0.00013610000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T13:24:25.052221+00:00",
+   "seconds": 1.2439890000096057,
+   "input_tokens": 1952,
+   "cached_input_tokens": 1223,
+   "output_tokens": 47,
+   "cost_usd": 0.00010863000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T13:24:26.300806+00:00",
+   "seconds": 1.8844197499856818,
+   "input_tokens": 2572,
+   "cached_input_tokens": 1949,
+   "output_tokens": 70,
+   "cost_usd": 0.00011679000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T13:24:28.189466+00:00",
+   "seconds": 0.9912726249895059,
+   "input_tokens": 3068,
+   "cached_input_tokens": 2569,
+   "output_tokens": 27,
+   "cost_usd": 8.909e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 39,
+   "started_at": "2026-12-18T13:24:29.188979+00:00",
+   "seconds": 2.113765332993353,
+   "input_tokens": 3744,
+   "cached_input_tokens": 3065,
+   "output_tokens": 134,
+   "cost_usd": 0.00016555
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T13:24:31.392932+00:00",
+   "seconds": 1.0179615420056507,
+   "input_tokens": 639,
+   "cached_input_tokens": 0,
+   "output_tokens": 25,
+   "cost_usd": 7.64e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T13:24:32.414464+00:00",
+   "seconds": 0.9184336669859476,
+   "input_tokens": 1178,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 0.00013330000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T13:24:33.340575+00:00",
+   "seconds": 0.9952311250090133,
+   "input_tokens": 1773,
+   "cached_input_tokens": 1175,
+   "output_tokens": 26,
+   "cost_usd": 8.455000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 40,
+   "started_at": "2026-12-18T13:24:34.341035+00:00",
+   "seconds": 1.9854162920091767,
+   "input_tokens": 2302,
+   "cached_input_tokens": 1770,
+   "output_tokens": 125,
+   "cost_usd": 0.00013340000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 41,
+   "started_at": "2026-12-18T13:24:36.334852+00:00",
+   "seconds": 1.873073499999009,
+   "input_tokens": 644,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 7.99e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 41,
+   "started_at": "2026-12-18T13:24:38.211540+00:00",
+   "seconds": 1.2605780420126393,
+   "input_tokens": 1419,
+   "cached_input_tokens": 0,
+   "output_tokens": 76,
+   "cost_usd": 0.0001799
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T13:24:39.484527+00:00",
+   "seconds": 1.1679449169896543,
+   "input_tokens": 641,
+   "cached_input_tokens": 0,
+   "output_tokens": 26,
+   "cost_usd": 7.71e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T13:24:40.660304+00:00",
+   "seconds": 1.061515417008195,
+   "input_tokens": 1321,
+   "cached_input_tokens": 0,
+   "output_tokens": 34,
+   "cost_usd": 0.0001491
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T13:24:41.731134+00:00",
+   "seconds": 1.621179125009803,
+   "input_tokens": 1792,
+   "cached_input_tokens": 1318,
+   "output_tokens": 78,
+   "cost_usd": 9.958000000000002e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T13:24:43.359051+00:00",
+   "seconds": 2.0949833749909885,
+   "input_tokens": 2379,
+   "cached_input_tokens": 1789,
+   "output_tokens": 145,
+   "cost_usd": 0.00014938999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 42,
+   "started_at": "2026-12-18T13:24:45.459733+00:00",
+   "seconds": 2.9241973329917528,
+   "input_tokens": 2991,
+   "cached_input_tokens": 2376,
+   "output_tokens": 238,
+   "cost_usd": 0.00020426
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T13:24:48.426517+00:00",
+   "seconds": 0.9952789999952074,
+   "input_tokens": 647,
+   "cached_input_tokens": 0,
+   "output_tokens": 37,
+   "cost_usd": 8.32e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T13:24:49.433837+00:00",
+   "seconds": 1.4859589159896132,
+   "input_tokens": 1493,
+   "cached_input_tokens": 0,
+   "output_tokens": 52,
+   "cost_usd": 0.0001753
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T13:24:50.926771+00:00",
+   "seconds": 1.0650070830015466,
+   "input_tokens": 2288,
+   "cached_input_tokens": 1490,
+   "output_tokens": 43,
+   "cost_usd": 0.00011620000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T13:24:51.994253+00:00",
+   "seconds": 1.6879891249991488,
+   "input_tokens": 3099,
+   "cached_input_tokens": 2285,
+   "output_tokens": 115,
+   "cost_usd": 0.00016175
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T13:24:53.690105+00:00",
+   "seconds": 1.7802492920018267,
+   "input_tokens": 3854,
+   "cached_input_tokens": 3096,
+   "output_tokens": 127,
+   "cost_usd": 0.00017025999999999999
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T13:24:55.476279+00:00",
+   "seconds": 2.2348047500126995,
+   "input_tokens": 4832,
+   "cached_input_tokens": 3851,
+   "output_tokens": 151,
+   "cost_usd": 0.00021211
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T13:24:57.717290+00:00",
+   "seconds": 1.823410042008618,
+   "input_tokens": 5746,
+   "cached_input_tokens": 4829,
+   "output_tokens": 95,
+   "cost_usd": 0.00018749
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 43,
+   "started_at": "2026-12-18T13:24:59.543751+00:00",
+   "seconds": 7.341747458005557,
+   "input_tokens": 6481,
+   "cached_input_tokens": 5743,
+   "output_tokens": 584,
+   "cost_usd": 0.00042323
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T13:25:06.965805+00:00",
+   "seconds": 0.9996793330064975,
+   "input_tokens": 647,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 7.92e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T13:25:07.975010+00:00",
+   "seconds": 1.8755603329918813,
+   "input_tokens": 1438,
+   "cached_input_tokens": 0,
+   "output_tokens": 45,
+   "cost_usd": 0.0001663
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T13:25:09.856143+00:00",
+   "seconds": 1.2289551669964567,
+   "input_tokens": 2120,
+   "cached_input_tokens": 1435,
+   "output_tokens": 27,
+   "cost_usd": 9.635e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T13:25:11.092408+00:00",
+   "seconds": 0.8609277080104221,
+   "input_tokens": 2725,
+   "cached_input_tokens": 2117,
+   "output_tokens": 19,
+   "cost_usd": 9.147e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T13:25:11.955840+00:00",
+   "seconds": 3.55050487499102,
+   "input_tokens": 4415,
+   "cached_input_tokens": 2722,
+   "output_tokens": 245,
+   "cost_usd": 0.00031902
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 44,
+   "started_at": "2026-12-18T13:25:15.512874+00:00",
+   "seconds": 2.713111916993512,
+   "input_tokens": 5143,
+   "cached_input_tokens": 4412,
+   "output_tokens": 212,
+   "cost_usd": 0.00022322
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T13:25:18.284231+00:00",
+   "seconds": 1.1754774159926455,
+   "input_tokens": 691,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 8.560000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T13:25:19.468604+00:00",
+   "seconds": 1.1761738330242224,
+   "input_tokens": 1363,
+   "cached_input_tokens": 0,
+   "output_tokens": 32,
+   "cost_usd": 0.00015230000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T13:25:20.652184+00:00",
+   "seconds": 1.2616002910071984,
+   "input_tokens": 1950,
+   "cached_input_tokens": 1360,
+   "output_tokens": 43,
+   "cost_usd": 9.41e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T13:25:21.916204+00:00",
+   "seconds": 1.4559907499933615,
+   "input_tokens": 2825,
+   "cached_input_tokens": 1947,
+   "output_tokens": 70,
+   "cost_usd": 0.00014227
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T13:25:23.375007+00:00",
+   "seconds": 1.7344363750016782,
+   "input_tokens": 3710,
+   "cached_input_tokens": 2822,
+   "output_tokens": 55,
+   "cost_usd": 0.00014452
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T13:25:25.117262+00:00",
+   "seconds": 0.8813937079976313,
+   "input_tokens": 4167,
+   "cached_input_tokens": 3707,
+   "output_tokens": 19,
+   "cost_usd": 9.256999999999999e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 45,
+   "started_at": "2026-12-18T13:25:26.001369+00:00",
+   "seconds": 2.1654970409872476,
+   "input_tokens": 5299,
+   "cached_input_tokens": 4164,
+   "output_tokens": 128,
+   "cost_usd": 0.00021914
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T13:25:28.228637+00:00",
+   "seconds": 1.1068085830193013,
+   "input_tokens": 645,
+   "cached_input_tokens": 0,
+   "output_tokens": 28,
+   "cost_usd": 7.85e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T13:25:29.338144+00:00",
+   "seconds": 1.2420125829812605,
+   "input_tokens": 1124,
+   "cached_input_tokens": 0,
+   "output_tokens": 34,
+   "cost_usd": 0.0001294
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T13:25:30.587230+00:00",
+   "seconds": 1.6370642500114627,
+   "input_tokens": 1734,
+   "cached_input_tokens": 1121,
+   "output_tokens": 71,
+   "cost_usd": 0.00010801
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T13:25:32.226816+00:00",
+   "seconds": 2.0394896670186426,
+   "input_tokens": 1770,
+   "cached_input_tokens": 1731,
+   "output_tokens": 89,
+   "cost_usd": 6.571e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T13:25:34.269206+00:00",
+   "seconds": 1.918664416007232,
+   "input_tokens": 2497,
+   "cached_input_tokens": 1767,
+   "output_tokens": 100,
+   "cost_usd": 0.00014067000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T13:25:36.189940+00:00",
+   "seconds": 1.5608030000003055,
+   "input_tokens": 3740,
+   "cached_input_tokens": 2494,
+   "output_tokens": 81,
+   "cost_usd": 0.00019004000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T13:25:37.753269+00:00",
+   "seconds": 0.9338973330159206,
+   "input_tokens": 3776,
+   "cached_input_tokens": 3737,
+   "output_tokens": 62,
+   "cost_usd": 7.227e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 46,
+   "started_at": "2026-12-18T13:25:38.691616+00:00",
+   "seconds": 1.036939915997209,
+   "input_tokens": 3872,
+   "cached_input_tokens": 3773,
+   "output_tokens": 61,
+   "cost_usd": 7.813e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:39.738853+00:00",
+   "seconds": 1.089732416003244,
+   "input_tokens": 634,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 7.790000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:40.833295+00:00",
+   "seconds": 1.311287042015465,
+   "input_tokens": 1339,
+   "cached_input_tokens": 0,
+   "output_tokens": 48,
+   "cost_usd": 0.00015790000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:42.148859+00:00",
+   "seconds": 1.0648467920254916,
+   "input_tokens": 2056,
+   "cached_input_tokens": 1336,
+   "output_tokens": 23,
+   "cost_usd": 9.686e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:43.219942+00:00",
+   "seconds": 1.4630884579964913,
+   "input_tokens": 2741,
+   "cached_input_tokens": 2053,
+   "output_tokens": 65,
+   "cost_usd": 0.00012183
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:44.689828+00:00",
+   "seconds": 1.675636082974961,
+   "input_tokens": 3454,
+   "cached_input_tokens": 2738,
+   "output_tokens": 107,
+   "cost_usd": 0.00015248000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:46.370314+00:00",
+   "seconds": 1.9410644999879878,
+   "input_tokens": 4171,
+   "cached_input_tokens": 3451,
+   "output_tokens": 107,
+   "cost_usd": 0.00016000999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:48.313840+00:00",
+   "seconds": 1.1549899579840712,
+   "input_tokens": 4552,
+   "cached_input_tokens": 4168,
+   "output_tokens": 29,
+   "cost_usd": 9.458e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:49.479147+00:00",
+   "seconds": 1.876696749997791,
+   "input_tokens": 5027,
+   "cached_input_tokens": 4549,
+   "output_tokens": 118,
+   "cost_usd": 0.00015229000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:51.361781+00:00",
+   "seconds": 2.2145139999920502,
+   "input_tokens": 5743,
+   "cached_input_tokens": 5024,
+   "output_tokens": 19,
+   "cost_usd": 0.00013164
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:53.578771+00:00",
+   "seconds": 2.5184543330105953,
+   "input_tokens": 6118,
+   "cached_input_tokens": 5740,
+   "output_tokens": 158,
+   "cost_usd": 0.00017419999999999998
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:56.103409+00:00",
+   "seconds": 0.7900789160048589,
+   "input_tokens": 6836,
+   "cached_input_tokens": 6115,
+   "output_tokens": 18,
+   "cost_usd": 0.00014225
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:56.895035+00:00",
+   "seconds": 1.010688125010347,
+   "input_tokens": 7266,
+   "cached_input_tokens": 6833,
+   "output_tokens": 19,
+   "cost_usd": 0.00012113
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:57.908045+00:00",
+   "seconds": 1.0840283750148956,
+   "input_tokens": 8870,
+   "cached_input_tokens": 0,
+   "output_tokens": 62,
+   "cost_usd": 0.000918
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 47,
+   "started_at": "2026-12-18T13:25:59.065716+00:00",
+   "seconds": 1.330013875005534,
+   "input_tokens": 9685,
+   "cached_input_tokens": 7263,
+   "output_tokens": 84,
+   "cost_usd": 0.00035683000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 48,
+   "started_at": "2026-12-18T13:26:00.478794+00:00",
+   "seconds": 1.2610943329927977,
+   "input_tokens": 649,
+   "cached_input_tokens": 0,
+   "output_tokens": 54,
+   "cost_usd": 9.190000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 48,
+   "started_at": "2026-12-18T13:26:01.757002+00:00",
+   "seconds": 1.3738457080035005,
+   "input_tokens": 1437,
+   "cached_input_tokens": 0,
+   "output_tokens": 54,
+   "cost_usd": 0.00017070000000000003
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 48,
+   "started_at": "2026-12-18T13:26:03.138126+00:00",
+   "seconds": 4.523181166994618,
+   "input_tokens": 2155,
+   "cached_input_tokens": 1434,
+   "output_tokens": 358,
+   "cost_usd": 0.00026544
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T13:26:07.721290+00:00",
+   "seconds": 1.1290993750153575,
+   "input_tokens": 640,
+   "cached_input_tokens": 0,
+   "output_tokens": 33,
+   "cost_usd": 8.05e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T13:26:08.859179+00:00",
+   "seconds": 1.1158626250107773,
+   "input_tokens": 1404,
+   "cached_input_tokens": 0,
+   "output_tokens": 51,
+   "cost_usd": 0.0001659
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T13:26:09.981000+00:00",
+   "seconds": 0.8966195830143988,
+   "input_tokens": 2091,
+   "cached_input_tokens": 1401,
+   "output_tokens": 25,
+   "cost_usd": 9.551e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T13:26:10.882901+00:00",
+   "seconds": 1.6919451660069171,
+   "input_tokens": 2783,
+   "cached_input_tokens": 2088,
+   "output_tokens": 81,
+   "cost_usd": 0.00013088
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T13:26:12.581380+00:00",
+   "seconds": 1.2370292079867795,
+   "input_tokens": 3213,
+   "cached_input_tokens": 2780,
+   "output_tokens": 47,
+   "cost_usd": 9.460000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T13:26:13.820937+00:00",
+   "seconds": 2.714763124997262,
+   "input_tokens": 3588,
+   "cached_input_tokens": 3210,
+   "output_tokens": 104,
+   "cost_usd": 0.00012190000000000001
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 49,
+   "started_at": "2026-12-18T13:26:16.538257+00:00",
+   "seconds": 2.4786028750240803,
+   "input_tokens": 4223,
+   "cached_input_tokens": 3585,
+   "output_tokens": 173,
+   "cost_usd": 0.00018615
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T13:26:19.077968+00:00",
+   "seconds": 1.0025798749993555,
+   "input_tokens": 619,
+   "cached_input_tokens": 0,
+   "output_tokens": 23,
+   "cost_usd": 7.340000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T13:26:20.088582+00:00",
+   "seconds": 1.2144950420188252,
+   "input_tokens": 1359,
+   "cached_input_tokens": 0,
+   "output_tokens": 31,
+   "cost_usd": 0.0001514
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T13:26:21.313551+00:00",
+   "seconds": 1.123562458989909,
+   "input_tokens": 1969,
+   "cached_input_tokens": 1356,
+   "output_tokens": 19,
+   "cost_usd": 8.436e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T13:26:22.439491+00:00",
+   "seconds": 1.2470815829874482,
+   "input_tokens": 3662,
+   "cached_input_tokens": 1966,
+   "output_tokens": 47,
+   "cost_usd": 0.00021276000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T13:26:23.696158+00:00",
+   "seconds": 1.0011839589860756,
+   "input_tokens": 4225,
+   "cached_input_tokens": 3659,
+   "output_tokens": 36,
+   "cost_usd": 0.00011119
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T13:26:24.699741+00:00",
+   "seconds": 1.2766447920002975,
+   "input_tokens": 5918,
+   "cached_input_tokens": 4222,
+   "output_tokens": 56,
+   "cost_usd": 0.00023982000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T13:26:25.987156+00:00",
+   "seconds": 0.9904238329909276,
+   "input_tokens": 6803,
+   "cached_input_tokens": 5915,
+   "output_tokens": 38,
+   "cost_usd": 0.00016695000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 50,
+   "started_at": "2026-12-18T13:26:26.991160+00:00",
+   "seconds": 2.9056270419969223,
+   "input_tokens": 7590,
+   "cached_input_tokens": 6800,
+   "output_tokens": 205,
+   "cost_usd": 0.0002495
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:29.990371+00:00",
+   "seconds": 1.0089198329951614,
+   "input_tokens": 644,
+   "cached_input_tokens": 0,
+   "output_tokens": 30,
+   "cost_usd": 7.94e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:31.004159+00:00",
+   "seconds": 1.0408359169960022,
+   "input_tokens": 1283,
+   "cached_input_tokens": 0,
+   "output_tokens": 29,
+   "cost_usd": 0.0001428
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:32.054427+00:00",
+   "seconds": 1.0108747080084868,
+   "input_tokens": 1869,
+   "cached_input_tokens": 1280,
+   "output_tokens": 29,
+   "cost_usd": 8.620000000000001e-05
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:33.075066+00:00",
+   "seconds": 0.8819805000093766,
+   "input_tokens": 2707,
+   "cached_input_tokens": 1866,
+   "output_tokens": 19,
+   "cost_usd": 0.00011226
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:33.959597+00:00",
+   "seconds": 0.7892611249990296,
+   "input_tokens": 4390,
+   "cached_input_tokens": 2704,
+   "output_tokens": 19,
+   "cost_usd": 0.00020514
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:34.751464+00:00",
+   "seconds": 2.6586876660003327,
+   "input_tokens": 6013,
+   "cached_input_tokens": 4387,
+   "output_tokens": 190,
+   "cost_usd": 0.00030147
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:37.412811+00:00",
+   "seconds": 2.441208333009854,
+   "input_tokens": 7680,
+   "cached_input_tokens": 6010,
+   "output_tokens": 147,
+   "cost_usd": 0.00030060000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:39.859704+00:00",
+   "seconds": 3.3194660840090364,
+   "input_tokens": 8460,
+   "cached_input_tokens": 7677,
+   "output_tokens": 243,
+   "cost_usd": 0.00027657
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:43.181542+00:00",
+   "seconds": 2.7051460840157233,
+   "input_tokens": 9523,
+   "cached_input_tokens": 8457,
+   "output_tokens": 197,
+   "cost_usd": 0.00028967
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:45.897000+00:00",
+   "seconds": 2.3215408750111237,
+   "input_tokens": 10344,
+   "cached_input_tokens": 9520,
+   "output_tokens": 133,
+   "cost_usd": 0.00024410000000000002
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:48.221120+00:00",
+   "seconds": 5.447068667010171,
+   "input_tokens": 11336,
+   "cached_input_tokens": 10341,
+   "output_tokens": 478,
+   "cost_usd": 0.00044190999999999995
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:53.670966+00:00",
+   "seconds": 3.0433056670008227,
+   "input_tokens": 12147,
+   "cached_input_tokens": 11333,
+   "output_tokens": 168,
+   "cost_usd": 0.00027873000000000004
+  },
+  {
+   "phase": "session",
+   "model": "gpt-6-luna",
+   "question": 51,
+   "started_at": "2026-12-18T13:26:56.716808+00:00",
+   "seconds": 2.350245084002381,
+   "input_tokens": 13751,
+   "cached_input_tokens": 0,
+   "output_tokens": 209,
+   "cost_usd": 0.0014796000000000002
+  }
+ ],
+ "cost_usd": {
+  "session": 0.041550960000000005,
+  "background": 0
+ },
+ "benchmark": "bird_exploration/european_football_2-hint",
+ "model_alias": "luna",
+ "seed": 0,
+ "status": "complete",
+ "score": 0.681043137254902,
+ "accuracy": 0.6862745098039216
+}
