@@ -68,3 +68,26 @@ def test_icl_stops_at_the_spending_limit(tmp_path, monkeypatch):
     with pytest.raises(SpendLimitExceeded):
         run_question(system, db, 1)
     assert system.get_run_artifacts()["questions"]  # the partial artifact is still available
+
+
+def test_icl_records_each_steps_sql(tmp_path, monkeypatch):
+    """A QUERY step keeps its SQL (staleness measurement needs it); an ANSWER has none."""
+    system, _ = build(tmp_path, monkeypatch)
+    db = make_db(tmp_path / "db.sqlite", "name")
+    run_question(system, db, 1)
+    (q,) = system.get_run_artifacts()["questions"]
+    assert [(s["action"], s["sql"]) for s in q["steps"]] == [
+        ("QUERY", "SELECT name FROM products"),
+        ("ANSWER", None),
+    ]
+
+
+def test_icl_caps_an_oversized_result_before_it_enters_the_context(tmp_path, monkeypatch):
+    from src.interface import Observation
+
+    system, _ = build(tmp_path, monkeypatch)
+    system.observe(Observation(content="x" * 31_000_000, metadata={"instance_complete": False}))
+    (message,) = system.messages
+    assert len(message["content"]) < 60_000
+    assert message["content"].endswith("chars omitted]")
+    assert system.get_run_artifacts()["result_cap_chars"] == 50_000

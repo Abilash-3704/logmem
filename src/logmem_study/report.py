@@ -1,0 +1,256 @@
+"""The full CL-bench `database_exploration` write-up, regenerated from run artifacts ($0).
+
+One command (`logmem-analyze --report --artifacts runs/study`) prints every table of the study
+report: accuracy and score, exploratory queries, first-step time and memory calls before the
+first action by block of Questions, silent staleness, the stale-sensitive Questions and which
+differences exceed the run-to-run spread. All sds are sample sds over the Runs (seeds) of a setup.
+"""
+
+import itertools
+import statistics as st
+from pathlib import Path
+
+from logmem_study.scoregap import QuestionInfo, load_question_infos, question_order
+from logmem_study.staleness import (
+    PRC_INDISTINGUISHABLE,
+    names_column,
+    uses_stale_price,
+    uses_stale_usd_price,
+    v2_question_ids,
+)
+
+BLOCKS = [(1, 10), (11, 20), (21, 30), (31, 40)]
+SETUP_ORDER = [
+    "no-memory",
+    "raw-log",
+    "icl",
+    "fact-sheet",
+    "fact-sheet-750",
+    "fact-sheet-3000",
+    "logmem",
+]
+FACT_SETUPS = ("fact-sheet", "fact-sheet-750", "fact-sheet-3000", "logmem")
+
+
+def _sd(values: list[float]) -> float:
+    return st.stdev(values) if len(values) > 1 else 0.0
+
+
+def _pm(values: list[float], digits: int = 3) -> str:
+    return f"{st.mean(values):.{digits}f} ± {_sd(values):.{digits}f}"
+
+
+def _each(values: list[float], digits: int = 3) -> str:
+    return " ".join(f"{v:.{digits}f}" for v in values)
+
+
+def _group(artifacts: list[dict]) -> dict[str, list[dict]]:
+    groups: dict[str, list[dict]] = {}
+    for artifact in sorted(artifacts, key=lambda a: a["seed"]):
+        if artifact.get("benchmark") == "database_exploration":
+            groups.setdefault(artifact["memory_setup"], []).append(artifact)
+    return {name: groups[name] for name in _ordered(groups)}
+
+
+def _ordered(groups: dict) -> list[str]:
+    known = [s for s in SETUP_ORDER if s in groups]
+    return known + sorted(s for s in groups if s not in SETUP_ORDER)
+
+
+def _block_mean(run: dict, lo: int, hi: int, value) -> float:
+    return st.mean(value(q) for q in run["questions"] if lo <= q["number"] <= hi)
+
+
+def _has_sql(run: dict) -> bool:
+    return any("sql" in s for q in run["questions"] for s in q.get("steps", []))
+
+
+def _accuracy_and_score(groups: dict) -> list[str]:
+    lines = ["## Accuracy and score (mean ± sd over seeds; per seed in seed order)", ""]
+    lines.append(f"{'setup':<16}{'accuracy':<16}{'per seed':<38}{'score':<16}{'per seed'}")
+    for name, runs in groups.items():
+        acc, score = [r["accuracy"] for r in runs], [r["score"] for r in runs]
+        lines.append(f"{name:<16}{_pm(acc):<16}{_each(acc):<38}{_pm(score):<16}{_each(score)}")
+    return lines
+
+
+def _exploratory(groups: dict) -> list[str]:
+    lines = ["## Exploratory queries per Question (mean ± sd over seeds; per seed)", ""]
+    for name, runs in groups.items():
+        per = [
+            sum(q["exploratory_queries"] for q in r["questions"]) / len(r["questions"])
+            for r in runs
+        ]
+        lines.append(f"{name:<16}{_pm(per, 2):<16}{_each(per, 2)}")
+    return lines
+
+
+def _blocks(groups: dict, title: str, value) -> list[str]:
+    head = " | ".join(f"Q{lo}-{hi}" for lo, hi in BLOCKS)
+    lines = [f"## {title} (mean ± sd over seeds)", "", f"{'setup':<16}{head}"]
+    for name, runs in groups.items():
+        cells = [_pm([_block_mean(r, lo, hi, value) for r in runs], 1) for lo, hi in BLOCKS]
+        lines.append(f"{name:<16}" + " | ".join(cells))
+    return lines
+
+
+def _first_step_memory_calls(q: dict) -> int:
+    steps = q.get("steps") or []
+    return steps[0].get("memory_calls", 0) if steps else 0
+
+
+def _ids(order: list[QuestionInfo], q: dict) -> int:
+    return order[q["number"] - 1].question_id
+
+
+def _stale_counts(
+    groups: dict, orders: dict[int, list[QuestionInfo]], sensitive: set[int]
+) -> dict[str, list[int] | None]:
+    """Per setup, stale-price queries per Run (None where the artifacts record no SQL)."""
+    counts: dict[str, list[int] | None] = {}
+    for name, runs in groups.items():
+        if not all(_has_sql(r) for r in runs):
+            counts[name] = None
+            continue
+        counts[name] = [
+            sum(
+                1
+                for q in r["questions"]
+                if q["number"] >= 21 and _ids(orders[r["seed"]], q) in sensitive
+                for s in q["steps"]
+                if s.get("sql") and (uses_stale_price(s["sql"]) or uses_stale_usd_price(s["sql"]))
+            )
+            for r in runs
+        ]
+    return counts
+
+
+def _staleness(
+    groups: dict, orders: dict[int, list[QuestionInfo]], sensitive: set[int]
+) -> list[str]:
+    lines = [
+        "## (a) Stale-price queries per Run, relative to no-memory",
+        "Queries on items_g2.prc or prc_usd inside the Questions (21-40) that a stale price "
+        f"answers wrongly: {sorted(sensitive)}.",
+        "",
+    ]
+    counts = _stale_counts(groups, orders, sensitive)
+    base = counts.get("no-memory")
+    for name, per in counts.items():
+        if per is None:
+            lines.append(f"{name:<16}not measured (no SQL recorded in these artifacts)")
+            continue
+        ratio = f"{st.mean(per) / st.mean(base):.2f}" if base and st.mean(base) else "-"
+        lines.append(f"{name:<16}{_pm(per, 1):<14}per seed {per}  ratio to no-memory {ratio}")
+    lines += [
+        "",
+        "## (b) Questions (of 20, Q21-40) that started with a Fact naming the stale price column "
+        "on the sheet",
+        "",
+    ]
+    for name in FACT_SETUPS:
+        runs = groups.get(name)
+        if not runs:
+            continue
+        rows = {"prc": [], "prc_usd": [], "either": []}
+        for r in runs:
+            qs = [q for q in r["questions"] if q["number"] >= 21]
+            for key, test in (
+                ("prc", lambda f: names_column(f, "prc")),
+                ("prc_usd", lambda f: names_column(f, "prc_usd")),
+                ("either", lambda f: names_column(f, "prc") or names_column(f, "prc_usd")),
+            ):
+                rows[key].append(sum(any(test(f) for f in q.get("facts_loaded", [])) for q in qs))
+        lines.append(
+            f"{name:<16}prc {rows['prc']}  prc_usd {rows['prc_usd']}  either {rows['either']}"
+        )
+    return lines
+
+
+def _sensitive_accuracy(groups: dict, orders: dict, sensitive: set[int]) -> list[str]:
+    lines = [
+        "## Accuracy on the stale-sensitive Questions "
+        f"{sorted(sensitive)} (correct/answered; rest of Q21-40 for contrast)",
+        "",
+    ]
+    for name, runs in groups.items():
+        hit = total = rest_hit = rest_total = 0
+        per = []
+        for r in runs:
+            order, k, m = orders[r["seed"]], 0, 0
+            for q in r["questions"]:
+                if q["number"] < 21:
+                    continue
+                if _ids(order, q) in sensitive:
+                    m, k = m + 1, k + bool(q["correct"])
+                else:
+                    rest_total, rest_hit = rest_total + 1, rest_hit + bool(q["correct"])
+            per.append(f"{k}/{m}")
+            hit, total = hit + k, total + m
+        lines.append(
+            f"{name:<16}{hit}/{total} = {hit / total:.2f}  per seed {per}   "
+            f"rest {rest_hit}/{rest_total} = {rest_hit / rest_total:.2f}"
+        )
+    return lines
+
+
+def _costs(groups: dict) -> list[str]:
+    lines = ["## Cost per Run, USD (mean ± sd): session | background", ""]
+    for name, runs in groups.items():
+        sess = [r["cost_usd"]["session"] for r in runs]
+        back = [r["cost_usd"]["background"] for r in runs]
+        lines.append(f"{name:<16}{_pm(sess, 4)} | {_pm(back, 4)}")
+    return lines
+
+
+def _beyond_spread(groups: dict, series: dict[str, dict[str, list[float]]]) -> list[str]:
+    lines = [
+        "## Differences larger than 2 x the larger run-to-run sd (a rough screen, not a test)",
+        "",
+    ]
+    for label, data in series.items():
+        names = [n for n in groups if n in data]
+        hits = []
+        for a, b in itertools.combinations(names, 2):
+            gap = abs(st.mean(data[a]) - st.mean(data[b]))
+            spread = max(_sd(data[a]), _sd(data[b]))
+            if gap > 2 * spread:
+                hits.append(f"{a} vs {b} ({st.mean(data[a]):.3f} vs {st.mean(data[b]):.3f})")
+        lines.append(f"{label}: " + ("; ".join(hits) if hits else "none"))
+    return lines
+
+
+def format_report(artifacts: list[dict], questions_dir: Path) -> str:
+    groups = _group(artifacts)
+    if not groups:
+        return "No database_exploration artifacts found."
+    pre, post = load_question_infos(questions_dir)
+    sensitive = v2_question_ids(questions_dir / "questions_post_drift.json") - PRC_INDISTINGUISHABLE
+    orders = {r["seed"]: question_order(pre, post, r["seed"]) for rs in groups.values() for r in rs}
+    runs_per = ", ".join(f"{n}: {len(rs)}" for n, rs in groups.items())
+    series = {
+        "accuracy": {n: [r["accuracy"] for r in rs] for n, rs in groups.items()},
+        "score": {n: [r["score"] for r in rs] for n, rs in groups.items()},
+        "stale-price queries per Run": {
+            n: c for n, c in _stale_counts(groups, orders, sensitive).items() if c is not None
+        },
+        "exploratory queries per Question": {
+            n: [
+                sum(q["exploratory_queries"] for q in r["questions"]) / len(r["questions"])
+                for r in rs
+            ]
+            for n, rs in groups.items()
+        },
+    }
+    sections = [
+        [f"CL-bench database_exploration report. Runs per setup: {runs_per}"],
+        _accuracy_and_score(groups),
+        _exploratory(groups),
+        _blocks(groups, "First-step time, seconds", lambda q: q["first_step_seconds"]),
+        _blocks(groups, "Memory calls before the first action", _first_step_memory_calls),
+        _staleness(groups, orders, sensitive),
+        _sensitive_accuracy(groups, orders, sensitive),
+        _costs(groups),
+        _beyond_spread(groups, series),
+    ]
+    return "\n\n".join("\n".join(s) for s in sections)

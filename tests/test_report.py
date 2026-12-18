@@ -1,0 +1,71 @@
+"""The CL-bench write-up regenerates from artifacts: tables, ICL SQL gap, spread screen."""
+
+import json
+
+from logmem_study.report import format_report
+
+PRE = [{"question_id": i, "sql": "SELECT 1"} for i in range(1, 21)]
+POST = [
+    {"question_id": 100 + i, "sql": "SELECT prc_v2 FROM items_g2" if i < 5 else "SELECT 1"}
+    for i in range(1, 21)
+]
+
+
+def _run(setup, seed, accuracy, *, sql=True, facts=False):
+    questions = []
+    for n in range(1, 41):
+        steps = [
+            {
+                "action": "QUERY",
+                "memory_calls": 2,
+                "sql": "SELECT prc FROM items_g2" if sql else None,
+            }
+        ]
+        if not sql:
+            del steps[0]["sql"]
+        q = {
+            "number": n,
+            "first_step_seconds": 1.0,
+            "exploratory_queries": 2,
+            "steps": steps,
+            "correct": n % 2 == 0,
+        }
+        if facts:
+            q["facts_loaded"] = [{"id": 1, "tables": ["items_g2"], "columns": ["prc_usd"]}]
+        questions.append(q)
+    return {
+        "benchmark": "database_exploration",
+        "memory_setup": setup,
+        "seed": seed,
+        "accuracy": accuracy,
+        "score": accuracy / 2,
+        "cost_usd": {"session": 0.05, "background": 0.01},
+        "questions": questions,
+    }
+
+
+def test_report_has_every_table_and_marks_unrecorded_sql(tmp_path):
+    (tmp_path / "questions.json").write_text(json.dumps(PRE))
+    (tmp_path / "questions_post_drift.json").write_text(json.dumps(POST))
+    artifacts = (
+        [_run("no-memory", s, 0.30 + 0.01 * s) for s in range(3)]
+        + [_run("icl", s, 0.80 + 0.01 * s, sql=False) for s in range(3)]
+        + [_run("logmem", s, 0.40, facts=True) for s in range(3)]
+    )
+    text = format_report(artifacts, tmp_path)
+    for heading in (
+        "Accuracy and score",
+        "Exploratory queries per Question",
+        "First-step time",
+        "Memory calls before the first action",
+        "(a) Stale-price queries",
+        "(b) Questions",
+        "stale-sensitive Questions",
+        "Cost per Run",
+        "Differences larger than",
+    ):
+        assert heading in text
+    assert "icl             not measured" in text
+    assert "no-memory vs icl" in text.split("accuracy:")[1].splitlines()[0]
+    assert "prc_usd [20, 20, 20]" in text  # logmem: a prc_usd Fact on every post-change Question
+    assert "0.310 ± 0.010" in text  # no-memory accuracy mean ± sample sd

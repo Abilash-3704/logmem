@@ -148,8 +148,21 @@ def main(argv: list[str] | None = None) -> None:
         default=UPSTREAM_DIR / "data" / "database_exploration",
         help="upstream question files (to recover our Questions' ids and difficulty)",
     )
+    parser.add_argument(
+        "--report",
+        action="store_true",
+        help="with --artifacts: the full CL-bench write-up (accuracy, queries, timing, staleness)",
+    )
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/hf-logs"))
     args = parser.parse_args(argv)
+    if args.report:
+        if not args.artifacts:
+            parser.error("--report needs --artifacts")
+        from logmem_study.report import format_report
+
+        artifacts = [json.loads(p.read_text()) for p in find_artifacts(args.artifacts)]
+        print(format_report(artifacts, args.questions_dir))
+        return
     if args.staleness:
         if not args.artifacts:
             parser.error("--staleness needs --artifacts")

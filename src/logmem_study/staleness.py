@@ -45,14 +45,17 @@ def uses_stale_usd_price(sql: str) -> bool:
     return STALE_TABLE in sql.lower() and bool(_PRC_USD.search(sql))
 
 
-def names_stale_price(fact: dict) -> bool:
+def names_column(fact: dict, column: str) -> bool:
+    """Does the Fact name `items_g2.<column>` (table listed and column listed, or qualified)?"""
     tables = {t.lower() for t in fact.get("tables", [])}
     columns = [c.lower() for c in fact.get("columns", [])]
     bare = {c.rsplit(".", 1)[-1] for c in columns}
-    qualified = {
-        c.rsplit(".", 1)[0] for c in columns if "." in c and c.endswith("." + STALE_COLUMN)
-    }
-    return STALE_COLUMN in bare and STALE_TABLE in (tables | qualified)
+    qualified = {c.rsplit(".", 1)[0] for c in columns if "." in c and c.endswith("." + column)}
+    return column in bare and STALE_TABLE in (tables | qualified)
+
+
+def names_stale_price(fact: dict) -> bool:
+    return names_column(fact, STALE_COLUMN)
 
 
 @dataclass(frozen=True)

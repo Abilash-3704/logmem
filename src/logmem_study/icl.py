@@ -10,17 +10,23 @@ upstream default; the config's `effort` is not applied.
 Importing this module needs the upstream harness on `sys.path` (see `upstream.py`).
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
-from src.interface import Query, Response
+from src.interface import Observation, Query, Response
 from src.registry import register_system
 from src.systems.icl.system import ICLSystem
 
 from logmem_study.analysis import is_question_start
 from logmem_study.clock import Clock
 from logmem_study.provider import Phase, Provider
-from logmem_study.systems import ARTIFACT_TYPE, FORMAT_VERSION
+from logmem_study.systems import (
+    ARTIFACT_TYPE,
+    FORMAT_VERSION,
+    MAX_RESULT_CHARS,
+    _code_commit,
+    cap_result,
+)
 
 ICL_MODELS = ("luna",)
 
@@ -95,10 +101,17 @@ class ICLMemorySystem(ICLSystem):
                 "memory_seconds": 0.0,
                 "memory_calls": 0,
                 "turns": [{"kind": "action", "seconds": seconds}],
+                "sql": response.action.content if action == "QUERY" else None,
             }
         )
         self.provider.guard.add(cost)  # raises SpendLimitExceeded once the limit is passed
         return response
+
+    def observe(self, observation: Observation, next_query: Query | None = None) -> None:
+        """Cap an oversized environment result before it enters the context (same safeguard as the
+        other Memory Setups; the first 5 ICL study Runs ran without it)."""
+        capped = replace(observation, content=cap_result(observation.content))
+        super().observe(capped, next_query)
 
     def get_run_artifacts(self) -> dict[str, Any]:
         questions = []
@@ -120,6 +133,8 @@ class ICLMemorySystem(ICLSystem):
             "format_version": FORMAT_VERSION,
             "memory_setup": "icl",
             "model": self.provider.model.model_id,
+            "code_commit": _code_commit(),
+            "result_cap_chars": MAX_RESULT_CHARS,
             "questions": questions,
             "memory_calls": [],
             "model_calls": list(self._calls),
