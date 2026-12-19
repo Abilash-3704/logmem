@@ -86,6 +86,35 @@ def _exploratory(groups: dict) -> list[str]:
     return lines
 
 
+def _memory_side(groups: dict) -> list[str]:
+    """Memory-side queries (logmem v2's schema reads and replays), where a setup has them."""
+    lines = []
+    for name, runs in groups.items():
+        if not any("memory_side_queries" in q for r in runs for q in r["questions"]):
+            continue
+
+        def total(q: dict) -> int:
+            side = q.get("memory_side_queries", {})
+            return side.get("schema", 0) + side.get("replays", 0)
+
+        side = [st.mean(total(q) for q in r["questions"]) for r in runs]
+        both = [st.mean(q["exploratory_queries"] + total(q) for q in r["questions"]) for r in runs]
+        lines.append(f"{name:<16}{_pm(side, 2):<16}{_pm(both, 2):<16}{_each(both, 2)}")
+    if not lines:
+        return []
+    head = (
+        f"{'setup':<16}{'memory-side':<16}{'exploratory + side':<16}per seed (exploratory + side)"
+    )
+    return [
+        "",
+        "## Memory-side queries per Question (schema reads + replays the memory runs itself "
+        "against the live database; the agent's exploratory queries are counted apart)",
+        "",
+        head,
+        *lines,
+    ]
+
+
 def _blocks(groups: dict, title: str, value) -> list[str]:
     head = " | ".join(f"Q{lo}-{hi}" for lo, hi in BLOCKS)
     lines = [f"## {title} (mean ± sd over seeds)", "", f"{'setup':<16}{head}"]
@@ -335,7 +364,7 @@ def format_report(artifacts: list[dict], questions_dir: Path) -> str:
     sections = [
         [f"CL-bench database_exploration report. Runs per setup: {runs_per}"],
         _accuracy_and_score(groups),
-        _exploratory(groups),
+        _exploratory(groups) + _memory_side(groups),
         _blocks(groups, "First-step time, seconds", lambda q: q["first_step_seconds"]),
         _blocks(groups, "Memory calls before the first action", _first_step_memory_calls),
         _staleness(groups, orders, sensitive),

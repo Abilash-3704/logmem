@@ -193,20 +193,26 @@ class Logmem:
     ) -> dict[str, Any]:
         """The schema changed: check every Fact naming an affected table, before the next Session.
         - names a table or column that is gone: dropped;
-        - a query that supports it, re-run on the live database, now fails or returns other rows:
-          dropped;
+        - a supporting query, re-run on the live database, fails because a table or column is
+          missing, or returns other rows (compared as a multiset): dropped;
         - otherwise kept, with a note naming what changed in its tables (a column that still
-          exists can have been superseded, e.g. a new `prc_v2` next to `prc`, and no check can
-          tell that apart from a column that is still right).
-        Returns the check's report (also kept in `schema_checks`)."""
+          exists can have been superseded, e.g. a new `prc_v2` next to `prc`; no check can tell
+          that apart from a column that is still right).
+        A supporting query that cannot be compared with confidence (a timeout or other error, a
+        LIMIT without ORDER BY, a truncated or unparseable original result) is unverifiable: it
+        never drops a Fact, and the reason is recorded. Facts on unaffected tables are "kept".
+        Returns the report (also in `schema_checks`); `queries_replayed` counts memory-side
+        queries."""
         affected = change.affected_tables
         session_id = self.log.session_count()
-        facts = []
+        facts, replays = [], 0
         for fact_id, fact in list(self.facts.sheet.facts.items()):
             named = _named_tables(fact) & affected
             if not named:
+                facts.append({"fact": fact_id, "outcome": "kept", "reason": "no affected table"})
                 continue
-            outcome, reason, replayed = self._check_fact(fact, change, named, db_path)
+            outcome, reason, verification, replayed = self._check_fact(fact, change, named, db_path)
+            replays += replayed
             if outcome == "dropped":
                 self._drop(fact_id, session_id, question_number, "schema_change", reason)
             else:
@@ -216,46 +222,74 @@ class Logmem:
                     "fact": fact_id,
                     "outcome": outcome,
                     "reason": reason,
+                    "verification": verification,
                     "queries_replayed": replayed,
+                    "claim": fact.claim,
                 }
             )
-        report = {"question": question_number, "diff": change.to_dict(), "facts": facts}
+        report = {
+            "question": question_number,
+            "diff": change.to_dict(),
+            "facts": facts,
+            "queries_replayed": replays,
+        }
         self.schema_checks.append(report)
         return report
 
     def _check_fact(
         self, fact: Fact, change: "schema.SchemaDiff", named: set[str], db_path: str
-    ) -> tuple[str, str, int]:
+    ) -> tuple[str, str, str, int]:
+        """(outcome, reason or note, what the replay showed, queries replayed)."""
         for table in sorted(named):
             if table in change.removed_tables:
-                return "dropped", f"table {table} no longer exists", 0
+                return "dropped", f"table {table} no longer exists", "not replayed", 0
             gone = {c.rsplit(".", 1)[-1].lower() for c in fact.columns}
             if lost := sorted(gone & set(change.removed_columns.get(table, []))):
-                return "dropped", f"column {table}.{lost[0]} no longer exists", 0
+                return "dropped", f"column {table}.{lost[0]} no longer exists", "not replayed", 0
         source = fact.source
         turns = [
             t
             for t in self.log.turns_of(source.session_id)
             if source.first_turn <= t[0] <= source.last_turn
         ]
-        replayed = 0
+        replayed, verified, unverifiable = 0, 0, []
         for sql, result in queries_of(turns):
             if not result or not (words_in(sql) & named):
                 continue
-            before = schema.parse_table(result)
-            if before is None:
+            parsed = schema.parse_table(result)
+            if parsed.rows is None or parsed.problem:
+                unverifiable.append(parsed.problem)
                 continue
-            after = schema.replay(sql, db_path)
+            if schema.limit_without_order(sql):
+                unverifiable.append("LIMIT without ORDER BY")
+                continue
+            again = schema.replay(sql, db_path)
             replayed += 1
-            if after is None:
+            if again.status == "missing":
                 return (
                     "dropped",
-                    "the query that supports it now fails on the live database",
+                    f"its supporting query now fails: {again.detail}",
+                    "missing",
                     replayed,
                 )
-            if not schema.same_rows(after, before):
-                return "dropped", "the query that supports it now returns different rows", replayed
-        return "annotated", _change_note(change, named), replayed
+            if again.status != "ok":
+                unverifiable.append(f"replay {again.status}: {again.detail}")
+            elif not schema.same_rows(again.rows, parsed.rows):
+                return (
+                    "dropped",
+                    "its supporting query now returns different rows",
+                    "changed",
+                    replayed,
+                )
+            else:
+                verified += 1
+        if verified and not unverifiable:
+            verification = f"{verified} supporting query(ies) unchanged"
+        elif unverifiable:
+            verification = "unverifiable: " + "; ".join(sorted(set(unverifiable)))
+        else:
+            verification = "no supporting query on an affected table"
+        return "annotated", _change_note(change, named), verification, replayed
 
     def suspect_facts(self) -> list[Fact]:
         return [self.facts.sheet.facts[i] for i in self.suspects if i in self.facts.sheet.facts]

@@ -209,10 +209,14 @@ class LogmemV2Memory(LogmemMemory):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self._schema: schema.Schema | None = None
+        # Memory-side queries per Question: the schema reads and the replays v2 runs itself
+        # against the live database (the agent's exploratory queries are counted apart).
+        self.memory_side_queries: dict[int, dict[str, int]] = {}
 
     def reset(self) -> None:
         super().reset()
         self._schema = None
+        self.memory_side_queries.clear()
 
     @property
     def schema_checks(self) -> list[dict[str, Any]]:
@@ -223,9 +227,11 @@ class LogmemV2Memory(LogmemMemory):
         if not path or not os.path.exists(path):
             return
         try:
-            now = schema.snapshot(path)
+            now, statements = schema.snapshot_counted(path)
         except sqlite3.Error:
             return
+        counts = self.memory_side_queries.setdefault(question_number, {"schema": 0, "replays": 0})
+        counts["schema"] += statements
         before, self._schema = self._schema, now
         if before is None or not SCHEMA_CHANGE_NOTICE.search(query.prompt):
             return
@@ -235,4 +241,5 @@ class LogmemV2Memory(LogmemMemory):
                 {"question": question_number, "diff": change.to_dict(), "facts": []}
             )
             return
-        self.core.recheck_schema(change, path, question_number)
+        report = self.core.recheck_schema(change, path, question_number)
+        counts["replays"] += report["queries_replayed"]

@@ -346,6 +346,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
     def get_run_artifacts(self) -> dict[str, Any]:
         """Run artifact (format in docs/run-artifacts.md): per-Question times and cost."""
         questions = []
+        side = getattr(self.memory, "memory_side_queries", {})
         for q in self.questions:
             calls = [c for c in self._all_calls() if c.question == q.number]
             cost = {
@@ -361,6 +362,7 @@ class MemoryAgentSystem(ContinualLearningSystem):
                     "first_step_memory_seconds": first.memory_seconds if first else 0.0,
                     "memory_seconds": sum(s.memory_seconds for s in q.steps),
                     "exploratory_queries": sum(1 for s in q.steps if s.action == "QUERY"),
+                    **({"memory_side_queries": side[q.number]} if q.number in side else {}),
                     "cost_usd": cost,
                     "steps": [vars(s) for s in q.steps],
                     **({"stale_facts": _stale_entry(stale[q.number])} if q.number in stale else {}),

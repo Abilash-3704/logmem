@@ -1,6 +1,6 @@
 # logmem v2: re-check Facts when the schema changes
 
-Status: draft for review. Nothing here has run against a model; the $0 tests pass.
+Status: approved with conditions (below, implemented). The $0 tests pass; the smoke run is next.
 
 ## Why
 
@@ -94,3 +94,22 @@ result layout and feedback template)
 2. 5 seeds on Luna (about $0.35): report with the staleness metrics (queries relative to
    no-memory, Questions with a Fact on the sheet, now also Facts carrying a note), and accuracy
    on 101, 103, 105, 114, 118, next to fact-sheet and logmem.
+
+## Approved decisions and conditions (implemented)
+
+- Unverifiable Facts are **annotated** with the generic note; no name-similarity rules.
+- **v2 reads the schema itself.** It opens the live database read-only (path from the Query
+  metadata) at every Question start and replays supporting queries after the notice. The write-up
+  must say so. These are **memory-side queries**, counted per Question in the artifact
+  (`questions[].memory_side_queries = {schema, replays}`: the table list plus one `PRAGMA
+  table_info` per table, and each replay) and reported next to exploratory queries, with a second
+  efficiency figure (exploratory + memory-side).
+- A replay **drops a Fact only** when it fails with "no such table / column" or returns other rows.
+  A timeout or any other error is unverifiable: annotated, the reason recorded in
+  `schema_checks[].facts[].verification`.
+- Rows compare as an **unordered multiset**; numbers to 6 significant digits, whitespace
+  collapsed, NULL equals NULL. A supporting query with `LIMIT` and no `ORDER BY`, a displayed
+  result that was truncated (row note or the 50,000-char cap), or one that does not parse
+  cleanly is unverifiable. Cells are cut at the column widths the result's rule line gives, so a
+  `|` inside a value is not a parsing problem.
+- The check records every Fact on the sheet: dropped, annotated, or kept (no affected table).

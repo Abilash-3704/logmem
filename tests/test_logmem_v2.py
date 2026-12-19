@@ -10,7 +10,7 @@ from src.interface import Observation, Query
 from src.tasks.database_exploration.prompts import QUERY_RESULT_TEMPLATE
 from src.tasks.database_exploration.task import DatabaseAction, DatabaseExploration
 
-from logmem import schema
+from logmem import Logmem, Turn, schema
 from logmem_study.background import BackgroundStep
 from logmem_study.clock import ManualClock
 from logmem_study.fake_model import Call, Rule, ScriptedBackend
@@ -142,9 +142,13 @@ def test_notice_drops_facts_on_gone_tables_and_annotates_superseded_ones(tmp_pat
     (check,) = system.memory.schema_checks
     assert check["diff"]["added_columns"] == {"items_g2": ["prc_v2"]}
     assert check["diff"]["removed_tables"] == ["attrs_g3"]
-    assert {f["fact"]: f["outcome"] for f in check["facts"]} == {1: "annotated", 2: "dropped"}
+    assert {f["fact"]: f["outcome"] for f in check["facts"]} == {
+        1: "annotated",
+        2: "dropped",
+        3: "kept",
+    }
     # the supporting query of Fact 1 really was re-run and still returns the same rows
-    assert {f["fact"]: f["queries_replayed"] for f in check["facts"]}[1] == 1
+    assert {f["fact"]: f.get("queries_replayed") for f in check["facts"]}[1] == 1
 
 
 def test_without_a_notice_v2_is_exactly_logmem(tmp_path):
@@ -187,6 +191,53 @@ def test_a_supporting_query_that_now_returns_other_rows_drops_the_fact(tmp_path)
     assert "different rows" in reasons[3] and 1 in facts_of(system)
 
 
+def show(db: Path, sql: str) -> str:
+    """The environment's own feedback text for `sql` on `db`."""
+    conn = sqlite3.connect(db)
+    cursor = conn.execute(sql)
+    columns = [d[0] for d in cursor.description]
+    table = DatabaseExploration.__new__(DatabaseExploration)._format_results(
+        columns, cursor.fetchall()
+    )
+    conn.close()
+    return QUERY_RESULT_TEMPLATE.format(queries_used=1, budget=15, remaining=14, result_text=table)
+
+
+def core_with_fact(sql, db, *, tables=("items_g2",), columns=("ref_id",), feedback=None):
+    """A bare logmem core holding one Fact, supported by `sql` as run on `db` (Session 1)."""
+    core = Logmem()
+    turns = [
+        Turn("user", "Question 1/40 x", "t"),
+        Turn("assistant", f"QUERY: {sql}", "t"),
+        Turn("user", feedback or show(db, sql), "t"),
+    ]
+    sid = core.add_session(1, turns, "t", "t")
+    claim = "a fact about " + tables[0]
+    proposal = fact(claim, list(tables), list(columns), 2, 3)
+    core.apply_facts(sid, [proposal])
+    assert set(core.facts.sheet.facts) == {1}, core.facts.rejections
+    return core
+
+
+def recheck(core, before: Path, after: Path):
+    change = schema.diff(schema.snapshot(before), schema.snapshot(after))
+    report = core.recheck_schema(change, str(after), 2)
+    (entry,) = report["facts"]
+    return entry
+
+
+def two_dbs(tmp_path, *, mutate=None, add_column_to="items_g2"):
+    before = build_db(tmp_path / "a.db", after=False)
+    after = build_db(tmp_path / "b.db", after=False)
+    conn = sqlite3.connect(after)
+    if mutate:
+        mutate(conn)
+    conn.execute(f"ALTER TABLE {add_column_to} ADD COLUMN extra TEXT")  # the table is affected
+    conn.commit()
+    conn.close()
+    return before, after
+
+
 def test_snapshot_and_diff_see_added_removed_and_retyped(tmp_path):
     a = build_db(tmp_path / "a.db", after=False)
     b = build_db(tmp_path / "b.db", after=True)
@@ -198,17 +249,131 @@ def test_snapshot_and_diff_see_added_removed_and_retyped(tmp_path):
     old, new = {"t": {"c": "text"}}, {"t": {"c": "integer", "d": ""}, "u": {}}
     again = schema.diff(old, new)
     assert again.retyped_columns == {"t": ["c"]} and again.added_tables == ["u"]
+    _, statements = schema.snapshot_counted(a)
+    assert statements == 1 + 3  # the table list plus one PRAGMA per table
 
 
-def test_replay_and_row_comparison_use_the_environments_table_layout(tmp_path):
-    db = build_db(tmp_path / "a.db", after=False)
-    original = "ref_id | prc\n-------+-----\n1      | 10.0\n2      | 12.5"
-    rows = schema.parse_table(original)
-    assert rows == [["1", "10.0"], ["2", "12.5"]]
-    assert schema.same_rows(
-        schema.replay("SELECT ref_id, prc FROM items_g2 ORDER BY ref_id", db), rows
+def test_environment_layout_real_null_long_text_and_a_pipe_inside_a_value(tmp_path):
+    db = tmp_path / "v.db"
+    conn = sqlite3.connect(db)
+    conn.execute("CREATE TABLE items_g2 (ref_id INTEGER, price REAL, note TEXT)")
+    long_text = "word " * 120  # a long cell: the environment shows it whole
+    conn.executemany(
+        "INSERT INTO items_g2 VALUES (?, ?, ?)",
+        [(1, 0.1 + 0.2, "a | b"), (2, None, long_text), (3, 12.5, None), (4, 1e-7, "x\ny")],
     )
-    assert not schema.same_rows(schema.replay("SELECT ref_id, prc FROM items_g2 LIMIT 1", db), rows)
-    assert schema.replay("SELECT nope FROM items_g2", db) is None
-    for text in ("(no results)", "SQL error: no such table: x", "ERROR: boom"):
-        assert schema.parse_table(text) is None
+    conn.commit()
+    conn.close()
+    sql = "SELECT ref_id, price, note FROM items_g2 ORDER BY ref_id"
+    parsed = schema.parse_table(show(db, sql))
+    assert not parsed.problem
+    assert parsed.rows[0] == ["1", "0.30000000000000004", "a | b"]  # the pipe stays in its cell
+    assert parsed.rows[1][1:] == ["NULL", long_text.strip()]
+    assert parsed.rows[3][2] == "x y"  # the environment collapses newlines
+    again = schema.replay(sql, db)
+    assert again.status == "ok" and schema.same_rows(again.rows, parsed.rows)
+
+
+def test_comparison_is_a_multiset_with_number_tolerance_and_collapsed_whitespace():
+    same = schema.same_rows
+    assert same([["1", "x"], ["2", "y"]], [["2", "y"], ["1", "x"]])  # another order
+    assert same([["0.30000000000000004"]], [["0.3"]]) and same([["10"]], [["10.0"]])
+    assert not same([["10.1"]], [["10.2"]])
+    assert same([["a   b "]], [["a b"]]) and same([["NULL"]], [["NULL"]])
+    assert not same([["NULL"]], [["0"]]) and not same([["1"], ["1"]], [["1"]])
+
+
+def test_a_truncated_or_unparseable_original_is_unverifiable():
+    rows = "\n".join(f"{i}" for i in range(50))
+    shown = f"Query result (1/15 queries used, 14 remaining):\n\nn\n-\n{rows}"
+    assert schema.parse_table(shown + "\n... (showing first 50 rows)").problem
+    assert schema.parse_table(shown + "\n[truncated: 9 rows / 40 chars omitted]").problem
+    assert schema.parse_table("(no results)").problem
+    assert schema.parse_table("a  | b\n---+---\n1  | 2 | 3").problem  # does not fit the widths
+
+
+def test_only_a_missing_object_drops_a_fact_on_replay(tmp_path):
+    def drop_old_column(conn):
+        conn.execute("ALTER TABLE items_g2 DROP COLUMN main_cat")
+
+    before, after = two_dbs(tmp_path, mutate=drop_old_column)
+    # The Fact does not list `main_cat`, so only the replay can notice it is gone.
+    core = core_with_fact("SELECT main_cat FROM items_g2 ORDER BY ref_id", before)
+    entry = recheck(core, before, after)
+    assert entry["outcome"] == "dropped" and entry["verification"] == "missing"
+    assert "no such column" in entry["reason"]
+
+
+def test_a_timeout_or_other_error_is_unverifiable_not_a_drop(tmp_path, monkeypatch):
+    before, after = two_dbs(tmp_path)
+    slow = (
+        "SELECT count(*) FROM items_g2, (WITH RECURSIVE c(x) AS "
+        "(SELECT 1 UNION ALL SELECT x + 1 FROM c WHERE x < 300000000) SELECT x FROM c)"
+    )
+    monkeypatch.setattr(schema, "REPLAY_SECONDS", 0.05)
+    # The supporting query is the slow one; its recorded result is a real table.
+    core = core_with_fact(slow, before, columns=(), feedback=show(before, "SELECT 1 AS n"))
+    entry = recheck(core, before, after)
+    assert entry["outcome"] == "annotated" and "replay timeout" in entry["verification"]
+    errored = core_with_fact(
+        "SELECT json_extract('{', '$') FROM items_g2",
+        before,
+        columns=(),
+        feedback=show(before, "SELECT 1 AS n"),
+    )
+    entry = recheck(errored, before, after)
+    assert entry["outcome"] == "annotated" and "replay error" in entry["verification"]
+
+
+def test_same_rows_in_another_order_do_not_drop_but_other_rows_do(tmp_path):
+    before = build_db(tmp_path / "a.db", after=False)
+    conn = sqlite3.connect(before)
+    conn.execute("INSERT INTO notes VALUES (2, 'beta')")
+    conn.commit()
+    conn.close()
+    after = tmp_path / "b.db"
+    conn = sqlite3.connect(after)
+    conn.execute("CREATE TABLE items_g2 (ref_id INTEGER, prc REAL, main_cat TEXT)")
+    conn.execute("CREATE TABLE notes (id INTEGER, txt TEXT)")
+    conn.executemany("INSERT INTO notes VALUES (?, ?)", [(2, "beta"), (1, "alpha")])  # reversed
+    conn.execute("ALTER TABLE notes ADD COLUMN extra TEXT")
+    conn.commit()
+    conn.close()
+    sql = "SELECT txt FROM notes"  # no ORDER BY, no LIMIT: comparable as a multiset
+    kept = recheck(core_with_fact(sql, before, tables=("notes",), columns=("txt",)), before, after)
+    assert kept["outcome"] == "annotated" and "unchanged" in kept["verification"]
+    conn = sqlite3.connect(after)
+    conn.execute("UPDATE notes SET txt = 'gamma' WHERE id = 2")
+    conn.commit()
+    conn.close()
+    core = core_with_fact(sql, before, tables=("notes",), columns=("txt",))
+    assert recheck(core, before, after)["outcome"] == "dropped"
+
+
+def test_limit_without_order_by_is_unverifiable(tmp_path):
+    before = build_db(tmp_path / "a.db", after=False)
+    after = tmp_path / "b.db"
+    conn = sqlite3.connect(after)
+    conn.execute("CREATE TABLE items_g2 (ref_id INTEGER, prc REAL, main_cat TEXT, extra TEXT)")
+    conn.execute("INSERT INTO items_g2 VALUES (99, 1.0, 'other', NULL)")  # other rows entirely
+    conn.commit()
+    conn.close()
+    core = core_with_fact("SELECT ref_id FROM items_g2 LIMIT 1", before)
+    entry = recheck(core, before, after)
+    assert entry["outcome"] == "annotated" and "LIMIT without ORDER BY" in entry["verification"]
+    assert schema.limit_without_order("select a from t limit 3")
+    assert not schema.limit_without_order("select a from t order by a limit 3")
+
+
+def test_memory_side_queries_are_counted_per_question_in_the_artifact(tmp_path):
+    before = build_db(tmp_path / "a.db", after=False)
+    after = build_db(tmp_path / "b.db", after=True)
+    system, state = make_system(tmp_path, LogmemV2Memory)
+    run_question(system, state, before, 1)
+    run_question(system, state, after, 2, NOTICE)
+    questions = system.get_run_artifacts()["questions"]
+    assert questions[0]["memory_side_queries"] == {"schema": 4, "replays": 0}  # list + 3 PRAGMAs
+    second = questions[1]["memory_side_queries"]
+    assert (
+        second["schema"] == 3 and second["replays"] >= 1
+    )  # items_g2, notes (+ list) read; replays
