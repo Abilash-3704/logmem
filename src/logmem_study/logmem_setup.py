@@ -223,6 +223,12 @@ class LogmemV2Memory(LogmemMemory):
         return self.core.schema_checks
 
     def on_question_start(self, query: Any, question_number: int) -> None:
+        """Take a schema snapshot at the first Question, and one right after each schema-change
+        notice (diffed against the previous snapshot). Not at every Question. Every read is
+        counted as a memory-side query for that Question."""
+        notice = bool(SCHEMA_CHANGE_NOTICE.search(query.prompt))
+        if self._schema is not None and not notice:
+            return
         path = (getattr(query, "metadata", None) or {}).get("db_path")
         if not path or not os.path.exists(path):
             return
@@ -233,7 +239,7 @@ class LogmemV2Memory(LogmemMemory):
         counts = self.memory_side_queries.setdefault(question_number, {"schema": 0, "replays": 0})
         counts["schema"] += statements
         before, self._schema = self._schema, now
-        if before is None or not SCHEMA_CHANGE_NOTICE.search(query.prompt):
+        if before is None or not notice:
             return
         change = schema.diff(before, now)
         if change.empty:

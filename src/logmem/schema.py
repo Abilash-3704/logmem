@@ -135,6 +135,18 @@ def clean(value: object) -> str:
     return re.sub(r"[\r\n\t]+", " ", text)
 
 
+_INTROSPECTION = re.compile(
+    r"\bsqlite_(master|schema|temp_master)\b|\bpragma\b|\bpragma_\w+|^\s*\.(schema|tables)\b",
+    re.IGNORECASE,
+)
+
+
+def is_introspection(sql: str) -> bool:
+    """A query about the schema itself (sqlite_master, PRAGMA, .schema, .tables). Its result
+    changes whenever the schema does, so it says nothing about whether a Fact still holds."""
+    return bool(_INTROSPECTION.search(sql))
+
+
 def limit_without_order(sql: str) -> bool:
     """A LIMIT with no ORDER BY picks rows in no fixed order: its result cannot be compared."""
     has_limit = re.search(r"\blimit\b", sql, re.IGNORECASE)

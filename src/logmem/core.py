@@ -252,9 +252,15 @@ class Logmem:
             for t in self.log.turns_of(source.session_id)
             if source.first_turn <= t[0] <= source.last_turn
         ]
+        own = {c.rsplit(".", 1)[-1].lower() for c in fact.columns}
         replayed, verified, unverifiable = 0, 0, []
         for sql, result in queries_of(turns):
-            if not result or not (words_in(sql) & named):
+            # Only a query on an affected table that uses one of the Fact's own columns supports
+            # it; a query about the schema itself changes with the schema and proves nothing.
+            if not result or schema.is_introspection(sql):
+                continue
+            used = words_in(sql)
+            if not (used & named and used & own):
                 continue
             parsed = schema.parse_table(result)
             if parsed.rows is None or parsed.problem:
@@ -288,7 +294,7 @@ class Logmem:
         elif unverifiable:
             verification = "unverifiable: " + "; ".join(sorted(set(unverifiable)))
         else:
-            verification = "no supporting query on an affected table"
+            verification = "no supporting query using its columns on an affected table"
         return "annotated", _change_note(change, named), verification, replayed
 
     def suspect_facts(self) -> list[Fact]:

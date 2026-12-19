@@ -312,13 +312,13 @@ def test_a_timeout_or_other_error_is_unverifiable_not_a_drop(tmp_path, monkeypat
     )
     monkeypatch.setattr(schema, "REPLAY_SECONDS", 0.05)
     # The supporting query is the slow one; its recorded result is a real table.
-    core = core_with_fact(slow, before, columns=(), feedback=show(before, "SELECT 1 AS n"))
+    core = core_with_fact(slow, before, columns=("x",), feedback=show(before, "SELECT 1 AS n"))
     entry = recheck(core, before, after)
     assert entry["outcome"] == "annotated" and "replay timeout" in entry["verification"]
     errored = core_with_fact(
-        "SELECT json_extract('{', '$') FROM items_g2",
+        "SELECT ref_id, json_extract('{', '$') FROM items_g2",
         before,
-        columns=(),
+        columns=("ref_id",),
         feedback=show(before, "SELECT 1 AS n"),
     )
     entry = recheck(errored, before, after)
@@ -377,3 +377,85 @@ def test_memory_side_queries_are_counted_per_question_in_the_artifact(tmp_path):
     assert (
         second["schema"] == 3 and second["replays"] >= 1
     )  # items_g2, notes (+ list) read; replays
+
+
+def core_with_session(queries, db, *, tables, columns, first=2, last=None):
+    """A bare core whose one Session ran `queries` (SQL, run on `db`); one Fact over turns."""
+    core = Logmem()
+    turns = [Turn("user", "Question 1/40 x", "t")]
+    for sql in queries:
+        turns += [Turn("assistant", f"QUERY: {sql}", "t"), Turn("user", show(db, sql), "t")]
+    sid = core.add_session(1, turns, "t", "t")
+    proposal = fact("a fact", list(tables), list(columns), first, last or len(turns))
+    core.apply_facts(sid, [proposal])
+    assert set(core.facts.sheet.facts) == {1}, core.facts.rejections
+    return core
+
+
+def test_introspection_queries_are_not_replayed(tmp_path):
+    before, after = two_dbs(tmp_path)
+    sql = "SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name = 'items_g2'"
+    core = core_with_session([sql], before, tables=["items_g2"], columns=["name"])
+    entry = recheck(
+        core, before, after
+    )  # the DDL text differs after the change: that proves nothing
+    assert entry["outcome"] == "annotated" and entry["queries_replayed"] == 0
+    for text in (sql, "PRAGMA table_info(items_g2)", ".schema items_g2", ".tables",
+                 "SELECT * FROM pragma_table_info('items_g2')"):  # fmt: skip
+        assert schema.is_introspection(text)
+    assert not schema.is_introspection("SELECT name FROM items_g2")
+
+
+def test_a_query_that_uses_none_of_the_facts_columns_is_not_replayed(tmp_path):
+    """The F10 case: the Fact names ref_id; a query in its turns groups by main_cat, whose rows
+    changed. Only the query that uses ref_id counts."""
+    before, after = two_dbs(tmp_path)
+    conn = sqlite3.connect(after)
+    conn.execute("UPDATE items_g2 SET main_cat = 'books'")  # the main_cat grouping now differs
+    conn.commit()
+    conn.close()
+    other = "SELECT main_cat, COUNT(*) FROM items_g2 GROUP BY main_cat"
+    own = "SELECT ref_id FROM items_g2 ORDER BY ref_id"
+    core = core_with_session([other, own], before, tables=["items_g2"], columns=["ref_id"])
+    entry = recheck(core, before, after)
+    assert entry["outcome"] == "annotated" and entry["queries_replayed"] == 1
+    assert "unchanged" in entry["verification"]
+
+
+def test_the_facts_own_column_now_null_is_still_dropped(tmp_path):
+    """The F11 case: fdbk_g3.ts is NULL after the change; the replay of its query shows it."""
+
+    def make(path, nulled):
+        conn = sqlite3.connect(path)
+        conn.execute("CREATE TABLE fdbk_g3 (ref_id INTEGER, ts TEXT)")
+        ts = None if nulled else "2020-01-01"
+        conn.executemany("INSERT INTO fdbk_g3 VALUES (?, ?)", [(1, ts), (2, ts)])
+        if nulled:
+            conn.execute("ALTER TABLE fdbk_g3 ADD COLUMN review_year INTEGER")
+        conn.commit()
+        conn.close()
+        return path
+
+    before, after = make(tmp_path / "a.db", False), make(tmp_path / "b.db", True)
+    sql = "SELECT ts, COUNT(*) n FROM fdbk_g3 GROUP BY ts ORDER BY ts"
+    core = core_with_session([sql], before, tables=["fdbk_g3"], columns=["ts"])
+    entry = recheck(core, before, after)
+    assert entry["outcome"] == "dropped" and entry["verification"] == "changed"
+
+
+def test_snapshots_are_taken_only_at_the_start_and_after_a_notice(tmp_path):
+    before = build_db(tmp_path / "a.db", after=False)
+    after = build_db(tmp_path / "b.db", after=True)
+    system, state = make_system(tmp_path, LogmemV2Memory)
+    run_question(system, state, before, 1)
+    run_question(system, state, before, 2)  # no notice: no snapshot
+    run_question(system, state, after, 3, NOTICE)  # the notice: snapshot, diff against Question 1
+    run_question(system, state, after, 4)
+    side = system.memory.memory_side_queries
+    assert sorted(side) == [1, 3]
+    assert side[1]["schema"] == 4 and side[1]["replays"] == 0  # table list + 3 PRAGMAs
+    assert side[3]["schema"] == 3 and side[3]["replays"] >= 1  # list + 2 PRAGMAs, then replays
+    questions = system.get_run_artifacts()["questions"]
+    assert [("memory_side_queries" in q) for q in questions] == [True, False, True, False]
+    (check,) = system.memory.schema_checks
+    assert check["question"] == 3 and check["diff"]["removed_tables"] == ["attrs_g3"]

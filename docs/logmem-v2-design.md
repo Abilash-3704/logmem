@@ -113,3 +113,19 @@ result layout and feedback template)
   cleanly is unverifiable. Cells are cut at the column widths the result's rule line gives, so a
   `|` inside a value is not a parsing problem.
 - The check records every Fact on the sheet: dropped, annotated, or kept (no affected table).
+
+## Changes after the first smoke run
+
+The first smoke run (one Luna run, seed 0) dropped two Facts wrongly on replay: one because a
+`sqlite_master` query in its turns returned the changed DDL, one because a query on a column the
+Fact does not name returned other rows. It also made the key catch: `fdbk_g3.ts` became NULL for
+85,990 rows (no error, the table still exists) and the replay dropped the Fact. Changes:
+
+- Schema-introspection queries (`sqlite_master`, `PRAGMA`, `.schema`, `.tables`) are never
+  replayed.
+- A supporting query is replayed only if it uses an affected table **and** at least one of the
+  Fact's own columns.
+- "Replay returns other rows" still drops.
+- One schema snapshot at the first Question and one right after each schema-change notice (not
+  at every Question). All reads, and every replay, are still counted per Question as
+  memory-side queries.
