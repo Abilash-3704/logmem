@@ -12,8 +12,9 @@ contradicts a Fact. Two things follow, both seen in `results/cl-bench-luna/`:
 - `items_g2.prc` / `prc_usd` do not error: they keep working and keep returning the old
   prices, while the right column is the new `prc_v2`. Nothing fails, so nothing is suspect. In the
   5 Luna runs of logmem, a Fact naming `items_g2.prc` or `prc_usd` was on the sheet at the start
-  of 20 of 20 post-change Questions in every run; no setup answered the five Questions a stale
-  price gets wrong better than 6/25 (except icl, 17/25).
+  of 20 of 20 post-change Questions in every run. (Grades barely show this: the evaluator accepts a
+  float within max(tolerance, 1%), so a stale price still passes on Questions 101, 105, 114 and 118;
+  only Question 103, an exact integer, fails with it. See `docs/memory-anchors-old-columns.md`.)
 
 ## What v2 adds (and nothing else)
 
@@ -63,7 +64,7 @@ optional hook in `MemoryAgentSystem._begin_step` and `Fact.note` (empty by defau
 
 1. **Annotate (recommended) or drop the unverifiable Facts?** Dropping every Fact on an affected
    table makes v2 no better informed than no-memory on `items_g2` (no-memory: 16.8 stale queries
-   a run, 0/25 on the five questions). Annotating keeps true knowledge (join keys) and adds the
+   a run). Annotating keeps true knowledge (join keys) and adds the
    one thing the agent lacks, the new column's name. If you prefer drop, it is a one-line change
    in `Logmem._check_fact`.
 2. **Memory reads the live database path from the Query metadata** (read-only, once per
@@ -92,8 +93,8 @@ result layout and feedback template)
 1. One Luna smoke run, CL-bench, seed 0 (about $0.07): check the diff, every outcome and
    reason, that no valid Fact was dropped (as for #9), and the note text. Report before more.
 2. 5 seeds on Luna (about $0.35): report with the staleness metrics (queries relative to
-   no-memory, Questions with a Fact on the sheet, now also Facts carrying a note), and accuracy
-   on 101, 103, 105, 114, 118, next to fact-sheet and logmem.
+   no-memory, Questions with a Fact on the sheet, now also Facts carrying a note), `prc_v2` usage,
+   and accuracy on Question 103 (the only one a stale price fails), next to fact-sheet and logmem.
 
 ## Approved decisions and conditions (implemented)
 
@@ -129,3 +130,10 @@ Fact does not name returned other rows. It also made the key catch: `fdbk_g3.ts`
 - One schema snapshot at the first Question and one right after each schema-change notice (not
   at every Question). All reads, and every replay, are still counted per Question as
   memory-side queries.
+
+## Result (5 Luna seeds)
+
+The drops were all valid and the note did what it was built for (agents look at `prc_v2` again),
+but answers did not improve; see `docs/memory-anchors-old-columns.md`. Note: an earlier version of
+this plan called Questions 101, 103, 105, 114 and 118 "stale-sensitive". Under the evaluator's
+tolerance only 103 is.

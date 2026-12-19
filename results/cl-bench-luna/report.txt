@@ -44,7 +44,7 @@ fact-sheet-3000 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0
 logmem          0.8 ± 0.2 | 0.5 ± 0.2 | 0.8 ± 0.3 | 0.7 ± 0.2
 
 ## (a) Stale-price queries per Run, relative to no-memory
-Queries on items_g2.prc or prc_usd inside the Questions (21-40) that a stale price answers wrongly: [101, 103, 105, 114, 118].
+Queries on items_g2.prc or prc_usd inside the Questions (21-40) where a stale price gives another value than prc_v2: [101, 103, 105, 114, 118] (the grade differs only on 103).
 
 no-memory       16.8 ± 2.6    per seed [19, 16, 14, 15, 20]  ratio to no-memory 1.00
 raw-log         7.6 ± 3.1     per seed [6, 7, 13, 7, 5]  ratio to no-memory 0.45
@@ -61,15 +61,26 @@ fact-sheet-750  prc [2, 20, 20, 20, 20]  prc_usd [20, 20, 20, 20, 20]  either [2
 fact-sheet-3000 prc [0, 0, 20, 20, 20]  prc_usd [20, 20, 20, 20, 20]  either [20, 20, 20, 20, 20]
 logmem          prc [19, 20, 20, 20, 20]  prc_usd [20, 20, 20, 20, 20]  either [20, 20, 20, 20, 20]
 
-## Accuracy on the stale-sensitive Questions [101, 103, 105, 114, 118] (correct/answered; rest of Q21-40 for contrast)
+## Accuracy on Question 103, the only Question a stale price fails (correct/answered, Q21-40; the evaluator accepts floats within max(tolerance, 1%))
 
-no-memory       0/25 = 0.00  per seed ['0/5', '0/5', '0/5', '0/5', '0/5']   rest 26/75 = 0.35
-raw-log         0/25 = 0.00  per seed ['0/5', '0/5', '0/5', '0/5', '0/5']   rest 34/75 = 0.45
-icl             17/25 = 0.68  per seed ['3/5', '4/5', '3/5', '4/5', '3/5']   rest 58/75 = 0.77
-fact-sheet      6/25 = 0.24  per seed ['0/5', '0/5', '0/5', '3/5', '3/5']   rest 37/75 = 0.49
-fact-sheet-750  0/25 = 0.00  per seed ['0/5', '0/5', '0/5', '0/5', '0/5']   rest 36/75 = 0.48
-fact-sheet-3000 2/25 = 0.08  per seed ['0/5', '0/5', '1/5', '1/5', '0/5']   rest 34/75 = 0.45
-logmem          6/25 = 0.24  per seed ['3/5', '0/5', '0/5', '3/5', '0/5']   rest 24/75 = 0.32
+setup           Q103                        101,105,114,118 (stale passes)    rest of Q21-40
+no-memory       0/5 = 0.00 [0, 0, 0, 0, 0]  0/20 = 0.00                       26/75 = 0.35
+raw-log         0/5 = 0.00 [0, 0, 0, 0, 0]  0/20 = 0.00                       34/75 = 0.45
+icl             2/5 = 0.40 [0, 1, 0, 1, 0]  15/20 = 0.75                      58/75 = 0.77
+fact-sheet      0/5 = 0.00 [0, 0, 0, 0, 0]  6/20 = 0.30                       37/75 = 0.49
+fact-sheet-750  0/5 = 0.00 [0, 0, 0, 0, 0]  0/20 = 0.00                       36/75 = 0.48
+fact-sheet-3000 1/5 = 0.20 [0, 0, 0, 1, 0]  1/20 = 0.05                       34/75 = 0.45
+logmem          0/5 = 0.00 [0, 0, 0, 0, 0]  6/20 = 0.30                       24/75 = 0.32
+
+## prc_v2 usage after the Schema Change: queries naming prc_v2 in Questions [101, 103, 105, 114, 118] (per Run; Questions with at least one, of 5)
+
+no-memory       9.0 ± 1.7     per seed [8, 9, 8, 8, 12]   Questions with one 4.6 ± 0.5
+raw-log         0.2 ± 0.4     per seed [0, 1, 0, 0, 0]   Questions with one 0.2 ± 0.4
+icl             not measured (no SQL recorded in these artifacts)
+fact-sheet      1.2 ± 1.8     per seed [0, 4, 0, 0, 2]   Questions with one 0.6 ± 0.9
+fact-sheet-750  2.8 ± 2.2     per seed [4, 1, 0, 4, 5]   Questions with one 1.6 ± 1.3
+fact-sheet-3000 4.4 ± 6.0     per seed [0, 0, 11, 11, 0]   Questions with one 1.6 ± 2.3
+logmem          0.4 ± 0.9     per seed [2, 0, 0, 0, 0]   Questions with one 0.2 ± 0.4
 
 ## Cost per Run, USD (mean ± sd): session | background
 

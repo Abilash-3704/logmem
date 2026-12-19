@@ -23,10 +23,31 @@ from logmem_study.scoregap import QuestionInfo
 STALE_TABLE, STALE_COLUMN = "items_g2", "prc"
 _PRC = re.compile(r"\bprc\b", re.IGNORECASE)
 _PRC_USD = re.compile(r"\bprc_usd\b", re.IGNORECASE)
-# Checked on products_drifted.db ($0): re-running the gold SQL on the stale column gives the
-# same answer for these two post-change Questions, so using `prc` there is not wrong. For the
-# other five (101, 103, 105, 114, 118) the stale `prc` and `prc_usd` both give a wrong answer.
+# Checked on products_drifted.db ($0): re-running the gold SQL on the stale column gives the same
+# value for these two post-change Questions, so a stale price cannot change their answer. For the
+# other five (101, 103, 105, 114, 118) the stale `prc` and `prc_usd` give a different value.
 PRC_INDISTINGUISHABLE = {102, 104}
+# But a different value is not a wrong answer: the evaluator accepts a float within
+# max(tolerance, 1% of the expected value) and an integer exactly. The stale value (gold SQL on
+# the stale column) against the expected answer and that rule:
+#   101: 100.85 vs 101.8, allowed 1.018  -> a stale price still passes
+#   105: 24.0   vs 24.5,  allowed 0.5    -> passes
+#   114: 21.99  vs 22.09, allowed 0.5    -> passes
+#   118: 116.71 vs 117.69, allowed 1.177 -> passes
+#   103: 1035   vs 1049 (integer, exact) -> fails
+# So only Question 103 is sensitive to a stale price in its grade.
+STALE_ON_STALE_COLUMN = {101: 100.85, 103: 1035, 105: 24.0, 114: 21.99, 118: 116.71}
+STALE_FAILS_GRADING = {103}
+
+
+def passes_with_stale(question: dict) -> bool:
+    """Would the gold answer computed on the stale price column be graded correct? (The
+    evaluator's rule for float and integer answers: `DatabaseExploration._evaluate_answer`.)"""
+    stale = STALE_ON_STALE_COLUMN[question["question_id"]]
+    expected = float(question["answer"])
+    if question.get("answer_type") == "integer":
+        return stale == expected
+    return abs(stale - expected) <= max(question.get("tolerance", 0), abs(expected) * 0.01)
 
 
 def v2_question_ids(post_drift_file: Path) -> set[int]:
@@ -63,7 +84,7 @@ class Staleness:
     setup: str
     seed: int
     v2_questions: int  # Questions 21-40 that need prc_v2
-    discriminating: int  # of those, the ones a stale price column answers wrongly
+    discriminating: int  # of those, the ones where a stale price column gives another value
     stale_queries: int | None  # their queries using items_g2.prc (None: no SQL recorded)
     stale_query_questions: int | None  # of those Questions, how many had at least one
     stale_usd_queries: int | None  # their queries using items_g2.prc_usd
@@ -115,11 +136,11 @@ def format_staleness(rows: list[Staleness]) -> str:
 
     lines = [
         "Silent staleness after the Schema Change (items_g2.prc -> prc_v2), Questions 21-40.",
-        "Per Run: v2 Qs = Questions needing prc_v2; wrong-able = those where a stale price column",
-        "gives a wrong answer (102 and 104 do not). queries = agent queries on items_g2.prc (usd:",
-        "prc_usd, equally stale) in the wrong-able Questions;",
+        "Per Run: v2 Qs = Questions needing prc_v2; differs = those where a stale price column",
+        "gives another value (102 and 104 do not; only 103 also fails its grade). queries = agent",
+        "queries on items_g2.prc (usd: prc_usd, equally stale) in the Questions where it differs;",
         "fact exposures = sum over Questions of Facts naming items_g2.prc on the sheet at start.",
-        f"{'setup':<16}{'seed':>5}{'v2 Qs':>7}{'wrong-able':>11}{'queries':>9}{'usd':>5}"
+        f"{'setup':<16}{'seed':>5}{'v2 Qs':>7}{'differs':>11}{'queries':>9}{'usd':>5}"
         f"{'Qs w/ query':>13}"
         f"{'fact exposures':>16}{'Qs w/ fact':>12}{'final facts':>13}",
     ]

@@ -2,17 +2,20 @@
 
 One command (`logmem-analyze --report --artifacts runs/study`) prints every table of the study
 report: accuracy and score, exploratory queries, first-step time and memory calls before the
-first action by block of Questions, silent staleness, the stale-sensitive Questions and which
+first action by block of Questions, silent staleness, Question 103 (the only one a stale price
+fails), prc_v2 usage and which
 differences exceed the run-to-run spread. All sds are sample sds over the Runs (seeds) of a setup.
 """
 
 import itertools
+import re
 import statistics as st
 from pathlib import Path
 
 from logmem_study.scoregap import QuestionInfo, load_question_infos, question_order
 from logmem_study.staleness import (
     PRC_INDISTINGUISHABLE,
+    STALE_FAILS_GRADING,
     names_column,
     uses_stale_price,
     uses_stale_usd_price,
@@ -160,8 +163,8 @@ def _staleness(
 ) -> list[str]:
     lines = [
         "## (a) Stale-price queries per Run, relative to no-memory",
-        "Queries on items_g2.prc or prc_usd inside the Questions (21-40) that a stale price "
-        f"answers wrongly: {sorted(sensitive)}.",
+        "Queries on items_g2.prc or prc_usd inside the Questions (21-40) where a stale price gives "
+        f"another value than prc_v2: {sorted(sensitive)} (the grade differs only on 103).",
         "",
     ]
     counts = _stale_counts(groups, orders, sensitive)
@@ -197,29 +200,62 @@ def _staleness(
     return lines
 
 
-def _sensitive_accuracy(groups: dict, orders: dict, sensitive: set[int]) -> list[str]:
+def _grading_accuracy(groups: dict, orders: dict, differing: set[int]) -> list[str]:
+    """Question 103 alone (the only one whose grade a stale price changes), against the other
+    Questions where a stale price still passes, and the rest of Q21-40."""
     lines = [
-        "## Accuracy on the stale-sensitive Questions "
-        f"{sorted(sensitive)} (correct/answered; rest of Q21-40 for contrast)",
+        "## Accuracy on Question 103, the only Question a stale price fails "
+        "(correct/answered, Q21-40; the evaluator accepts floats within max(tolerance, 1%))",
         "",
+        f"{'setup':<16}{'Q103':<28}{'101,105,114,118 (stale passes)':<34}rest of Q21-40",
     ]
+    other = differing - STALE_FAILS_GRADING
     for name, runs in groups.items():
-        hit = total = rest_hit = rest_total = 0
+        counts = {"g": [0, 0], "o": [0, 0], "r": [0, 0]}
         per = []
         for r in runs:
-            order, k, m = orders[r["seed"]], 0, 0
+            order = orders[r["seed"]]
             for q in r["questions"]:
                 if q["number"] < 21:
                     continue
-                if _ids(order, q) in sensitive:
-                    m, k = m + 1, k + bool(q["correct"])
-                else:
-                    rest_total, rest_hit = rest_total + 1, rest_hit + bool(q["correct"])
-            per.append(f"{k}/{m}")
-            hit, total = hit + k, total + m
+                qid = _ids(order, q)
+                key = "g" if qid in STALE_FAILS_GRADING else "o" if qid in other else "r"
+                counts[key][0] += bool(q["correct"])
+                counts[key][1] += 1
+                if key == "g":
+                    per.append(int(bool(q["correct"])))
+        fmt = lambda c: f"{c[0]}/{c[1]} = {c[0] / c[1]:.2f}"  # noqa: E731
+        first = f"{fmt(counts['g'])} {per}"
+        lines.append(f"{name:<16}{first:<28}{fmt(counts['o']):<34}{fmt(counts['r'])}")
+    return lines
+
+
+def _prc_v2_usage(groups: dict, orders: dict, differing: set[int]) -> list[str]:
+    """Do agents look at the new column? Queries naming prc_v2 in the Questions where it matters
+    (the five where a stale price gives another value)."""
+    lines = [
+        "## prc_v2 usage after the Schema Change: queries naming prc_v2 in Questions "
+        f"{sorted(differing)} (per Run; Questions with at least one, of {len(differing)})",
+        "",
+    ]
+    pattern = re.compile(r"\bprc_v2\b", re.IGNORECASE)
+    for name, runs in groups.items():
+        if not all(_has_sql(r) for r in runs):
+            lines.append(f"{name:<16}not measured (no SQL recorded in these artifacts)")
+            continue
+        queries, questions = [], []
+        for r in runs:
+            order = orders[r["seed"]]
+            n = k = 0
+            for q in r["questions"]:
+                if q["number"] >= 21 and _ids(order, q) in differing:
+                    used = sum(bool(pattern.search(s.get("sql") or "")) for s in q["steps"])
+                    n, k = n + used, k + bool(used)
+            queries.append(n)
+            questions.append(k)
         lines.append(
-            f"{name:<16}{hit}/{total} = {hit / total:.2f}  per seed {per}   "
-            f"rest {rest_hit}/{rest_total} = {rest_hit / rest_total:.2f}"
+            f"{name:<16}{_pm(queries, 1):<14}per seed {queries}   "
+            f"Questions with one {_pm(questions, 1)}"
         )
     return lines
 
@@ -368,7 +404,8 @@ def format_report(artifacts: list[dict], questions_dir: Path) -> str:
         _blocks(groups, "First-step time, seconds", lambda q: q["first_step_seconds"]),
         _blocks(groups, "Memory calls before the first action", _first_step_memory_calls),
         _staleness(groups, orders, sensitive),
-        _sensitive_accuracy(groups, orders, sensitive),
+        _grading_accuracy(groups, orders, sensitive),
+        _prc_v2_usage(groups, orders, sensitive),
         _costs(groups),
         _beyond_spread(groups, series),
     ]

@@ -60,7 +60,8 @@ def test_report_has_every_table_and_marks_unrecorded_sql(tmp_path):
         "Memory calls before the first action",
         "(a) Stale-price queries",
         "(b) Questions",
-        "stale-sensitive Questions",
+        "Question 103, the only Question a stale price fails",
+        "prc_v2 usage after the Schema Change",
         "Cost per Run",
         "Differences larger than",
     ):

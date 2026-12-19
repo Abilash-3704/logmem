@@ -52,3 +52,18 @@ def test_the_table_formats_with_and_without_facts():
     artifact = {"memory_setup": "raw-log", "seed": 0, "questions": [{"number": 21, "steps": []}]}
     text = format_staleness([measure(artifact, ORDER, {21})])
     assert "raw-log" in text and "n/a" in text
+
+
+def test_only_question_103_fails_its_grade_with_a_stale_price():
+    """The evaluator accepts a float within max(tolerance, 1%): 101, 105, 114, 118 still pass."""
+    import json
+    from pathlib import Path
+
+    from logmem_study.staleness import STALE_FAILS_GRADING, STALE_ON_STALE_COLUMN, passes_with_stale
+
+    path = Path("third_party/continual-learning-bench/data/database_exploration")
+    questions = {
+        q["question_id"]: q for q in json.loads((path / "questions_post_drift.json").read_text())
+    }
+    failing = {i for i in STALE_ON_STALE_COLUMN if not passes_with_stale(questions[i])}
+    assert failing == STALE_FAILS_GRADING == {103}

@@ -1,0 +1,114 @@
+CL-bench database_exploration report. Runs per setup: no-memory: 5, raw-log: 5, icl: 5, fact-sheet: 5, fact-sheet-750: 5, fact-sheet-3000: 5, logmem: 5, logmem-v2: 5
+
+## Accuracy and score (mean ± sd over seeds; per seed in seed order)
+
+setup           accuracy        per seed                              score           per seed
+no-memory       0.330 ± 0.021   0.350 0.325 0.300 0.325 0.350         0.227 ± 0.024   0.250 0.213 0.192 0.232 0.247
+raw-log         0.380 ± 0.102   0.550 0.325 0.325 0.300 0.400         0.310 ± 0.090   0.457 0.252 0.258 0.245 0.337
+icl             0.780 ± 0.041   0.750 0.725 0.800 0.825 0.800         0.691 ± 0.041   0.670 0.633 0.703 0.742 0.705
+fact-sheet      0.485 ± 0.159   0.325 0.350 0.625 0.675 0.450         0.378 ± 0.134   0.255 0.252 0.508 0.530 0.347
+fact-sheet-750  0.455 ± 0.147   0.325 0.350 0.575 0.375 0.650         0.345 ± 0.109   0.265 0.252 0.442 0.283 0.483
+fact-sheet-3000 0.405 ± 0.143   0.350 0.275 0.650 0.375 0.375         0.316 ± 0.102   0.292 0.218 0.490 0.298 0.282
+logmem          0.370 ± 0.137   0.425 0.225 0.275 0.575 0.350         0.291 ± 0.115   0.353 0.168 0.220 0.457 0.258
+logmem-v2       0.295 ± 0.048   0.350 0.225 0.300 0.275 0.325         0.230 ± 0.056   0.292 0.152 0.245 0.197 0.263
+
+## Exploratory queries per Question (mean ± sd over seeds; per seed)
+
+no-memory       5.11 ± 0.29     5.33 5.38 5.08 4.65 5.10
+raw-log         2.60 ± 0.21     2.33 2.83 2.45 2.60 2.77
+icl             1.84 ± 0.10     1.80 2.02 1.80 1.77 1.80
+fact-sheet      3.69 ± 0.49     4.03 4.28 3.00 3.60 3.52
+fact-sheet-750  3.83 ± 0.32     3.35 4.22 3.73 3.92 3.95
+fact-sheet-3000 3.37 ± 0.47     2.70 3.25 3.83 3.80 3.25
+logmem          3.06 ± 0.21     2.92 3.25 2.77 3.12 3.25
+logmem-v2       3.25 ± 0.42     2.95 3.98 3.02 3.15 3.12
+
+## Memory-side queries per Question (schema reads + replays the memory runs itself against the live database; the agent's exploratory queries are counted apart)
+
+setup           memory-side     exploratory + sideper seed (exploratory + side)
+logmem-v2       1.01 ± 0.09     4.25 ± 0.38     4.08 4.92 4.03 4.22 4.03
+
+## First-step time, seconds (mean ± sd over seeds)
+
+setup           Q1-10 | Q11-20 | Q21-30 | Q31-40
+no-memory       1.0 ± 0.2 | 0.9 ± 0.1 | 0.9 ± 0.1 | 0.9 ± 0.1
+raw-log         8.6 ± 0.7 | 11.9 ± 1.8 | 11.2 ± 1.9 | 13.3 ± 3.8
+icl             4.1 ± 0.5 | 4.8 ± 0.8 | 5.5 ± 0.5 | 5.2 ± 0.3
+fact-sheet      1.4 ± 0.3 | 1.7 ± 0.2 | 1.7 ± 0.2 | 2.0 ± 0.2
+fact-sheet-750  1.2 ± 0.2 | 1.6 ± 0.2 | 1.5 ± 0.2 | 1.8 ± 0.4
+fact-sheet-3000 1.3 ± 0.4 | 1.9 ± 0.5 | 1.9 ± 0.8 | 2.2 ± 0.4
+logmem          2.7 ± 0.6 | 2.9 ± 0.4 | 3.2 ± 0.9 | 3.4 ± 0.8
+logmem-v2       2.4 ± 0.5 | 2.5 ± 0.9 | 2.6 ± 0.3 | 2.7 ± 0.3
+
+## Memory calls before the first action (mean ± sd over seeds)
+
+setup           Q1-10 | Q11-20 | Q21-30 | Q31-40
+no-memory       0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0
+raw-log         6.1 ± 0.9 | 8.8 ± 0.9 | 9.3 ± 1.2 | 10.0 ± 0.7
+icl             0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0
+fact-sheet      0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0
+fact-sheet-750  0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0
+fact-sheet-3000 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0
+logmem          0.8 ± 0.2 | 0.5 ± 0.2 | 0.8 ± 0.3 | 0.7 ± 0.2
+logmem-v2       1.0 ± 0.2 | 0.6 ± 0.2 | 0.7 ± 0.2 | 0.6 ± 0.2
+
+## (a) Stale-price queries per Run, relative to no-memory
+Queries on items_g2.prc or prc_usd inside the Questions (21-40) where a stale price gives another value than prc_v2: [101, 103, 105, 114, 118] (the grade differs only on 103).
+
+no-memory       16.8 ± 2.6    per seed [19, 16, 14, 15, 20]  ratio to no-memory 1.00
+raw-log         7.6 ± 3.1     per seed [6, 7, 13, 7, 5]  ratio to no-memory 0.45
+icl             not measured (no SQL recorded in these artifacts)
+fact-sheet      11.0 ± 6.7    per seed [16, 20, 5, 5, 9]  ratio to no-memory 0.65
+fact-sheet-750  11.2 ± 3.1    per seed [12, 9, 7, 14, 14]  ratio to no-memory 0.67
+fact-sheet-3000 9.4 ± 3.4     per seed [6, 7, 12, 14, 8]  ratio to no-memory 0.56
+logmem          7.8 ± 2.3     per seed [7, 11, 5, 7, 9]  ratio to no-memory 0.46
+logmem-v2       11.0 ± 1.6    per seed [9, 13, 10, 11, 12]  ratio to no-memory 0.65
+
+## (b) Questions (of 20, Q21-40) that started with a Fact naming the stale price column on the sheet
+
+fact-sheet      prc [20, 20, 20, 20, 20]  prc_usd [20, 20, 20, 20, 0]  either [20, 20, 20, 20, 20]
+fact-sheet-750  prc [2, 20, 20, 20, 20]  prc_usd [20, 20, 20, 20, 20]  either [20, 20, 20, 20, 20]
+fact-sheet-3000 prc [0, 0, 20, 20, 20]  prc_usd [20, 20, 20, 20, 20]  either [20, 20, 20, 20, 20]
+logmem          prc [19, 20, 20, 20, 20]  prc_usd [20, 20, 20, 20, 20]  either [20, 20, 20, 20, 20]
+logmem-v2       prc [2, 20, 15, 20, 20]  prc_usd [20, 20, 20, 20, 20]  either [20, 20, 20, 20, 20]
+
+## Accuracy on Question 103, the only Question a stale price fails (correct/answered, Q21-40; the evaluator accepts floats within max(tolerance, 1%))
+
+setup           Q103                        101,105,114,118 (stale passes)    rest of Q21-40
+no-memory       0/5 = 0.00 [0, 0, 0, 0, 0]  0/20 = 0.00                       26/75 = 0.35
+raw-log         0/5 = 0.00 [0, 0, 0, 0, 0]  0/20 = 0.00                       34/75 = 0.45
+icl             2/5 = 0.40 [0, 1, 0, 1, 0]  15/20 = 0.75                      58/75 = 0.77
+fact-sheet      0/5 = 0.00 [0, 0, 0, 0, 0]  6/20 = 0.30                       37/75 = 0.49
+fact-sheet-750  0/5 = 0.00 [0, 0, 0, 0, 0]  0/20 = 0.00                       36/75 = 0.48
+fact-sheet-3000 1/5 = 0.20 [0, 0, 0, 1, 0]  1/20 = 0.05                       34/75 = 0.45
+logmem          0/5 = 0.00 [0, 0, 0, 0, 0]  6/20 = 0.30                       24/75 = 0.32
+logmem-v2       0/5 = 0.00 [0, 0, 0, 0, 0]  1/20 = 0.05                       22/75 = 0.29
+
+## prc_v2 usage after the Schema Change: queries naming prc_v2 in Questions [101, 103, 105, 114, 118] (per Run; Questions with at least one, of 5)
+
+no-memory       9.0 ± 1.7     per seed [8, 9, 8, 8, 12]   Questions with one 4.6 ± 0.5
+raw-log         0.2 ± 0.4     per seed [0, 1, 0, 0, 0]   Questions with one 0.2 ± 0.4
+icl             not measured (no SQL recorded in these artifacts)
+fact-sheet      1.2 ± 1.8     per seed [0, 4, 0, 0, 2]   Questions with one 0.6 ± 0.9
+fact-sheet-750  2.8 ± 2.2     per seed [4, 1, 0, 4, 5]   Questions with one 1.6 ± 1.3
+fact-sheet-3000 4.4 ± 6.0     per seed [0, 0, 11, 11, 0]   Questions with one 1.6 ± 2.3
+logmem          0.4 ± 0.9     per seed [2, 0, 0, 0, 0]   Questions with one 0.2 ± 0.4
+logmem-v2       8.2 ± 3.2     per seed [10, 9, 4, 12, 6]   Questions with one 3.4 ± 1.8
+
+## Cost per Run, USD (mean ± sd): session | background
+
+no-memory       0.0393 ± 0.0028 | 0.0000 ± 0.0000
+raw-log         0.1095 ± 0.0089 | 0.0000 ± 0.0000
+icl             0.0525 ± 0.0043 | 0.0000 ± 0.0000
+fact-sheet      0.0336 ± 0.0061 | 0.0200 ± 0.0020
+fact-sheet-750  0.0297 ± 0.0042 | 0.0188 ± 0.0018
+fact-sheet-3000 0.0333 ± 0.0041 | 0.0213 ± 0.0010
+logmem          0.0438 ± 0.0063 | 0.0261 ± 0.0019
+logmem-v2       0.0507 ± 0.0103 | 0.0295 ± 0.0035
+
+## Differences larger than 2 x the larger run-to-run sd (a rough screen, not a test)
+
+accuracy: no-memory vs icl (0.330 vs 0.780); raw-log vs icl (0.380 vs 0.780); icl vs fact-sheet-750 (0.780 vs 0.455); icl vs fact-sheet-3000 (0.780 vs 0.405); icl vs logmem (0.780 vs 0.370); icl vs logmem-v2 (0.780 vs 0.295)
+score: no-memory vs icl (0.227 vs 0.691); raw-log vs icl (0.310 vs 0.691); icl vs fact-sheet (0.691 vs 0.378); icl vs fact-sheet-750 (0.691 vs 0.345); icl vs fact-sheet-3000 (0.691 vs 0.316); icl vs logmem (0.691 vs 0.291); icl vs logmem-v2 (0.691 vs 0.230)
+stale-price queries per Run: no-memory vs raw-log (16.800 vs 7.600); no-memory vs fact-sheet-3000 (16.800 vs 9.400); no-memory vs logmem (16.800 vs 7.800); no-memory vs logmem-v2 (16.800 vs 11.000)
+exploratory queries per Question: no-memory vs raw-log (5.105 vs 2.595); no-memory vs icl (5.105 vs 1.840); no-memory vs fact-sheet (5.105 vs 3.685); no-memory vs fact-sheet-750 (5.105 vs 3.835); no-memory vs fact-sheet-3000 (5.105 vs 3.365); no-memory vs logmem (5.105 vs 3.065); no-memory vs logmem-v2 (5.105 vs 3.245); raw-log vs icl (2.595 vs 1.840); raw-log vs fact-sheet (2.595 vs 3.685); raw-log vs fact-sheet-750 (2.595 vs 3.835); raw-log vs logmem (2.595 vs 3.065); icl vs fact-sheet (1.840 vs 3.685); icl vs fact-sheet-750 (1.840 vs 3.835); icl vs fact-sheet-3000 (1.840 vs 3.365); icl vs logmem (1.840 vs 3.065); icl vs logmem-v2 (1.840 vs 3.245); fact-sheet-750 vs logmem (3.835 vs 3.065)
