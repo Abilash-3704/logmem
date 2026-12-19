@@ -5,7 +5,7 @@ Status: draft for review. Nothing here has run against a model; the $0 tests pas
 ## Why
 
 In CL-bench `database_exploration` the schema changes before Question 21. Plain logmem finds out
-only when a query errors ("no such table / column", ADR in `docs/adr/`) or a later Session
+only when a query errors ("no such table / column", #9) or a later Session
 contradicts a Fact. Two things follow, both seen in `results/cl-bench-luna/`:
 
 - `attrs_g3` disappears, but Facts naming it stay on the sheet until some query fails.
