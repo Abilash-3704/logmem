@@ -37,10 +37,12 @@ def build(tmp_path, monkeypatch, limit=100.0, alias="luna"):
     return icl.ICLMemorySystem(provider, clock, provider_mode="litellm_chat"), provider
 
 
-def test_icl_is_luna_only(tmp_path, monkeypatch):
-    with pytest.raises(ValueError, match="Luna only"):
-        build(tmp_path, monkeypatch, alias="sol")
-    assert icl.ICLMemorySystem.ALLOWED_MODELS == ("luna",)
+def test_icl_allows_luna_terra_sol_and_rejects_others(tmp_path, monkeypatch):
+    assert icl.ICLMemorySystem.ALLOWED_MODELS == ("luna", "terra", "sol")
+    for alias in ("luna", "terra", "sol"):
+        build(tmp_path, monkeypatch, alias=alias)
+    with pytest.raises(ValueError, match="does not allow model"):
+        build(tmp_path, monkeypatch, alias="nova")
 
 
 def test_icl_run_artifact_has_times_cost_and_loads_in_the_analysis(tmp_path, monkeypatch):

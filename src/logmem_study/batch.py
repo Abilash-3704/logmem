@@ -9,7 +9,7 @@ The same command resumes after an interruption: a Run whose artifact is already 
 skipped, an aborted or missing one is run again. Runs go seed by seed, so every Memory Setup has
 seeds 0..k before any has k+1 and a spend stop leaves a balanced comparison. The same seeds
 are used for every Memory Setup (and therefore the same Question order). Setups that restrict
-their models (ICL: Luna only) are left out of the other models' grids.
+their models (a model list on the setup) are left out of the other models' grids.
 """
 
 import argparse

@@ -97,7 +97,7 @@ Run from the repo root. Put `OPENAI_API_KEY=...` in `.env` (gitignored; `.env.ex
    uv run logmem-batch --setups no-memory raw-log icl fact-sheet logmem --models luna --seeds 0 1 2 3 4 --limit <cap> --ledger .cache/study-ledger.json --out runs/study --dry-run
    ```
    Drop `--dry-run` to run. It resumes without re-running finished Runs. Include the Fact Sheet size check (750 / 1,500 / 3,000 tokens) and BIRD on Luna for `european_football_2` and `formula_1`. Compare the Raw Log Luna score with the published Luna `tardigrade_sessions` runs for the validation (#6) using `logmem-analyze --score-gap`.
-6. **Sol phase, only after the Luna phase works:** Sol 3 Runs per Memory Setup (seeds 0-2), without the No Memory setup, and without ICL (Luna only). Check cumulative spend and review with the user first.
+6. **Sol phase, only after the Luna phase works:** Sol 3 Runs per Memory Setup (seeds 0-2), without the No Memory setup. ICL now also runs on Terra and Sol. Check cumulative spend and review with the user first.
 7. **Regenerate results:**
    ```
    uv run logmem-analyze --artifacts runs/study --results

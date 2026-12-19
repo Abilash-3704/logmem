@@ -35,8 +35,7 @@ Upstream CL-bench is the submodule `third_party/continual-learning-bench`, pinne
 `logmem-batch` runs Memory Setups x models x seeds, seed by seed so every setup gets the same seeds. Setups are
 discovered by name: the upstream-registered system `logmem_<name with - as _>` is the setup `<name>`. A finished
 (`complete`) artifact is skipped on rerun; aborted or missing ones are redone. It checks the ledger before every Run and
-stops cleanly (exit 2) when the guard trips. `icl` (the upstream ICL system) runs on Luna only and is left out of
-other models' grids. `--results` prints one row per Benchmark, Memory Setup and model (mean ± sd across complete
+stops cleanly (exit 2) when the guard trips. `icl` (the upstream ICL system) runs on Luna, Terra and Sol. `--results` prints one row per Benchmark, Memory Setup and model (mean ± sd across complete
 Runs; Stale Fact errors are wrong answers in Q21-40 given without any Exploratory Query).
 
 ## BIRD Exploration Mode (ticket 11)

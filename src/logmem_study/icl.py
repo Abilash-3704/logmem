@@ -1,4 +1,4 @@
-"""The upstream ICL system, wired in as a Memory Setup named `icl` (Luna only).
+"""The upstream ICL system, wired in as a Memory Setup named `icl` (any model alias).
 
 ICL has no memory tools and no Raw Log: the whole interaction history sits in the context window
 and the oldest turns are dropped when it fills. This subclass runs the upstream `ICLSystem`
@@ -28,7 +28,7 @@ from logmem_study.systems import (
     cap_result,
 )
 
-ICL_MODELS = ("luna",)
+ICL_MODELS = ("luna", "terra", "sol")
 
 
 @dataclass
@@ -45,7 +45,7 @@ class ICLMemorySystem(ICLSystem):
 
     def __init__(self, provider: Provider, clock: Clock, provider_mode: str = "auto") -> None:
         if provider.model.alias not in ICL_MODELS:
-            raise ValueError(f"the icl Memory Setup is Luna only, not '{provider.model.alias}'")
+            raise ValueError(f"the icl Memory Setup does not allow model '{provider.model.alias}'")
         super().__init__(model=provider.model.model_id, name="icl", provider_mode=provider_mode)
         self.provider = provider
         self.clock = clock
