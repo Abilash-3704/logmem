@@ -106,8 +106,9 @@ class Fact:
     status: str = "active"  # active or stale (set by the Background Step; never re-checked)
     times_loaded: int = 0  # usage marker: Sessions that started with this Fact loaded
     times_used: int = 0  # usage marker: loaded Sessions whose queries touched its tables/columns
+    note: str = ""  # set by logmem v2 when the schema changed under it; shown, never counted
 
-    def render(self, show_stale: bool = True) -> str:
+    def render(self, show_stale: bool = True, note: bool = True) -> str:
         parts = []
         if self.tables:
             parts.append("tables: " + ", ".join(self.tables))
@@ -117,7 +118,8 @@ class Fact:
         parts.append(f"source: session {s.session_id} turns {s.first_turn}-{s.last_turn}")
         parts.append(f"used {self.times_used}x")
         flag = " (stale)" if show_stale and self.status == "stale" else ""
-        return f"- F{self.id}{flag}: {self.claim} [{'; '.join(parts)}]"
+        text = f"- F{self.id}{flag}: {self.claim} [{'; '.join(parts)}]"
+        return f"{text} NOTE: {self.note}" if note and self.note else text
 
     def names(self) -> set[str]:
         return {n.lower() for n in self.tables} | {_column_name(c) for c in self.columns}
@@ -193,7 +195,10 @@ class FactSheet:
         return "\n".join(f.render(self.show_stale) for f in self.facts.values())
 
     def tokens(self) -> int:
-        return estimate_tokens(self.render())
+        # Notes are not counted: the limits stay the ones plain logmem has.
+        return estimate_tokens(
+            "\n".join(f.render(self.show_stale, note=False) for f in self.facts.values())
+        )
 
     def new_id(self) -> int:
         self._next_id += 1

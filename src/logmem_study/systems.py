@@ -25,7 +25,7 @@ from logmem_study.background import BackgroundStep, build_background_provider
 from logmem_study.clock import Clock, SystemClock
 from logmem_study.factsheet import FactSheetMemory
 from logmem_study.ledger import DEFAULT_LEDGER_PATH, DEFAULT_LIMIT_USD, SpendingGuard
-from logmem_study.logmem_setup import LogmemMemory, logmem_background_config
+from logmem_study.logmem_setup import LogmemMemory, LogmemV2Memory, logmem_background_config
 from logmem_study.memory import (
     MemorySetup,
     NoMemory,
@@ -239,6 +239,9 @@ class MemoryAgentSystem(ContinualLearningSystem):
             self._pending_call_id = None
             self._session_open = True
             self._session_started = self.clock.timestamp()
+            hook = getattr(self.memory, "on_question_start", None)
+            if hook:
+                hook(query, self.questions[-1].number)  # before the Fact Sheet is rendered
             # Rebuilt per Session: a Fact Sheet changes between Sessions.
             self._system_prompt = system_prompt(self.memory, self.benchmark)
             content = query.prompt
@@ -332,6 +335,11 @@ class MemoryAgentSystem(ContinualLearningSystem):
                 "rejections": list(getattr(self.memory, "rejections", [])),
                 "evictions": list(getattr(self.memory, "evictions", [])),
                 "drops": list(getattr(self.memory, "drops", [])),
+                **(
+                    {"schema_checks": list(self.memory.schema_checks)}
+                    if hasattr(self.memory, "schema_checks")
+                    else {}
+                ),
             }
         }
 
@@ -482,3 +490,13 @@ class LogmemSystem(_ConfiguredSystem):
         config = logmem_background_config()
         background = build_background_provider(provider, config, Path(models_path))
         return LogmemMemory(BackgroundStep(background, config))
+
+
+@register_system("logmem_logmem_v2")
+class LogmemV2System(_ConfiguredSystem):
+    """logmem plus the schema-change re-check (docs/logmem-v2-design.md)."""
+
+    def make_memory(self, provider: Provider, models_path: str) -> MemorySetup:
+        config = logmem_background_config()
+        background = build_background_provider(provider, config, Path(models_path))
+        return LogmemV2Memory(BackgroundStep(background, config))

@@ -138,7 +138,7 @@ def format_results_table(rows: list[ResultRow]) -> str:
 # ---- headline chart ------------------------------------------------------------------------
 
 # Okabe-Ito, a colorblind-safe categorical set, assigned in fixed order by Memory Setup name.
-SETUP_ORDER = ["no-memory", "icl", "raw-log", "fact-sheet", "logmem"]
+SETUP_ORDER = ["no-memory", "icl", "raw-log", "fact-sheet", "logmem", "logmem-v2"]
 PALETTE = ["#6E6E6E", "#E69F00", "#0072B2", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#000000"]
 
 

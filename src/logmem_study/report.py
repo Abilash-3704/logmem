@@ -28,8 +28,9 @@ SETUP_ORDER = [
     "fact-sheet-750",
     "fact-sheet-3000",
     "logmem",
+    "logmem-v2",
 ]
-FACT_SETUPS = ("fact-sheet", "fact-sheet-750", "fact-sheet-3000", "logmem")
+FACT_SETUPS = ("fact-sheet", "fact-sheet-750", "fact-sheet-3000", "logmem", "logmem-v2")
 
 
 def _sd(values: list[float]) -> float:

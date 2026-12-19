@@ -6,13 +6,15 @@ and the Index summary) is the caller's job: it passes the proposals to `apply_fa
 `add_index_entry`.
 """
 
+import re
 import shutil
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from logmem.facts import MAX_FACTS, MAX_TOKENS, Fact, FactStore
+from logmem import schema
+from logmem.facts import MAX_FACTS, MAX_TOKENS, Fact, FactStore, queries_of
 from logmem.index import Index, IndexEntry, TextMatcher
 from logmem.rawlog import RawLog, Turn
 
@@ -72,6 +74,7 @@ class Logmem:
         self.suspect_queries: dict[int, str] = {}  # Fact id -> the SQL that made it suspect
         # Every dropped Fact, with what it said and why it went (kept for diagnostics).
         self.drops: list[dict[str, Any]] = []
+        self.schema_checks: list[dict[str, Any]] = []  # one per `recheck_schema` call
         self._open()
 
     def _open(self) -> None:
@@ -95,6 +98,7 @@ class Logmem:
         self.suspects.clear()
         self.suspect_queries.clear()
         self.drops.clear()
+        self.schema_checks.clear()
         self._open()
 
     # ---- entry points -----------------------------------------------------------------
@@ -184,6 +188,75 @@ class Logmem:
             self.suspect_queries[fact_id] = sql
         return new
 
+    def recheck_schema(
+        self, change: "schema.SchemaDiff", db_path: str, question_number: int | None
+    ) -> dict[str, Any]:
+        """The schema changed: check every Fact naming an affected table, before the next Session.
+        - names a table or column that is gone: dropped;
+        - a query that supports it, re-run on the live database, now fails or returns other rows:
+          dropped;
+        - otherwise kept, with a note naming what changed in its tables (a column that still
+          exists can have been superseded, e.g. a new `prc_v2` next to `prc`, and no check can
+          tell that apart from a column that is still right).
+        Returns the check's report (also kept in `schema_checks`)."""
+        affected = change.affected_tables
+        session_id = self.log.session_count()
+        facts = []
+        for fact_id, fact in list(self.facts.sheet.facts.items()):
+            named = _named_tables(fact) & affected
+            if not named:
+                continue
+            outcome, reason, replayed = self._check_fact(fact, change, named, db_path)
+            if outcome == "dropped":
+                self._drop(fact_id, session_id, question_number, "schema_change", reason)
+            else:
+                fact.note = reason
+            facts.append(
+                {
+                    "fact": fact_id,
+                    "outcome": outcome,
+                    "reason": reason,
+                    "queries_replayed": replayed,
+                }
+            )
+        report = {"question": question_number, "diff": change.to_dict(), "facts": facts}
+        self.schema_checks.append(report)
+        return report
+
+    def _check_fact(
+        self, fact: Fact, change: "schema.SchemaDiff", named: set[str], db_path: str
+    ) -> tuple[str, str, int]:
+        for table in sorted(named):
+            if table in change.removed_tables:
+                return "dropped", f"table {table} no longer exists", 0
+            gone = {c.rsplit(".", 1)[-1].lower() for c in fact.columns}
+            if lost := sorted(gone & set(change.removed_columns.get(table, []))):
+                return "dropped", f"column {table}.{lost[0]} no longer exists", 0
+        source = fact.source
+        turns = [
+            t
+            for t in self.log.turns_of(source.session_id)
+            if source.first_turn <= t[0] <= source.last_turn
+        ]
+        replayed = 0
+        for sql, result in queries_of(turns):
+            if not result or not (words_in(sql) & named):
+                continue
+            before = schema.parse_table(result)
+            if before is None:
+                continue
+            after = schema.replay(sql, db_path)
+            replayed += 1
+            if after is None:
+                return (
+                    "dropped",
+                    "the query that supports it now fails on the live database",
+                    replayed,
+                )
+            if not schema.same_rows(after, before):
+                return "dropped", "the query that supports it now returns different rows", replayed
+        return "annotated", _change_note(change, named), replayed
+
     def suspect_facts(self) -> list[Fact]:
         return [self.facts.sheet.facts[i] for i in self.suspects if i in self.facts.sheet.facts]
 
@@ -265,6 +338,29 @@ class Logmem:
 
 
 _TRIGGER_TEXT = {"error": "failed on a missing table or column"}
+
+
+def _named_tables(fact: Fact) -> set[str]:
+    qualified = {c.rsplit(".", 1)[0].lower() for c in fact.columns if "." in c}
+    return {t.lower() for t in fact.tables} | qualified
+
+
+def words_in(sql: str) -> set[str]:
+    return {w.lower() for w in re.findall(r"\w+", sql)}
+
+
+def _change_note(change: "schema.SchemaDiff", named: set[str]) -> str:
+    parts = []
+    for table in sorted(named):
+        if added := change.added_columns.get(table):
+            parts.append(f"{table} gained column(s) {', '.join(added)}")
+        if retyped := change.retyped_columns.get(table):
+            parts.append(f"{table} changed type of {', '.join(retyped)}")
+    return (
+        "schema changed since this was recorded: "
+        + "; ".join(parts)
+        + ". Verify before relying on it."
+    )
 
 
 def _strings(value: Any) -> list[str]:

@@ -5,10 +5,13 @@ Index entry (added through `BackgroundConfig.extra_prompt` / `extra_outputs`). S
 and Index all come from the standalone `logmem` package.
 """
 
+import os
+import re
+import sqlite3
 from dataclasses import replace
 from typing import Any
 
-from logmem import Logmem
+from logmem import Logmem, schema
 from logmem.core import FALLBACK_NOTICE
 from logmem.facts import MAX_FACTS, MAX_TOKENS
 from logmem_study.background import DEFAULT_BACKGROUND_CONFIG, BackgroundConfig, BackgroundStep
@@ -186,3 +189,50 @@ def _verdicts(raw: Any) -> dict[int, str]:
         except (KeyError, TypeError, ValueError):
             continue
     return out
+
+
+# The schema-change notice CL-bench puts in a Question's prompt ("The live database schema or
+# contents may have changed since your earlier exploration").
+SCHEMA_CHANGE_NOTICE = re.compile(r"schema or contents may have changed", re.IGNORECASE)
+
+
+class LogmemV2Memory(LogmemMemory):
+    """logmem plus one thing: when a Question's prompt carries the environment's schema-change
+    notice, compare the live schema with the one seen at the previous Question and re-check every
+    Fact that names an affected table (`Logmem.recheck_schema`), before that Question starts.
+    The Background Step, its model, prompt and limits, the tools and the Fact Sheet are
+    logmem's. Without a notice, or without a live database path in the Query's metadata (BIRD),
+    it behaves exactly like logmem."""
+
+    name = "logmem-v2"
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self._schema: schema.Schema | None = None
+
+    def reset(self) -> None:
+        super().reset()
+        self._schema = None
+
+    @property
+    def schema_checks(self) -> list[dict[str, Any]]:
+        return self.core.schema_checks
+
+    def on_question_start(self, query: Any, question_number: int) -> None:
+        path = (getattr(query, "metadata", None) or {}).get("db_path")
+        if not path or not os.path.exists(path):
+            return
+        try:
+            now = schema.snapshot(path)
+        except sqlite3.Error:
+            return
+        before, self._schema = self._schema, now
+        if before is None or not SCHEMA_CHANGE_NOTICE.search(query.prompt):
+            return
+        change = schema.diff(before, now)
+        if change.empty:
+            self.core.schema_checks.append(
+                {"question": question_number, "diff": change.to_dict(), "facts": []}
+            )
+            return
+        self.core.recheck_schema(change, path, question_number)
