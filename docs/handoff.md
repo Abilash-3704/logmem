@@ -43,7 +43,7 @@ Closed: #2, #3, #4, #5, #7, #8, #9. Open: #1 (spec), #6 (validation recorded: Lu
 
 - **Terra faithfulness gap:** our Terra raw-log score 0.657 vs 0.723 published (gap +0.066, outside the 0.036 tolerance, concentrated in Q11-20). Hypotheses in `docs/faithfulness-gap.md`; prompts deliberately not changed.
 - **Artifacts do not store final answers**, so Q103-style analysis reads the SQL. Raw-log Terra runs (2026-12-16) predate SQL recording, the 50,000-char result cap and `code_commit`.
-- Real-call paths of the standalone tool (`src/logmem/background.py`, a `uvx` install) are being checked under #13 (see the issue comment).
+- Standalone tool (#13) checked 2026-12-20: real Luna Background Step and `uvx --from <local repo>` install both work after two fixes (see the #13 comment). Not yet tested: install from the GitHub URL (nothing is pushed), and use inside a real Claude Code session. The tool's Fact Sheet header still carries the study's wording ("Facts about the database ... between questions").
 - Two Background Step implementations exist on purpose (`src/logmem/background.py` for the tool, `src/logmem_study/background.py` for the study).
 - The Background Step is not shown the Index (deviation from `docs/spec.md`). Fact names must come from the SQL of successful queries. Suspect matching is by table or column name.
 - `systems.py` and `analysis.py` are the largest modules and may mix concerns.
