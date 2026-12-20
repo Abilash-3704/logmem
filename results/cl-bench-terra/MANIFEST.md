@@ -6,7 +6,7 @@ Files: `runs/*.json` (15 artifacts), `report.txt` (`logmem-analyze --report`), `
 ## Provenance
 - raw-log seeds 0-2: run 2026-12-16, before the 50,000-char result cap, `code_commit` and SQL recording existed. Their artifacts have no `code_commit`/`result_cap_chars`, and no SQL (so stale-price and prc_v2 tables say "not measured" for raw-log). Session cost $1.308 (ledger `terra-ledger.json`).
 - The other 12 runs: code commit `f377bdc1` (result cap 50,000 chars applied, including icl; ICL enabled on Terra/Sol in that commit).
-- Pilot (seed 0 of 4 setups) then seeds 1-2 under one ledger (`terra-pilot-ledger.json`): $3.857, which includes one logmem-v2 seed 1 run lost to an API-key spend-limit error (429 `api_key_spend_limit_exceeded`) at Q39; it left no artifact and was rerun after the key limit was raised. Cost of the 12 kept runs from artifacts: about $3.59 (session $3.34 + background $0.25 summed); the lost partial run accounts for the rest of the ledger figure.
+- Pilot (seed 0 of 4 setups) then seeds 1-2 under one ledger (`terra-pilot-ledger.json`): $3.857, which includes one logmem-v2 seed 1 run lost to an API-key spend-limit error (429 `api_key_spend_limit_exceeded`) at Q39; it left no artifact and was rerun after the key limit was raised. Cost of the 12 kept runs from artifacts: $3.533 (session + background); the remaining ~$0.32 of the ledger figure is the lost partial run.
 - logmem-v2 reads the live schema itself (counted as memory-side queries).
 
 ## Caveats
