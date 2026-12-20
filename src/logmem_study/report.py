@@ -160,6 +160,59 @@ def _v2_flips(groups: dict, orders: dict[int, list[QuestionInfo]]) -> list[str]:
     return lines
 
 
+def _drop_rows(groups: dict) -> dict[str, dict[str, list[float]]]:
+    out = {}
+    for name, runs in groups.items():
+        before = [_half(r, 1, 20)[0] for r in runs]
+        after = [_half(r, 21, 40)[0] for r in runs]
+        out[name] = {
+            "seeds": [r["seed"] for r in runs],
+            "before": before,
+            "after": after,
+            "drop": [b - a for b, a in zip(before, after, strict=True)],
+        }
+    return out
+
+
+def format_drops(artifacts: list[dict]) -> str:
+    """Accuracy before (Q1-20) and after (Q21-40) the schema change for every setup, per model.
+
+    raw-log is the difficulty control: it keeps the full history yet its accuracy drops little,
+    so a setup's drop beyond raw-log's is attributed to the setup. 'Beyond spread' means the
+    two mean drops differ by more than 2 x the larger run-to-run sd of the drops (a rough
+    screen, as in the main report, not a test)."""
+    by_model: dict[str, list[dict]] = {}
+    for a in artifacts:
+        if a.get("benchmark") == "database_exploration":
+            by_model.setdefault(a.get("model_alias", "?"), []).append(a)
+    blocks = []
+    for model, items in by_model.items():
+        rows = _drop_rows(_group(items))
+        lines = [f"## {model}: accuracy before and after the schema change", ""]
+        lines.append(
+            f"{'setup':<16}{'Q1-20':<16}{'per seed':<26}{'Q21-40':<16}{'per seed':<26}"
+            f"{'drop':<16}per seed"
+        )
+        for name, r in rows.items():
+            lines.append(
+                f"{name:<16}{_pm(r['before']):<16}{_each(r['before'], 2):<26}"
+                f"{_pm(r['after']):<16}{_each(r['after'], 2):<26}"
+                f"{_pm(r['drop']):<16}{_each(r['drop'], 2)}"
+            )
+        control = rows.get("raw-log")
+        if control:
+            lines += ["", "Drop minus raw-log's drop (raw-log = difficulty control):"]
+            for name, r in rows.items():
+                if name == "raw-log":
+                    continue
+                diff = st.mean(r["drop"]) - st.mean(control["drop"])
+                bar = 2 * max(_sd(r["drop"]), _sd(control["drop"]))
+                verdict = "beyond spread" if abs(diff) > bar else "within spread"
+                lines.append(f"  {name:<16}{diff:+.3f}   2 x sd {bar:.3f}   {verdict}")
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks) or "No database_exploration artifacts found."
+
+
 def _exploratory(groups: dict) -> list[str]:
     lines = ["## Exploratory queries per Question (mean ± sd over seeds; per seed)", ""]
     for name, runs in groups.items():

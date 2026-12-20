@@ -153,8 +153,32 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="with --artifacts: the full CL-bench write-up (accuracy, queries, timing, staleness)",
     )
+    parser.add_argument(
+        "--drops",
+        action="store_true",
+        help="with --artifacts: accuracy Q1-20 vs Q21-40 per setup and model, raw-log as control",
+    )
+    parser.add_argument(
+        "--charts",
+        type=Path,
+        help="with --artifacts: write the write-up charts (PNG + data CSV) into this directory",
+    )
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/hf-logs"))
     args = parser.parse_args(argv)
+    if args.drops or args.charts:
+        if not args.artifacts:
+            parser.error("--drops and --charts need --artifacts")
+        artifacts = [json.loads(p.read_text()) for p in find_artifacts(args.artifacts)]
+        if args.drops:
+            from logmem_study.report import format_drops
+
+            print(format_drops(artifacts))
+        if args.charts:
+            from logmem_study.charts import write_charts
+
+            for path in write_charts(artifacts, args.charts, args.chart_model):
+                print(f"chart data: {path}")
+        return
     if args.report:
         if not args.artifacts:
             parser.error("--report needs --artifacts")

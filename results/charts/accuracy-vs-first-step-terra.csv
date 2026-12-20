@@ -1,0 +1,6 @@
+model,setup,runs,mean_first_step_s,sd_first_step_s,accuracy,sd_accuracy
+terra,icl,3,4.4551,0.5388,0.8833,0.0144
+terra,raw-log,3,10.913,0.5662,0.7667,0.0629
+terra,fact-sheet,3,1.7174,0.1032,0.6667,0.052
+terra,logmem,3,2.0226,0.0599,0.6583,0.0382
+terra,logmem-v2,3,2.1086,0.2173,0.7417,0.0382

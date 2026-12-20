@@ -1,5 +1,7 @@
 # Terra check: is logmem-v2's advantage real, and why does every setup fail Question 103?
 
+**Conclusion: v2 does not measurably improve accuracy. The pre-change gap between v2 and logmem (+0.117 before the schema change, where the two are identical in design) shows the noise level of a 3-seed comparison.**
+
 Data: `results/cl-bench-terra/` (5 setups x 3 seeds on Terra). Regenerate with
 `uv run logmem-analyze --report --artifacts results/cl-bench-terra/runs`. All numbers below are from that report; $0 analysis.
 
@@ -44,3 +46,17 @@ fact-sheet seed 1 filtered to electronics through the taxonomy table, and logmem
 Several runs looked at `prc_v2` and still answered from `prc`: fact-sheet seeds 0 and 1, logmem seed 0 (min/max/avg of prc_v2), and logmem-v2 seed 0, which computed
 `answer_prc`, `answer_usd` and `answer_v2` in one query, saw the three counts and still failed. (That run's final answer was not recorded.)
 Raw-log runs have no SQL recorded, so their cause is unknown. Because 1035 differs from 1049 by 14 and integers are graded exactly, a stale-column answer fails.
+
+## 5. Drop from before to after the schema change, with raw-log as difficulty control
+
+Terra, accuracy Q1-20 to Q21-40 (`results/charts/drops-before-after.txt`):
+
+| setup | drop | minus raw-log's drop | vs 2 x larger sd |
+|---|---|---|---|
+| raw-log | 0.033 | control | |
+| icl | 0.100 | +0.067 | within spread |
+| fact-sheet | 0.333 | +0.300 | beyond spread |
+| logmem | 0.250 | +0.217 | beyond spread |
+| logmem-v2 | 0.317 | +0.283 | within spread (bar 0.289, borderline) |
+
+So fact-sheet and logmem lose clearly more than raw-log after the change, v2 loses as much as they do, and the variation among the three is inside the noise. On Luna (5 seeds) no setup's drop differs from raw-log's beyond the spread, including no-memory (+0.060).
