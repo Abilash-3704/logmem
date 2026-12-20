@@ -1,5 +1,22 @@
 # Handoff
 
+> **Update 2026-12-20: the experiment phase is over (it ends with Terra); sections below dated 2026-12-17 are partly stale.** See "Current state" right here first.
+
+## Current state (2026-12-20)
+
+- Branch `integration/spec-1`, nothing pushed. 201 tests pass, ruff clean. Latest code commit used by runs: `f377bdc`.
+- Results, all committed under `results/`: `cl-bench-luna/` (7 setups x 5 seeds), `bird-luna/` (36 runs), `cl-bench-luna-v2/` (logmem-v2, 5 seeds),
+  `cl-bench-terra/` (raw-log, icl, fact-sheet, logmem, logmem-v2 x 3 seeds). Each has `report.txt` and a `MANIFEST.md`.
+  One command regenerates a report: `uv run logmem-analyze --report --artifacts <run dirs>`.
+- Headlines: ICL is the only setup that clearly beats the others on Luna and on Terra; on Luna the memory setups are indistinguishable from No Memory;
+  on Terra raw-log and logmem-v2 are close on accuracy and the memory setups fall sharply after the schema change. logmem-v2's edge over logmem
+  appears before the change as well, so it is within noise (`docs/terra-v2-check.md`). Only Question 103 fails with a stale price; all setups fail it on Terra by using the wrong column.
+- No Sol runs were made: decision to end with Terra. ICL is enabled for Terra and Sol anyway.
+- Spend since the $10 top-up: BIRD $2.257 + v2 $0.492 + Terra $3.857 (includes one lost partial run) = $6.61, under the $7 rule.
+  The Terra raw-log runs ($1.308) and the Luna CL-bench batch ($2.156) came earlier. The OpenAI dashboard was not checked for unrecorded usage.
+- Tickets: #6 (validation recorded: Luna PASS, Terra gap +0.066), #10, #11, #12, #13 and the spec #1 are open and have been updated; none closed. Pushing is the user's step.
+- API keys can carry their own spend limit (a 429 `api_key_spend_limit_exceeded` stops a batch even with credit left).
+
 Written 2026-12-17. State of the repo when this session was cleared. Spec: issue #1 (`docs/spec.md`). Vocabulary: `GLOSSARY.md`. Decisions: `docs/adr/`.
 
 ## Where the code is

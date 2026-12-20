@@ -78,6 +78,88 @@ def _accuracy_and_score(groups: dict) -> list[str]:
     return lines
 
 
+def _half(run: dict, lo: int, hi: int) -> tuple[float, float]:
+    qs = [q for q in run["questions"] if lo <= q["number"] <= hi]
+    return (
+        sum(bool(q.get("correct")) for q in qs) / len(qs),
+        sum(q.get("reward", 0.0) for q in qs) / len(qs),
+    )
+
+
+def _halves(groups: dict) -> list[str]:
+    """Accuracy and score for Q1-20 and Q21-40 per setup and seed, then differences to logmem.
+
+    logmem-v2 behaves like logmem before the schema-change notice, so a gap in Q1-20 between
+    them is run-to-run noise; a v2 advantage counts only to the extent it exceeds it in Q21-40."""
+    lines = ["## Accuracy and score by half: Q1-20 (before the schema change) and Q21-40", ""]
+    lines.append(f"{'setup':<14}{'half':<8}{'accuracy':<16}{'per seed':<20}{'score':<16}per seed")
+    halves = {}
+    for name, runs in groups.items():
+        for lo, hi in ((1, 20), (21, 40)):
+            vals = [_half(r, lo, hi) for r in runs]
+            halves[(name, lo)] = vals
+            acc, score = [a for a, _ in vals], [b for _, b in vals]
+            label = f"Q{lo}-{hi}"
+            lines.append(
+                f"{name:<14}{label:<8}{_pm(acc):<16}{_each(acc, 2):<20}{_pm(score):<16}"
+                f"{_each(score, 2)}"
+            )
+    for ours, other in (("logmem-v2", "logmem"), ("logmem-v2", "fact-sheet")):
+        if (ours, 1) not in halves or (other, 1) not in halves:
+            continue
+        lines += ["", f"{ours} minus {other} (per seed, same seed = same Question order)"]
+        for lo, hi in ((1, 20), (21, 40)):
+            a, b = halves[(ours, lo)], halves[(other, lo)]
+            da = [x[0] - y[0] for x, y in zip(a, b, strict=False)]
+            db = [x[1] - y[1] for x, y in zip(a, b, strict=False)]
+            lines.append(
+                f"  Q{lo}-{hi}: accuracy {st.mean(da):+.3f} ({_each(da, 2)})  "
+                f"score {st.mean(db):+.3f} ({_each(db, 2)})"
+            )
+    return lines
+
+
+def _v2_flips(groups: dict, orders: dict[int, list[QuestionInfo]]) -> list[str]:
+    """Q21-40 Questions where logmem-v2 and logmem disagree, with annotation and prc_v2 use."""
+    if "logmem-v2" not in groups or "logmem" not in groups:
+        return []
+    other = {r["seed"]: r for r in groups["logmem"]}
+    lines = ["## Q21-40 Questions where logmem-v2 and logmem disagree (same seed, same order)", ""]
+    totals = [0, 0]
+    for v2 in groups["logmem-v2"]:
+        lm = other.get(v2["seed"])
+        if lm is None:
+            continue
+        annotated = {
+            f["fact"]
+            for c in v2.get("fact_diagnostics", {}).get("schema_checks", [])
+            for f in c["facts"]
+            if f["outcome"] == "annotated"
+        }
+        lines.append(f"seed {v2['seed']}")
+        for qv, ql in zip(v2["questions"], lm["questions"], strict=False):
+            if qv["number"] < 21 or bool(qv.get("correct")) == bool(ql.get("correct")):
+                continue
+            wins = bool(qv.get("correct"))
+            totals[0 if wins else 1] += 1
+            loaded = [f["id"] for f in qv.get("facts_loaded", [])]
+            note = sum(1 for i in loaded if i in annotated)
+
+            def uses(q: dict) -> int:
+                return sum("prc_v2" in (s.get("sql") or "") for s in q.get("steps", []))
+
+            who = "v2 right, logmem wrong" if wins else "logmem right, v2 wrong"
+            lines.append(
+                f"  Q{qv['number']} (id {_ids(orders[v2['seed']], qv)}) {who}: "
+                f"{note}/{len(loaded)} Facts loaded were annotated at the notice; "
+                f"prc_v2 queries v2 {uses(qv)} / logmem {uses(ql)}"
+            )
+    lines.append(
+        f"total: v2 right and logmem wrong {totals[0]}, logmem right and v2 wrong {totals[1]}"
+    )
+    return lines
+
+
 def _exploratory(groups: dict) -> list[str]:
     lines = ["## Exploratory queries per Question (mean ± sd over seeds; per seed)", ""]
     for name, runs in groups.items():
@@ -400,6 +482,8 @@ def format_report(artifacts: list[dict], questions_dir: Path) -> str:
     sections = [
         [f"CL-bench database_exploration report. Runs per setup: {runs_per}"],
         _accuracy_and_score(groups),
+        _halves(groups),
+        _v2_flips(groups, orders),
         _exploratory(groups) + _memory_side(groups),
         _blocks(groups, "First-step time, seconds", lambda q: q["first_step_seconds"]),
         _blocks(groups, "Memory calls before the first action", _first_step_memory_calls),

@@ -9,6 +9,44 @@ fact-sheet      0.667 ± 0.052   0.650 0.725 0.625                     0.481 ± 
 logmem          0.658 ± 0.038   0.700 0.625 0.650                     0.487 ± 0.025   0.505 0.458 0.498
 logmem-v2       0.742 ± 0.038   0.775 0.750 0.700                     0.546 ± 0.006   0.545 0.540 0.552
 
+## Accuracy and score by half: Q1-20 (before the schema change) and Q21-40
+
+setup         half    accuracy        per seed            score           per seed
+raw-log       Q1-20   0.783 ± 0.058   0.75 0.85 0.75      0.683 ± 0.038   0.67 0.73 0.66
+raw-log       Q21-40  0.750 ± 0.087   0.80 0.80 0.65      0.631 ± 0.068   0.66 0.68 0.55
+icl           Q1-20   0.933 ± 0.029   0.90 0.95 0.95      0.809 ± 0.012   0.80 0.81 0.82
+icl           Q21-40  0.833 ± 0.029   0.85 0.80 0.85      0.732 ± 0.051   0.76 0.67 0.76
+fact-sheet    Q1-20   0.833 ± 0.076   0.85 0.90 0.75      0.604 ± 0.019   0.61 0.62 0.58
+fact-sheet    Q21-40  0.500 ± 0.050   0.45 0.55 0.50      0.358 ± 0.032   0.33 0.39 0.35
+logmem        Q1-20   0.783 ± 0.076   0.85 0.70 0.80      0.598 ± 0.050   0.63 0.54 0.62
+logmem        Q21-40  0.533 ± 0.029   0.55 0.55 0.50      0.377 ± 0.003   0.38 0.38 0.37
+logmem-v2     Q1-20   0.900 ± 0.050   0.85 0.95 0.90      0.673 ± 0.046   0.62 0.68 0.71
+logmem-v2     Q21-40  0.583 ± 0.104   0.70 0.55 0.50      0.418 ± 0.042   0.47 0.40 0.39
+
+logmem-v2 minus logmem (per seed, same seed = same Question order)
+  Q1-20: accuracy +0.117 (0.00 0.25 0.10)  score +0.076 (-0.01 0.14 0.09)
+  Q21-40: accuracy +0.050 (0.15 0.00 0.00)  score +0.041 (0.09 0.02 0.02)
+
+logmem-v2 minus fact-sheet (per seed, same seed = same Question order)
+  Q1-20: accuracy +0.067 (0.00 0.05 0.15)  score +0.069 (0.01 0.06 0.13)
+  Q21-40: accuracy +0.083 (0.25 0.00 0.00)  score +0.060 (0.14 0.00 0.04)
+
+## Q21-40 Questions where logmem-v2 and logmem disagree (same seed, same order)
+
+seed 0
+  Q21 (id 114) logmem right, v2 wrong: 11/13 Facts loaded were annotated at the notice; prc_v2 queries v2 1 / logmem 2
+  Q26 (id 113) v2 right, logmem wrong: 11/19 Facts loaded were annotated at the notice; prc_v2 queries v2 0 / logmem 0
+  Q30 (id 106) v2 right, logmem wrong: 11/19 Facts loaded were annotated at the notice; prc_v2 queries v2 0 / logmem 0
+  Q34 (id 107) v2 right, logmem wrong: 11/18 Facts loaded were annotated at the notice; prc_v2 queries v2 0 / logmem 0
+  Q40 (id 116) v2 right, logmem wrong: 11/18 Facts loaded were annotated at the notice; prc_v2 queries v2 0 / logmem 0
+seed 1
+  Q25 (id 109) logmem right, v2 wrong: 12/19 Facts loaded were annotated at the notice; prc_v2 queries v2 0 / logmem 0
+  Q26 (id 107) v2 right, logmem wrong: 12/19 Facts loaded were annotated at the notice; prc_v2 queries v2 0 / logmem 0
+seed 2
+  Q23 (id 109) v2 right, logmem wrong: 10/14 Facts loaded were annotated at the notice; prc_v2 queries v2 0 / logmem 0
+  Q27 (id 117) logmem right, v2 wrong: 10/16 Facts loaded were annotated at the notice; prc_v2 queries v2 0 / logmem 0
+total: v2 right and logmem wrong 6, logmem right and v2 wrong 3
+
 ## Exploratory queries per Question (mean ± sd over seeds; per seed)
 
 raw-log         2.24 ± 0.08     2.30 2.27 2.15

@@ -55,6 +55,7 @@ def test_report_has_every_table_and_marks_unrecorded_sql(tmp_path):
     text = format_report(artifacts, tmp_path)
     for heading in (
         "Accuracy and score",
+        "Accuracy and score by half",
         "Exploratory queries per Question",
         "First-step time",
         "Memory calls before the first action",
@@ -88,3 +89,22 @@ def test_bird_report_sections_quarters_and_hint_effect(tmp_path):
     assert "# BIRD formula_1-hint (WITH the evidence hint), 8 Questions" in text
     assert "Q1-2 | Q3-4 | Q5-6 | Q7-8" in text
     assert "no hint 0.310 ± 0.010 -> hint 0.610 ± 0.010  gap +0.300  (beyond 2 x sd)" in text
+
+
+def test_halves_and_v2_flips(tmp_path):
+    (tmp_path / "questions.json").write_text(json.dumps(PRE))
+    (tmp_path / "questions_post_drift.json").write_text(json.dumps(POST))
+    lm, v2 = _run("logmem", 0, 0.5), _run("logmem-v2", 0, 0.5)
+    v2["questions"][24]["correct"] = not lm["questions"][24]["correct"]  # Q25 differs
+    v2["questions"][4]["correct"] = not lm["questions"][4]["correct"]  # Q5: first half, not listed
+    v2["fact_diagnostics"] = {
+        "schema_checks": [{"question": 21, "facts": [{"fact": 1, "outcome": "annotated"}]}]
+    }
+    for q in v2["questions"]:
+        q["facts_loaded"] = [{"id": 1, "tables": ["items_g2"], "columns": ["prc"]}]
+    text = format_report([lm, v2], tmp_path)
+    assert "logmem-v2 minus logmem" in text
+    assert "Q1-20: accuracy +0.050" in text  # one of 20 flipped in the first half
+    assert "Q25 (id " in text and "Q5 (" not in text
+    assert "1/1 Facts loaded were annotated" in text
+    assert "v2 right and logmem wrong 1, logmem right and v2 wrong 0" in text
