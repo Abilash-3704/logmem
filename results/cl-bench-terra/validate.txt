@@ -1,0 +1,10 @@
+Raw Log validation, terra: ours 3 Run(s), published 5 Run(s)
+  ours:      0.665 0.702 0.605  mean 0.657
+  published: 0.713 0.730 0.697 0.743 0.732  mean 0.723  sd 0.018
+  gap (published - ours): +0.066; tolerance 2 x sd = 0.036
+  our mean inside the published range: False
+  gap by block of Questions: 1-10 +0.055, 11-20 +0.108, 21-30 +0.087, 31-40 +0.013
+  same Question sequences for the shared run indices: True
+  spend recorded in our artifacts: $1.3080
+RESULT: GAP +0.066, larger than the tolerance; it concentrates in Questions 11-20 (+0.108).
+  Cause not decided here: see docs/faithfulness-gap.md and `logmem-analyze --score-gap` for the breakdown.
