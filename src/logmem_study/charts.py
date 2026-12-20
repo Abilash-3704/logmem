@@ -77,12 +77,10 @@ def _axes(title: str, xlabel: str, ylabel: str, size=(9, 5)):
 
 
 def accuracy_before_after(setups: dict[str, list[dict]], model: str, out: Path) -> list[Path]:
-    rows, names = [], list(setups)
+    names = sorted(setups, key=lambda n: n != "raw-log")  # the control first, rest in order
+    rows = []
     fig, ax, plt = _axes(
-        f"Accuracy before and after the schema change, model {model} "
-        "(large marker = mean, small = one seed)",
-        "",
-        "Accuracy",
+        f"{model.title()}: accuracy before vs after the schema change", "", "Accuracy"
     )
     for i, name in enumerate(names):
         color = _color(name)
@@ -100,9 +98,11 @@ def accuracy_before_after(setups: dict[str, list[dict]], model: str, out: Path) 
                    marker="s")  # fmt: skip
         ax.annotate(f"{mb - ma:+.2f}".replace("+", "−"), (i, low - 0.06), ha="center",
                     fontsize=8, color=MUTED)  # fmt: skip
-    ax.set_xticks(range(len(names)), names, rotation=20, ha="right", color=INK)
+    labels = ["raw-log (control)" if n == "raw-log" else n for n in names]
+    ax.set_xticks(range(len(names)), labels, rotation=20, ha="right", color=INK)
     ax.set_ylim(0, 1)
-    ax.text(0.01, 0.02, "circle: Q1-20   square: Q21-40   number: drop in mean accuracy",
+    ax.text(0.01, 0.02, ("circle: Q1-20   square: Q21-40   large = mean, small = one seed   "
+         "number: drop in mean accuracy"),
             transform=ax.transAxes, fontsize=8, color=MUTED)  # fmt: skip
     fig.tight_layout()
     png = out / f"accuracy-before-after-{model}.png"
@@ -116,9 +116,18 @@ def accuracy_before_after(setups: dict[str, list[dict]], model: str, out: Path) 
     return [png, data]
 
 
-def first_step_over_questions(setups: dict[str, list[dict]], model: str, out: Path) -> list[Path]:
+def _rolling(values: list[float], window: int) -> list[float]:
+    """Centred rolling mean; the window shrinks at the ends."""
+    half = window // 2
+    return [st.mean(values[max(0, i - half) : i + half + 1]) for i in range(len(values))]
+
+
+def first_step_over_questions(
+    setups: dict[str, list[dict]], model: str, out: Path, smooth: int = 0
+) -> list[Path]:
+    note = f"{smooth}-question rolling mean" if smooth else "mean"
     fig, ax, plt = _axes(
-        f"First-step time by Question, model {model} (mean, band = ±1 sd across seeds)",
+        f"{model.title()}: first-step time by Question ({note}, band = ±1 sd across seeds)",
         "Question (position in the Run)",
         "First-step time (s)",
     )
@@ -131,6 +140,8 @@ def first_step_over_questions(setups: dict[str, list[dict]], model: str, out: Pa
         ]
         mean = [st.mean(v) for v in series]
         sd = [st.stdev(v) if len(v) > 1 else 0.0 for v in series]
+        if smooth:
+            mean, sd = _rolling(mean, smooth), _rolling(sd, smooth)
         for n, m, s, v in zip(xs, mean, sd, series, strict=True):
             rows.append([model, name, n, round(m, 4), round(s, 4), len(v)])
         ax.plot(xs, mean, color=_color(name), linewidth=2, label=name)
@@ -151,11 +162,12 @@ def first_step_over_questions(setups: dict[str, list[dict]], model: str, out: Pa
     ax.set_xlim(1, 40)
     ax.set_ylim(0, ymax)
     fig.tight_layout(rect=(0, 0, 0.9, 1))
-    png = out / f"first-step-time-{model}.png"
+    suffix = "-smoothed" if smooth else ""
+    png = out / f"first-step-time-{model}{suffix}.png"
     fig.savefig(png)
     plt.close(fig)
     data = _csv(
-        out / f"first-step-time-{model}.csv",
+        out / f"first-step-time-{model}{suffix}.csv",
         ["model", "setup", "question", "mean_seconds", "sd_seconds", "n"],
         rows,
     )
@@ -184,6 +196,8 @@ def accuracy_vs_first_step(setups: dict[str, list[dict]], model: str, out: Path)
                     fontsize=9, color=INK)  # fmt: skip
     ax.grid(axis="x", color=GRID, linewidth=0.8)
     ax.set_xlim(left=0)
+    ax.text(0.99, 0.02, "up and to the left is better", transform=ax.transAxes, ha="right",
+            fontsize=9, color=MUTED, style="italic")  # fmt: skip
     fig.tight_layout()
     png = out / f"accuracy-vs-first-step-{model}.png"
     fig.savefig(png)
@@ -214,5 +228,6 @@ def write_charts(artifacts: list[dict], out: Path, model: str) -> list[Path]:
     for m, setups in grouped.items():
         paths += accuracy_before_after(setups, m, out)
     paths += first_step_over_questions(grouped[model], model, out)
+    paths += first_step_over_questions(grouped[model], model, out, smooth=5)
     paths += accuracy_vs_first_step(grouped[model], model, out)
     return paths
