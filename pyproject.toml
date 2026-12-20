@@ -5,7 +5,7 @@ description = "Study of the hidden lookup cost of raw-log agent memory, and the 
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.13"
+requires-python = ">=3.13,<3.15"
 dependencies = [
     # Pinned to match upstream CL-bench at 5f8c50eb (third_party/continual-learning-bench).
     "huggingface-hub>=0.23.0",

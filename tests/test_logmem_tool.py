@@ -173,3 +173,12 @@ def test_mcp_smoke_over_stdio(tmp_path):
     tools, text = asyncio.run(asyncio.wait_for(go(), 60))
     assert tools == {"recall", "search", "query", "describe"}
     assert "settings.py" in text
+
+
+def test_background_prompt_and_schema_tell_the_model_to_omit_id_for_new_facts():
+    """Real Luna numbered new Facts 1, 2, 3 and every one was rejected as "no Fact 1 to update"."""
+    from logmem.background import INSTRUCTIONS, TOOL
+
+    assert "omit id" in INSTRUCTIONS
+    id_schema = TOOL["parameters"]["properties"]["facts"]["items"]["properties"]["id"]
+    assert "omit for a new one" in id_schema["description"]

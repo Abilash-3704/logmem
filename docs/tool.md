@@ -14,7 +14,10 @@ One command, no checkout needed (`uvx` fetches and caches it):
 
 From a checkout: `uv run logmem serve`, or `python -m logmem serve`. The package installs one
 console script, `logmem`, with `serve` and `hook session-start|session-end`. (It shares a package
-with the study, so the first `uvx` run downloads the study's dependencies too.)
+with the study, so the first `uvx` run downloads the study's dependencies too.) Python 3.13 or 3.14 is
+required (`requires-python` stops below 3.15, where `litellm`'s `fastuuid` has no wheel and `uvx` fails
+to build it). When installing from a local path, uv reuses its cached build until `pyproject.toml`
+changes; run `touch pyproject.toml` after editing the source.
 
 ## Data directory
 

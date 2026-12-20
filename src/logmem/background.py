@@ -36,7 +36,8 @@ submit_memory once. Rules:
 - facts: only claims this Session actually showed. Never guess. Each cites first_turn and \
 last_turn (turn numbers in this Session). Put any database tables or columns it is about in \
 `tables` and `columns`, else leave them empty.
-- To correct or refresh an existing Fact repeat its id; set status "stale" for a Fact this \
+- To correct or refresh an existing Fact repeat its id; for a new Fact omit id (never invent \
+an id); set status "stale" for a Fact this \
 Session showed to be no longer true. Do not repeat Facts that are still true. Submit an empty \
 list if there is nothing new.
 - index_entry: one entry for this Session. The Index holds pointers to Sessions, not content: \
@@ -57,7 +58,10 @@ TOOL: dict[str, Any] = {
                 "items": {
                     "type": "object",
                     "properties": {
-                        "id": {"type": "integer"},
+                        "id": {
+                            "type": "integer",
+                            "description": "Id of an existing Fact to replace; omit for a new one.",
+                        },
                         "claim": {"type": "string"},
                         "tables": {"type": "array", "items": {"type": "string"}},
                         "columns": {"type": "array", "items": {"type": "string"}},
